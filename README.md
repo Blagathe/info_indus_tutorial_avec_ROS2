@@ -1,4 +1,36 @@
-# Cours d'informatique industrielle avec ROS2
+# Système 5 barres avec ROS2
+
+Projet d'informatique industrielle d'Ilian, Agathe et Félicien : piloter un système 5 barres porte-stylo avec ROS2 sur un Raspberry Pi 5, le simuler et documenter le travail réalisé.
+
+![Photographie du système 5 barres](doc/sphinx/source/p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/resources/img/real_system_photo.png)
+
+**Documentation du projet : [sipapf.github.io/info_indus_tutorial_avec_ROS2](https://sipapf.github.io/info_indus_tutorial_avec_ROS2/)**
+
+## Contenu du dépôt
+
+| Dossier | Contenu |
+|---|---|
+| `doc/sphinx/source/` | Sources de la documentation |
+| `mujoco/five_bars_ws/` | Espace de travail ROS2 : simulation MuJoCo, modèles géométriques et tests ([mode d'emploi](mujoco/five_bars_ws/README.md)) |
+| `cad/pentograph/` | Modèles 3D du système |
+
+## Générer la documentation en local
+
+```bash
+sudo apt-get install python3-venv make
+cd doc/sphinx
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+make html
+firefox build/html/index.html
+```
+
+## Origine du dépôt
+
+Ce dépôt est dérivé du cours de Manuel YGUEL, présenté ci-dessous.
+
+### Cours d'informatique industrielle avec ROS2
 
 Ce dépôt contient les sources d'un cours francophone présentant le développement informatique industriel avec une mise en contexte dans le cadre du développement informatique pour la robotique dans l'environnement : ROS2.
 
