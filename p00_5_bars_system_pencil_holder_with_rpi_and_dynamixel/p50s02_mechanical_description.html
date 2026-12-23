@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Description mécanique de la plateforme système 5 barres &mdash; Documentation Cours d&#39;Informatique Industrielle avec ROS2 1.0.0</title>
+  <title>Description mécanique de la plateforme système 5 barres &mdash; Documentation Système 5 barres avec ROS2 1.0.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -40,7 +40,7 @@
           
           
           <a href="../index.html" class="icon icon-home">
-            Cours d'Informatique Industrielle avec ROS2
+            Système 5 barres avec ROS2
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -50,16 +50,34 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Travaux Pratiques</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Projet : système 5 barres</span></p>
 <ul class="current">
-<li class="toctree-l1 current"><a class="reference internal" href="p50s00_index.html">système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="p50s00_index.html">Système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="p50s01_material_description.html">Description du matériel de la plateforme système 5 barres</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Description mécanique de la plateforme système 5 barres</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Description mécanique de la plateforme système 5 barres</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#constitution-du-mecanisme">Constitution du mécanisme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#geometrie">Géométrie</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="p50s03_urdf.html">Génération de la description URDF du système 5 barres</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s04_modelling.html">Modélisation et équations de pilotage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s05_ros2_package.html">Package ROS2 de contrôle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s06_tests.html">Tests et validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s07_drawing.html">Dessiner avec le système 5 barres</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s08_simulation.html">Simulation du système 5 barres</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s09_real_tests.html">Essais sur le système réel</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p50s00_index.html#description-du-projet">Description du projet</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html">Ubuntu &amp; RPi &amp; ROS2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Cours : informatique industrielle &amp; ROS2</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../c00_introduction/p00s00_index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c01_create_and_publish_doc/p01s00_index.html">Premier projet &amp; doc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c02_first_ros2_project_pimped/p02s00_index.html">Tutoriel ROS2 épicé</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c03_test_your_code/p03s00_index.html">Tester le code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c04_collaborate_with_coders/p04s00_index.html">Les outils nécessaires pour collaborer entre codeurs</a></li>
 </ul>
 
         </div>
@@ -68,7 +86,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">Cours d'Informatique Industrielle avec ROS2</a>
+          <a href="../index.html">Système 5 barres avec ROS2</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -76,7 +94,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="p50s00_index.html">système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
+          <li class="breadcrumb-item"><a href="p50s00_index.html">Système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
       <li class="breadcrumb-item active">Description mécanique de la plateforme système 5 barres</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s02_mechanical_description.rst.txt" rel="nofollow"> Afficher la source de la page</a>
@@ -92,6 +110,27 @@
 <figure class="align-center">
 <img alt="../_images/schema_cinematique.svg" src="../_images/schema_cinematique.svg" />
 </figure>
+<section id="constitution-du-mecanisme">
+<h2>Constitution du mécanisme<a class="headerlink" href="#constitution-du-mecanisme" title="Lien vers cette rubrique"></a></h2>
+<div class="admonition-a-completer-par-ilian-etape-1 admonition">
+<p class="admonition-title">À compléter par Ilian (étape 1)</p>
+<ul class="simple">
+<li><p>rôle du bâti, des quatre bras et du porte-stylo</p></li>
+<li><p>liaisons pivots actives et passives</p></li>
+</ul>
+</div>
+</section>
+<section id="geometrie">
+<h2>Géométrie<a class="headerlink" href="#geometrie" title="Lien vers cette rubrique"></a></h2>
+<div class="admonition-a-completer-par-ilian-etape-1 admonition">
+<p class="admonition-title">À compléter par Ilian (étape 1)</p>
+<ul class="simple">
+<li><p>longueurs des barres et position du stylo, avec leur origine (schéma, CAO ou mesure)</p></li>
+<li><p>débattement des deux bras et butées</p></li>
+</ul>
+</div>
+<p>Les équations du mécanisme sont établies dans la page <a class="reference internal" href="p50s04_modelling.html#five-bars-modelling"><span class="std std-ref">Modélisation et équations de pilotage</span></a>.</p>
+</section>
 </section>
 
 
@@ -105,7 +144,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, Manuel YGUEL.</p>
+    <p>&#169; Copyright 2024, Manuel YGUEL (cours) - 2026, Ilian, Agathe et Félicien (projet).</p>
   </div>
 
   Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un

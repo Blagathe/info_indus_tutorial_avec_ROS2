@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Coopérer grâce aux pull requests &mdash; Documentation Cours d&#39;Informatique Industrielle avec ROS2 1.0.0</title>
+  <title>Coopérer grâce aux pull requests &mdash; Documentation Système 5 barres avec ROS2 1.0.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -29,7 +29,9 @@
       <script src="../_static/tabs.js?v=3030b3cb"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Recherche" href="../search.html" /> 
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="Pour aller plus loin : Comprendre git" href="p01s07_understand_git.html" />
+    <link rel="prev" title="Publier la documentation" href="p01s05_www_doc.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -41,7 +43,7 @@
           
           
           <a href="../index.html" class="icon icon-home">
-            Cours d'Informatique Industrielle avec ROS2
+            Système 5 barres avec ROS2
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -51,10 +53,39 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Travaux Pratiques</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Projet : système 5 barres</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html">système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html">Système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html">Ubuntu &amp; RPi &amp; ROS2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Cours : informatique industrielle &amp; ROS2</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../c00_introduction/p00s00_index.html">Introduction</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="p01s00_index.html">Premier projet &amp; doc</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="p01s01_quality_docs.html">Exemple de documentations de qualité</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p01s02_create_and_publish_doc.html">Création du projet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p01s03_git.html">Introduction au versionning avec git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p01s04_create_doc.html">Création d’une première documentation sphinx</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p01s05_www_doc.html">Publier la documentation</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Coopérer grâce aux pull requests</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#le-principe-du-travail-par-pull-request">Le principe du travail par pull request</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#preparer-le-terrain">Préparer le terrain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cloner-son-fork">Cloner son fork</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#creer-sa-branche-personnelle">Créer sa branche personnelle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pousser-sa-branche-sur-son-fork">Pousser sa branche sur son fork</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#faire-une-modification-personnelle">Faire une modification personnelle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ouvrir-une-pull-request">Ouvrir une pull request</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#voir-les-pull-requests-de-tout-le-monde">Voir les pull requests de tout le monde</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#refuser-toutes-les-pull-requests">Refuser toutes les pull requests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#commencez-a-collaborer">Commencez à collaborer !</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="p01s07_understand_git.html">Pour aller plus loin : Comprendre git</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../c02_first_ros2_project_pimped/p02s00_index.html">Tutoriel ROS2 épicé</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c03_test_your_code/p03s00_index.html">Tester le code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c04_collaborate_with_coders/p04s00_index.html">Les outils nécessaires pour collaborer entre codeurs</a></li>
 </ul>
 
         </div>
@@ -63,7 +94,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">Cours d'Informatique Industrielle avec ROS2</a>
+          <a href="../index.html">Système 5 barres avec ROS2</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -71,6 +102,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="p01s00_index.html">Premier projet &amp; doc</a></li>
       <li class="breadcrumb-item active">Coopérer grâce aux pull requests</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/c01_create_and_publish_doc/p01s06_cooperate_by_pull_request.rst.txt" rel="nofollow"> Afficher la source de la page</a>
@@ -182,7 +214,7 @@ Personne n’est un cas particulier, et le projet survit au départ de n’impor
 <a class="reference internal image-reference" href="../_images/your_organizations_menu.png"><img alt="Menu du compte github ouvert, l'entrée « Your organizations » est entourée." src="../_images/your_organizations_menu.png" style="width: 45%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">L’entrée <code class="docutils literal notranslate"><span class="pre">Your</span> <span class="pre">organizations</span></code> dans le menu de votre photo de profil. <br>
+<p><span class="caption-number">Fig. 8 </span><span class="caption-text">L’entrée <code class="docutils literal notranslate"><span class="pre">Your</span> <span class="pre">organizations</span></code> dans le menu de votre photo de profil. <br>
 <em>Source : documentation officielle de GitHub (dépôt ``github/docs``, licence CC BY 4.0).</em></span><a class="headerlink" href="#id1" title="Lien vers cette image"></a></p>
 </figcaption>
 </figure>
@@ -206,7 +238,7 @@ Personne n’est un cas particulier, et le projet survit au départ de n’impor
 <a class="reference internal image-reference" href="../_images/fork_button.png"><img alt="Page d'accueil d'un dépôt github, le bouton « Fork » est entouré." src="../_images/fork_button.png" style="width: 80%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Le bouton <code class="docutils literal notranslate"><span class="pre">Fork</span></code>, dans la barre de boutons en haut à droite de la page du dépôt. <br>
+<p><span class="caption-number">Fig. 9 </span><span class="caption-text">Le bouton <code class="docutils literal notranslate"><span class="pre">Fork</span></code>, dans la barre de boutons en haut à droite de la page du dépôt. <br>
 <em>Source : documentation officielle de GitHub (dépôt ``github/docs``, licence CC BY 4.0).</em></span><a class="headerlink" href="#id2" title="Lien vers cette image"></a></p>
 </figcaption>
 </figure>
@@ -401,7 +433,7 @@ Faites ce second point plus tard, par une pull request : ce sera votre première
 <a class="reference internal image-reference" href="../_images/compare_and_pull_request_button.png"><img alt="Bandeau jaune « octo-repo had recent pushes less than a minute ago » avec un bouton vert « Compare &amp; pull request »." src="../_images/compare_and_pull_request_button.png" style="width: 80%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Le bandeau qui apparaît sur votre fork juste après le <code class="docutils literal notranslate"><span class="pre">push</span></code>, avec le bouton <code class="docutils literal notranslate"><span class="pre">Compare</span> <span class="pre">&amp;</span> <span class="pre">pull</span> <span class="pre">request</span></code>. <br>
+<p><span class="caption-number">Fig. 10 </span><span class="caption-text">Le bandeau qui apparaît sur votre fork juste après le <code class="docutils literal notranslate"><span class="pre">push</span></code>, avec le bouton <code class="docutils literal notranslate"><span class="pre">Compare</span> <span class="pre">&amp;</span> <span class="pre">pull</span> <span class="pre">request</span></code>. <br>
 <em>Source : documentation officielle de GitHub (dépôt ``github/docs``, licence CC BY 4.0).</em></span><a class="headerlink" href="#id3" title="Lien vers cette image"></a></p>
 </figcaption>
 </figure>
@@ -409,7 +441,7 @@ Faites ce second point plus tard, par une pull request : ce sera votre première
 <a class="reference internal image-reference" href="../_images/open_a_pull_request_base_head.png"><img alt="Page « Open a pull request » montrant la ligne base repository, base, head repository, compare." src="../_images/open_a_pull_request_base_head.png" style="width: 80%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">La ligne de comparaison de la page <code class="docutils literal notranslate"><span class="pre">Open</span> <span class="pre">a</span> <span class="pre">pull</span> <span class="pre">request</span></code>. Ici <code class="docutils literal notranslate"><span class="pre">base</span> <span class="pre">repository</span></code> est le dépôt d’une organisation (<code class="docutils literal notranslate"><span class="pre">octo-org</span></code>) et <code class="docutils literal notranslate"><span class="pre">head</span> <span class="pre">repository</span></code> le fork personnel (<code class="docutils literal notranslate"><span class="pre">octocat</span></code>) : c’est exactement votre situation. <br>
+<p><span class="caption-number">Fig. 11 </span><span class="caption-text">La ligne de comparaison de la page <code class="docutils literal notranslate"><span class="pre">Open</span> <span class="pre">a</span> <span class="pre">pull</span> <span class="pre">request</span></code>. Ici <code class="docutils literal notranslate"><span class="pre">base</span> <span class="pre">repository</span></code> est le dépôt d’une organisation (<code class="docutils literal notranslate"><span class="pre">octo-org</span></code>) et <code class="docutils literal notranslate"><span class="pre">head</span> <span class="pre">repository</span></code> le fork personnel (<code class="docutils literal notranslate"><span class="pre">octocat</span></code>) : c’est exactement votre situation. <br>
 <em>Source : documentation officielle de GitHub (dépôt ``github/docs``, licence CC BY 4.0).</em></span><a class="headerlink" href="#id4" title="Lien vers cette image"></a></p>
 </figcaption>
 </figure>
@@ -429,7 +461,7 @@ Faites ce second point plus tard, par une pull request : ce sera votre première
 <a class="reference internal image-reference" href="../_images/pull_requests_tab.png"><img alt="Barre d'onglets d'un dépôt github, l'onglet « Pull requests » et son compteur sont entourés." src="../_images/pull_requests_tab.png" style="width: 80%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">L’onglet <code class="docutils literal notranslate"><span class="pre">Pull</span> <span class="pre">requests</span></code> du dépôt principal, et son compteur de pull requests ouvertes. <br>
+<p><span class="caption-number">Fig. 12 </span><span class="caption-text">L’onglet <code class="docutils literal notranslate"><span class="pre">Pull</span> <span class="pre">requests</span></code> du dépôt principal, et son compteur de pull requests ouvertes. <br>
 <em>Source : documentation officielle de GitHub (dépôt ``github/docs``, licence CC BY 4.0).</em></span><a class="headerlink" href="#id5" title="Lien vers cette image"></a></p>
 </figcaption>
 </figure>
@@ -437,7 +469,7 @@ Faites ce second point plus tard, par une pull request : ce sera votre première
 <a class="reference internal image-reference" href="../_images/pull_request_files_changed.png"><img alt="Pull request ouverte sur l'onglet « Files changed », montrant un diff ligne à ligne." src="../_images/pull_request_files_changed.png" style="width: 80%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Une pull request, ouverte sur son onglet <code class="docutils literal notranslate"><span class="pre">Files</span> <span class="pre">changed</span></code> : le <code class="docutils literal notranslate"><span class="pre">diff</span></code> est affiché ligne à ligne, en rouge ce qui est retiré, en vert ce qui est ajouté. Les onglets <code class="docutils literal notranslate"><span class="pre">Conversation</span></code>, <code class="docutils literal notranslate"><span class="pre">Commits</span></code>, <code class="docutils literal notranslate"><span class="pre">Checks</span></code> et <code class="docutils literal notranslate"><span class="pre">Files</span> <span class="pre">changed</span></code> sont visibles en haut. <br>
+<p><span class="caption-number">Fig. 13 </span><span class="caption-text">Une pull request, ouverte sur son onglet <code class="docutils literal notranslate"><span class="pre">Files</span> <span class="pre">changed</span></code> : le <code class="docutils literal notranslate"><span class="pre">diff</span></code> est affiché ligne à ligne, en rouge ce qui est retiré, en vert ce qui est ajouté. Les onglets <code class="docutils literal notranslate"><span class="pre">Conversation</span></code>, <code class="docutils literal notranslate"><span class="pre">Commits</span></code>, <code class="docutils literal notranslate"><span class="pre">Checks</span></code> et <code class="docutils literal notranslate"><span class="pre">Files</span> <span class="pre">changed</span></code> sont visibles en haut. <br>
 <em>Source : documentation officielle de GitHub (dépôt ``github/docs``, licence CC BY 4.0).</em></span><a class="headerlink" href="#id6" title="Lien vers cette image"></a></p>
 </figcaption>
 </figure>
@@ -488,12 +520,15 @@ Les noms de dépôts et de comptes qu’on y voit (<code class="docutils literal
 
            </div>
           </div>
-          <footer>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="p01s05_www_doc.html" class="btn btn-neutral float-left" title="Publier la documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="p01s07_understand_git.html" class="btn btn-neutral float-right" title="Pour aller plus loin : Comprendre git" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, Manuel YGUEL.</p>
+    <p>&#169; Copyright 2024, Manuel YGUEL (cours) - 2026, Ilian, Agathe et Félicien (projet).</p>
   </div>
 
   Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un

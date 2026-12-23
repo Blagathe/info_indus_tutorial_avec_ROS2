@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Écrire des tests C++ avec Google Test &mdash; Documentation Cours d&#39;Informatique Industrielle avec ROS2 1.0.0</title>
+  <title>Écrire des tests C++ avec Google Test &mdash; Documentation Système 5 barres avec ROS2 1.0.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -26,7 +26,9 @@
       <script src="../_static/design-tabs.js?v=f930bc37"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Recherche" href="../search.html" /> 
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="Écrire des tests pour du code Python" href="p03s03_write_tests_for_python.html" />
+    <link rel="prev" title="Lancer les tests de ROS2 et les analyser" href="p03s01_run_ros2_tests.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -38,7 +40,7 @@
           
           
           <a href="../index.html" class="icon icon-home">
-            Cours d'Informatique Industrielle avec ROS2
+            Système 5 barres avec ROS2
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -48,10 +50,69 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Travaux Pratiques</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Projet : système 5 barres</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html">système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html">Système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html">Ubuntu &amp; RPi &amp; ROS2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Cours : informatique industrielle &amp; ROS2</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../c00_introduction/p00s00_index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c01_create_and_publish_doc/p01s00_index.html">Premier projet &amp; doc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c02_first_ros2_project_pimped/p02s00_index.html">Tutoriel ROS2 épicé</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="p03s00_index.html">Tester le code</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="p03s01_run_ros2_tests.html">Lancer les tests de ROS2 et les analyser</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Écrire des tests C++ avec Google Test</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#le-projet-support-5-barres">Le projet support : 5 barres</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#installer-l-environnement">Installer l’environnement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#voir-le-robot-avant-d-ecrire-une-ligne">Voir le robot avant d’écrire une ligne</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#commencer-par-les-tests-la-demarche-tdd">Commencer par les tests : la démarche TDD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#les-briques-de-base-de-gtest">Les briques de base de gtest</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#declarer-un-cas-de-test">Déclarer un cas de test</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#assert-ou-expect-savoir-lequel-choisir"><code class="docutils literal notranslate"><span class="pre">ASSERT_*</span></code> ou <code class="docutils literal notranslate"><span class="pre">EXPECT_*</span></code> : savoir lequel choisir</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#comparer-des-flottants-expect-near">Comparer des flottants : <code class="docutils literal notranslate"><span class="pre">EXPECT_NEAR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#documenter-un-echec-messages-et-scoped-trace">Documenter un échec : messages et <code class="docutils literal notranslate"><span class="pre">SCOPED_TRACE</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#les-fixtures-partager-un-contexte-entre-tests">Les fixtures : partager un contexte entre tests</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#reutiliser-une-fixture-sous-plusieurs-noms">Réutiliser une fixture sous plusieurs noms</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#que-verifient-les-tests-du-5-barres">Que vérifient les tests du 5 barres ?</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#un-cas-nominal-simple-verifiable-a-la-main">Un cas nominal simple, vérifiable à la main</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#un-balayage-de-l-espace-de-travail">Un balayage de l’espace de travail</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#une-propriete-qui-attrape-une-erreur-precise">Une propriété qui attrape une erreur précise</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#des-invariants">Des invariants</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#les-cas-d-erreur">Les cas d’erreur</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#un-test-du-banc-de-test-lui-meme">Un test du banc de test lui-même</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#integrer-les-tests-au-paquet-ros-2">Intégrer les tests au paquet ROS 2</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#declarer-le-test-dans-cmakelists-txt">Déclarer le test dans <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#declarer-les-dependances-dans-package-xml">Déclarer les dépendances dans <code class="docutils literal notranslate"><span class="pre">package.xml</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#trouver-une-bibliotheque-sans-support-cmake">Trouver une bibliothèque sans support CMake</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#lancer-les-tests">Lancer les tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#lire-et-interpreter-un-echec">Lire et interpréter un échec</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#l-etat-initial-du-projet">L’état initial du projet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#un-echec-qui-revele-une-vraie-erreur">Un échec qui révèle une vraie erreur</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#les-trois-questions-a-se-poser-devant-un-echec">Les trois questions à se poser devant un échec</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#ce-qui-fait-un-bon-test">Ce qui fait un bon test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#exercices">Exercices</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="p03s03_write_tests_for_python.html">Écrire des tests pour du code Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p03s04_use_simulation_to_write_tests.html">Utiliser la simulation pour écrire des tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p03s05_create_CI_for_automatically_runing_your_tests.html">Exécuter les tests automatiquement : l’intégration continue</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p03s06_cheatsheet_five_bars.html">Aide-mémoire : les commandes du 5 barres</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../c04_collaborate_with_coders/p04s00_index.html">Les outils nécessaires pour collaborer entre codeurs</a></li>
 </ul>
 
         </div>
@@ -60,7 +121,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">Cours d'Informatique Industrielle avec ROS2</a>
+          <a href="../index.html">Système 5 barres avec ROS2</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -68,6 +129,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="p03s00_index.html">Tester le code</a></li>
       <li class="breadcrumb-item active">Écrire des tests C++ avec Google Test</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/c03_test_your_code/p03s02_write_tests_with_gtest.rst.txt" rel="nofollow"> Afficher la source de la page</a>
@@ -101,7 +163,7 @@ Il simule le système 5 barres étudié en travaux pratiques (voir <a class="ref
 <a class="reference internal image-reference" href="../_images/schema_cinematique.svg"><img alt="../_images/schema_cinematique.svg" src="../_images/schema_cinematique.svg" style="width: 70%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Schéma cinématique du système 5 barres. Les deux moteurs imposent les angles absolus <code class="docutils literal notranslate"><span class="pre">q1</span></code> (bras gauche <code class="docutils literal notranslate"><span class="pre">A1A2</span></code>) et <code class="docutils literal notranslate"><span class="pre">q4</span></code> (bras droit <code class="docutils literal notranslate"><span class="pre">A5A4</span></code>) ; la chaîne se referme en <code class="docutils literal notranslate"><span class="pre">A3</span></code> ; le stylo est porté par l’avant-bras gauche, <strong>décalé</strong> par rapport à <code class="docutils literal notranslate"><span class="pre">A3</span></code>.</span><a class="headerlink" href="#id1" title="Lien vers cette image"></a></p>
+<p><span class="caption-number">Fig. 14 </span><span class="caption-text">Schéma cinématique du système 5 barres. Les deux moteurs imposent les angles absolus <code class="docutils literal notranslate"><span class="pre">q1</span></code> (bras gauche <code class="docutils literal notranslate"><span class="pre">A1A2</span></code>) et <code class="docutils literal notranslate"><span class="pre">q4</span></code> (bras droit <code class="docutils literal notranslate"><span class="pre">A5A4</span></code>) ; la chaîne se referme en <code class="docutils literal notranslate"><span class="pre">A3</span></code> ; le stylo est porté par l’avant-bras gauche, <strong>décalé</strong> par rapport à <code class="docutils literal notranslate"><span class="pre">A3</span></code>.</span><a class="headerlink" href="#id1" title="Lien vers cette image"></a></p>
 </figcaption>
 </figure>
 <p>Les paquets utiles pour ce chapitre sont :</p>
@@ -129,7 +191,7 @@ Il simule le système 5 barres étudié en travaux pratiques (voir <a class="ref
 </table>
 <p>Le code à écrire est volontairement livré vide : seules les signatures et les conventions sont données.</p>
 <div class="literal-block-wrapper docutils container" id="id2">
-<div class="code-block-caption"><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/include/five_bars_kinematics/kinematics.hpp</span></code> — les structures et les deux fonctions à implémenter</span><a class="headerlink" href="#id2" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 10 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/include/five_bars_kinematics/kinematics.hpp</span></code> — les structures et les deux fonctions à implémenter</span><a class="headerlink" href="#id2" title="Lien vers ce code"></a></div>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">/// Paramètres géométriques (m). Voir five_bars_description/config/geometry.yaml.</span>
 <span class="k">struct</span><span class="w"> </span><span class="nc">Geometry</span>
 <span class="p">{</span>
@@ -167,7 +229,7 @@ Il simule le système 5 barres étudié en travaux pratiques (voir <a class="ref
 </div>
 </div>
 <div class="literal-block-wrapper docutils container" id="id3">
-<div class="code-block-caption"><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/src/kinematics.cpp</span></code> — l’état initial du code à écrire</span><a class="headerlink" href="#id3" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 11 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/src/kinematics.cpp</span></code> — l’état initial du code à écrire</span><a class="headerlink" href="#id3" title="Lien vers ce code"></a></div>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Modèles géométriques du système 5 barres — À IMPLÉMENTER.</span>
 <span class="c1">// Voir include/five_bars_kinematics/kinematics.hpp pour les conventions.</span>
 
@@ -551,7 +613,7 @@ Un fichier de test est un fichier <code class="docutils literal notranslate"><sp
 <p>Les tests du 5 barres en donnent une illustration directe : les fonctions renvoient un <code class="docutils literal notranslate"><span class="pre">std::optional</span></code>, et déréférencer un <code class="docutils literal notranslate"><span class="pre">std::optional</span></code> vide est un comportement indéfini.
 Il faut donc <strong>arrêter</strong> le test si la solution est absente, puis seulement comparer les coordonnées :</p>
 <div class="literal-block-wrapper docutils container" id="id4">
-<div class="code-block-caption"><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">ASSERT_TRUE</span></code> avant déréférencement, puis <code class="docutils literal notranslate"><span class="pre">EXPECT_NEAR</span></code> sur chaque coordonnée</span><a class="headerlink" href="#id4" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 12 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">ASSERT_TRUE</span></code> avant déréférencement, puis <code class="docutils literal notranslate"><span class="pre">EXPECT_NEAR</span></code> sur chaque coordonnée</span><a class="headerlink" href="#id4" title="Lien vers ce code"></a></div>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">TEST_F</span><span class="p">(</span><span class="n">ForwardKinematics</span><span class="p">,</span><span class="w"> </span><span class="n">HomeConfiguration</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sim_</span><span class="o">-&gt;</span><span class="n">measuredAngles</span><span class="p">();</span>
@@ -576,7 +638,7 @@ Deux calculs flottants mathématiquement équivalents ne donnent presque jamais 
 <p>La tolérance n’est pas une valeur magique : c’est une <strong>décision d’ingénierie</strong> qui doit être justifiée et documentée.
 Dans le projet, les trois tolérances utilisées sont déclarées et commentées en un seul endroit :</p>
 <div class="literal-block-wrapper docutils container" id="id5">
-<div class="code-block-caption"><span class="caption-text">Les tolérances du projet, avec leur justification physique</span><a class="headerlink" href="#id5" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 13 </span><span class="caption-text">Les tolérances du projet, avec leur justification physique</span><a class="headerlink" href="#id5" title="Lien vers ce code"></a></div>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">constexpr</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">kPosTol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e-4</span><span class="p">;</span><span class="w">     </span><span class="c1">// 0.1 mm entre modèle et simulation</span>
 <span class="k">constexpr</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">kAngleTol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e-3</span><span class="p">;</span><span class="w">   </span><span class="c1">// rad</span>
 <span class="k">constexpr</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">kReachTol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">5e-4</span><span class="p">;</span><span class="w">   </span><span class="c1">// 0.5 mm après asservissement simulé</span>
@@ -606,7 +668,7 @@ Deux mécanismes y contribuent.</p>
 <p>Ensuite, quand un test boucle sur plusieurs jeux de données, l’affichage ne dit pas <em>quelle</em> itération a échoué.
 <code class="docutils literal notranslate"><span class="pre">SCOPED_TRACE</span></code> ajoute cette information à tous les échecs survenant dans sa portée :</p>
 <div class="literal-block-wrapper docutils container" id="id6">
-<div class="code-block-caption"><span class="caption-text">Une boucle sur 16 configurations, chaque échec étant daté par ses angles</span><a class="headerlink" href="#id6" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 14 </span><span class="caption-text">Une boucle sur 16 configurations, chaque échec étant daté par ses angles</span><a class="headerlink" href="#id6" title="Lien vers ce code"></a></div>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">TEST_F</span><span class="p">(</span><span class="n">ForwardKinematics</span><span class="p">,</span><span class="w"> </span><span class="n">MatchesMujocoSimulation</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">[</span><span class="n">q1d</span><span class="p">,</span><span class="w"> </span><span class="n">q4d</span><span class="p">]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">jointGrid</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
@@ -658,7 +720,7 @@ Quatre points d’entrée sont disponibles :</p>
 </table>
 <p>Dans le projet, le modèle MuJoCo est chargé une seule fois pour toute la suite, mais la simulation est <strong>remise à son état initial avant chaque test</strong> :</p>
 <div class="literal-block-wrapper docutils container" id="id7">
-<div class="code-block-caption"><span class="caption-text">La fixture <code class="docutils literal notranslate"><span class="pre">MujocoFixture</span></code></span><a class="headerlink" href="#id7" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 15 </span><span class="caption-text">La fixture <code class="docutils literal notranslate"><span class="pre">MujocoFixture</span></code></span><a class="headerlink" href="#id7" title="Lien vers ce code"></a></div>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Une simulation partagée par toute la suite (chargement du MJCF une seule fois).</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">MujocoFixture</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="o">::</span><span class="n">testing</span><span class="o">::</span><span class="n">Test</span>
 <span class="p">{</span>
@@ -730,7 +792,7 @@ Le test <code class="docutils literal notranslate"><span class="pre">MatchesMujo
 <p>Certains tests sont écrits pour piéger une <strong>erreur que l’on sait probable</strong>.
 Ici, l’erreur classique est de confondre la pointe du stylo avec le point de fermeture <code class="docutils literal notranslate"><span class="pre">A3</span></code>, alors que le stylo en est décalé de 16 mm et 21 mm :</p>
 <div class="literal-block-wrapper docutils container" id="id8">
-<div class="code-block-caption"><span class="caption-text">Un test dont le seul but est de détecter l’oubli du décalage du stylo</span><a class="headerlink" href="#id8" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 16 </span><span class="caption-text">Un test dont le seul but est de détecter l’oubli du décalage du stylo</span><a class="headerlink" href="#id8" title="Lien vers ce code"></a></div>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">TEST_F</span><span class="p">(</span><span class="n">ForwardKinematics</span><span class="p">,</span><span class="w"> </span><span class="n">PenOffsetIsTakenIntoAccount</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">  </span><span class="c1">// Le stylo n'est PAS en A3 : un modèle qui l'oublie doit échouer ici.</span>
@@ -751,7 +813,7 @@ Ici, l’erreur classique est de confondre la pointe du stylo avec le point de f
 Les invariants sont des tests particulièrement rentables : ils sont courts et couvrent un grand nombre de cas.</p>
 <p>Ici, le modèle inverse doit défaire exactement ce que fait le modèle direct :</p>
 <div class="literal-block-wrapper docutils container" id="id9">
-<div class="code-block-caption"><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">IK</span> <span class="pre">∘</span> <span class="pre">FK</span> <span class="pre">=</span> <span class="pre">identité</span></code>, vérifiée à 10<sup>-9</sup> rad</span><a class="headerlink" href="#id9" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 17 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">IK</span> <span class="pre">∘</span> <span class="pre">FK</span> <span class="pre">=</span> <span class="pre">identité</span></code>, vérifiée à 10<sup>-9</sup> rad</span><a class="headerlink" href="#id9" title="Lien vers ce code"></a></div>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">TEST_F</span><span class="p">(</span><span class="n">InverseKinematics</span><span class="p">,</span><span class="w"> </span><span class="n">InverseOfForwardIsIdentity</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">[</span><span class="n">q1d</span><span class="p">,</span><span class="w"> </span><span class="n">q4d</span><span class="p">]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">jointGrid</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
@@ -780,7 +842,7 @@ C’est pourquoi il faut le combiner avec les tests de comparaison à une réfé
 <p>Un code n’est spécifié que si l’on sait ce qu’il fait des entrées invalides.
 Les deux fonctions doivent renvoyer un <code class="docutils literal notranslate"><span class="pre">std::optional</span></code> vide pour une configuration non assemblable ou un point inatteignable, et les tests le vérifient explicitement :</p>
 <div class="literal-block-wrapper docutils container" id="id10">
-<div class="code-block-caption"><span class="caption-text">Cas d’erreur du modèle inverse : point trop loin, et point sur l’axe moteur</span><a class="headerlink" href="#id10" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 18 </span><span class="caption-text">Cas d’erreur du modèle inverse : point trop loin, et point sur l’axe moteur</span><a class="headerlink" href="#id10" title="Lien vers ce code"></a></div>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">TEST_F</span><span class="p">(</span><span class="n">InverseKinematics</span><span class="p">,</span><span class="w"> </span><span class="n">UnreachablePointReturnsNullopt</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">  </span><span class="n">EXPECT_TRUE</span><span class="p">(</span><span class="n">inverseKinematics</span><span class="p">({</span><span class="mf">0.07</span><span class="p">,</span><span class="w"> </span><span class="mf">0.17</span><span class="p">},</span><span class="w"> </span><span class="n">geometry_</span><span class="p">).</span><span class="n">has_value</span><span class="p">());</span>
@@ -798,7 +860,7 @@ C’est un détail important : sans lui, une fonction qui renverrait systématiq
 <p>Enfin, la suite <code class="docutils literal notranslate"><span class="pre">SimulationHarness</span></code> ne teste pas le code de l’étudiant : elle vérifie que la <strong>référence</strong> est digne de confiance (le stylo est bien là où la CAO l’annonce, et la simulation suit bien les consignes).
 Ces deux tests doivent passer dès le départ.</p>
 <div class="literal-block-wrapper docutils container" id="id11">
-<div class="code-block-caption"><span class="caption-text">Les seuls tests qui passent dans le projet livré</span><a class="headerlink" href="#id11" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 19 </span><span class="caption-text">Les seuls tests qui passent dans le projet livré</span><a class="headerlink" href="#id11" title="Lien vers ce code"></a></div>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">TEST_F</span><span class="p">(</span><span class="n">SimulationHarness</span><span class="p">,</span><span class="w"> </span><span class="n">HomePenPositionMatchesCad</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">pen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sim_</span><span class="o">-&gt;</span><span class="n">penPosition</span><span class="p">();</span>
@@ -827,7 +889,7 @@ Sinon, un échec est ambigu : le code est-il faux, ou la référence ?</p>
 <p>ROS 2 fournit l’enrobage <code class="docutils literal notranslate"><span class="pre">ament_add_gtest</span></code>, qui compile le fichier de test, le lie à Google Test et l’enregistre auprès de <code class="docutils literal notranslate"><span class="pre">ctest</span></code> en produisant un rapport XML exploitable par <code class="docutils literal notranslate"><span class="pre">colcon</span></code> et par la CI.</p>
 <p>Tout le bloc de test est placé sous <code class="docutils literal notranslate"><span class="pre">if(BUILD_TESTING)</span></code> : les tests ne sont alors compilés que lorsqu’on le demande, et une compilation de production n’a pas besoin des dépendances de test.</p>
 <div class="literal-block-wrapper docutils container" id="id12">
-<div class="code-block-caption"><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/CMakeLists.txt</span></code> — déclaration des tests</span><a class="headerlink" href="#id12" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 20 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/CMakeLists.txt</span></code> — déclaration des tests</span><a class="headerlink" href="#id12" title="Lien vers ce code"></a></div>
 <div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="c"># --- Tests : vérité terrain = simulation MuJoCo headless ---</span>
 <span class="nb">if</span><span class="p">(</span><span class="s">BUILD_TESTING</span><span class="p">)</span>
 <span class="w">  </span><span class="nb">find_package</span><span class="p">(</span><span class="s">ament_cmake_gtest</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
@@ -862,7 +924,7 @@ Sinon, un échec est ambigu : le code est-il faux, ou la référence ?</p>
 <p>Ce dernier point est une bonne pratique générale : un test ne doit pas dépendre du répertoire depuis lequel on le lance.
 Le code de test accepte les deux sources, la variable d’environnement ayant priorité, ce qui permet de rejouer le test à la main sur un autre modèle :</p>
 <div class="literal-block-wrapper docutils container" id="id13">
-<div class="code-block-caption"><span class="caption-text">Localisation du modèle : variable d’environnement, sinon valeur fournie à la compilation</span><a class="headerlink" href="#id13" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 21 </span><span class="caption-text">Localisation du modèle : variable d’environnement, sinon valeur fournie à la compilation</span><a class="headerlink" href="#id13" title="Lien vers ce code"></a></div>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">/// Chemin du MJCF : $FIVE_BARS_MJCF sinon celui fixé à la compilation (paquet five_bars_description).</span>
 <span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="nf">modelPath</span><span class="p">()</span>
 <span class="p">{</span>
@@ -884,7 +946,7 @@ Le code de test accepte les deux sources, la variable d’environnement ayant pr
 <p>Les dépendances utilisées <strong>uniquement</strong> par les tests se déclarent avec <code class="docutils literal notranslate"><span class="pre">&lt;test_depend&gt;</span></code>.
 Elles ne sont alors pas nécessaires pour installer et faire tourner le paquet en production.</p>
 <div class="literal-block-wrapper docutils container" id="id14">
-<div class="code-block-caption"><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/package.xml</span></code> — dépendances de test</span><a class="headerlink" href="#id14" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 22 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/package.xml</span></code> — dépendances de test</span><a class="headerlink" href="#id14" title="Lien vers ce code"></a></div>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="nt">&lt;test_depend&gt;</span>ament_cmake_gtest<span class="nt">&lt;/test_depend&gt;</span>
 <span class="w">  </span><span class="nt">&lt;test_depend&gt;</span>ament_cmake_pytest<span class="nt">&lt;/test_depend&gt;</span>
 <span class="w">  </span><span class="nt">&lt;test_depend&gt;</span>five_bars_description<span class="nt">&lt;/test_depend&gt;</span>
@@ -907,7 +969,7 @@ C’est une situation courante, et la bonne réaction est de la <strong>document
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text"><code class="docutils literal notranslate"><span class="pre">cmake/FindMuJoCo.cmake</span></code></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <div class="literal-block-wrapper docutils container" id="id15">
-<div class="code-block-caption"><span class="caption-text">cmake/FindMuJoCo.cmake</span><a class="headerlink" href="#id15" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 23 </span><span class="caption-text">cmake/FindMuJoCo.cmake</span><a class="headerlink" href="#id15" title="Lien vers ce code"></a></div>
 <div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="c"># FindMuJoCo.cmake — trouve la bibliothèque C de MuJoCo et crée la cible MuJoCo::MuJoCo.</span>
 <span class="c">#</span>
 <span class="c"># Ordre de recherche :</span>
@@ -1194,12 +1256,15 @@ C’est précisément l’expérience à faire pour vérifier qu’un test « a 
 
            </div>
           </div>
-          <footer>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="p03s01_run_ros2_tests.html" class="btn btn-neutral float-left" title="Lancer les tests de ROS2 et les analyser" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="p03s03_write_tests_for_python.html" class="btn btn-neutral float-right" title="Écrire des tests pour du code Python" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, Manuel YGUEL.</p>
+    <p>&#169; Copyright 2024, Manuel YGUEL (cours) - 2026, Ilian, Agathe et Félicien (projet).</p>
   </div>
 
   Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
