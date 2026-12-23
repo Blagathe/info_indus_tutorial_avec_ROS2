@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Exécuter les tests automatiquement : l’intégration continue &mdash; Documentation Système 5 barres avec ROS2 1.0.0</title>
+  <title>Exécuter les tests automatiquement : l’intégration continue &mdash; Documentation Cours d&#39;Informatique Industrielle avec ROS2 1.0.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -26,9 +26,7 @@
       <script src="../_static/design-tabs.js?v=f930bc37"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Recherche" href="../search.html" />
-    <link rel="next" title="Aide-mémoire : les commandes du 5 barres" href="p03s06_cheatsheet_five_bars.html" />
-    <link rel="prev" title="Utiliser la simulation pour écrire des tests" href="p03s04_use_simulation_to_write_tests.html" /> 
+    <link rel="search" title="Recherche" href="../search.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -40,7 +38,7 @@
           
           
           <a href="../index.html" class="icon icon-home">
-            Système 5 barres avec ROS2
+            Cours d'Informatique Industrielle avec ROS2
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -50,52 +48,10 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Projet : système 5 barres</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Travaux Pratiques</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html">Système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html">système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html">Ubuntu &amp; RPi &amp; ROS2</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Cours : informatique industrielle &amp; ROS2</span></p>
-<ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../c00_introduction/p00s00_index.html">Introduction</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../c01_create_and_publish_doc/p01s00_index.html">Premier projet &amp; doc</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../c02_first_ros2_project_pimped/p02s00_index.html">Tutoriel ROS2 épicé</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="p03s00_index.html">Tester le code</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="p03s01_run_ros2_tests.html">Lancer les tests de ROS2 et les analyser</a></li>
-<li class="toctree-l2"><a class="reference internal" href="p03s02_write_tests_with_gtest.html">Écrire des tests C++ avec Google Test</a></li>
-<li class="toctree-l2"><a class="reference internal" href="p03s03_write_tests_for_python.html">Écrire des tests pour du code Python</a></li>
-<li class="toctree-l2"><a class="reference internal" href="p03s04_use_simulation_to_write_tests.html">Utiliser la simulation pour écrire des tests</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Exécuter les tests automatiquement : l’intégration continue</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#ce-que-la-ci-apporte-reellement">Ce que la CI apporte réellement</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#premiere-condition-un-environnement-reproductible">Première condition : un environnement reproductible</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#le-probleme-que-docker-resout">Le problème que Docker résout</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#trois-etages-pour-trois-usages">Trois étages, pour trois usages</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#figer-les-versions">Figer les versions</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#une-seule-version-de-mujoco-pour-les-deux-langages">Une seule version de MuJoCo pour les deux langages</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#le-point-d-entree">Le point d’entrée</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#le-workflow-github-actions">Le workflow GitHub Actions</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#quand-la-ci-se-declenche">Quand la CI se déclenche</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#les-permissions">Les permissions</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#les-etapes">Les étapes</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#executer-la-meme-chose-sur-sa-machine">Exécuter la même chose sur sa machine</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#le-cas-particulier-de-ce-projet-une-ci-rouge-volontairement">Le cas particulier de ce projet : une CI rouge, volontairement</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#completer-la-ci">Compléter la CI</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#proteger-la-branche-principale">Protéger la branche principale</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#verifier-aussi-le-style">Vérifier aussi le style</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#quelques-extensions-utiles">Quelques extensions utiles</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#exercices">Exercices</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="p03s06_cheatsheet_five_bars.html">Aide-mémoire : les commandes du 5 barres</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../c04_collaborate_with_coders/p04s00_index.html">Les outils nécessaires pour collaborer entre codeurs</a></li>
 </ul>
 
         </div>
@@ -104,7 +60,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">Système 5 barres avec ROS2</a>
+          <a href="../index.html">Cours d'Informatique Industrielle avec ROS2</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -112,7 +68,6 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="p03s00_index.html">Tester le code</a></li>
       <li class="breadcrumb-item active">Exécuter les tests automatiquement : l’intégration continue</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/c03_test_your_code/p03s05_create_CI_for_automatically_runing_your_tests.rst.txt" rel="nofollow"> Afficher la source de la page</a>
@@ -158,7 +113,7 @@ C’est aussi pourquoi il faut à tout prix éliminer les tests instables (<em>f
 Installer cela « à la main » sur le serveur de CI serait long, fragile et non reproductible : la version installée dépendrait du jour de l’installation.</p>
 <p>C’est précisément le problème que résout une <strong>image Docker</strong> : une description exécutable d’un système complet, qui donne le même environnement sur le serveur de CI, sur votre machine, et sur celle de votre collègue — quelle que soit la distribution qu’il utilise.</p>
 <div class="literal-block-wrapper docutils container" id="id1">
-<div class="code-block-caption"><span class="caption-number">Code source 46 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">docker/Dockerfile</span></code></span><a class="headerlink" href="#id1" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">docker/Dockerfile</span></code></span><a class="headerlink" href="#id1" title="Lien vers ce code"></a></div>
 <div class="highlight-docker notranslate"><div class="highlight"><pre><span></span><span class="c"># Image ROS 2 Jazzy + MuJoCo (Python ET C) + Google Test + système 5 barres.</span>
 <span class="c">#</span>
 <span class="c"># Build context = repository root (the image copies src/). From the repository root:</span>
@@ -302,7 +257,7 @@ Une image Docker qui échoue à la construction est un problème facile ; une im
 <section id="le-point-d-entree">
 <h3>Le point d’entrée<a class="headerlink" href="#le-point-d-entree" title="Lien vers cette rubrique"></a></h3>
 <div class="literal-block-wrapper docutils container" id="id2">
-<div class="code-block-caption"><span class="caption-number">Code source 47 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">docker/entrypoint.sh</span></code></span><a class="headerlink" href="#id2" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">docker/entrypoint.sh</span></code></span><a class="headerlink" href="#id2" title="Lien vers ce code"></a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
 <span class="nb">set</span><span class="w"> </span>-e
 <span class="nb">source</span><span class="w"> </span><span class="s2">"/opt/ros/</span><span class="si">${</span><span class="nv">ROS_DISTRO</span><span class="si">}</span><span class="s2">/setup.bash"</span>
@@ -320,7 +275,7 @@ Une image Docker qui échoue à la construction est un problème facile ; une im
 <h2>Le workflow GitHub Actions<a class="headerlink" href="#le-workflow-github-actions" title="Lien vers cette rubrique"></a></h2>
 <p id="index-2">Voici le fichier qui décrit ce que fait le serveur à chaque modification :</p>
 <div class="literal-block-wrapper docutils container" id="id3">
-<div class="code-block-caption"><span class="caption-number">Code source 48 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">.github/workflows/ci.yml</span></code></span><a class="headerlink" href="#id3" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">.github/workflows/ci.yml</span></code></span><a class="headerlink" href="#id3" title="Lien vers ce code"></a></div>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CI</span>
 
 <span class="nt">on</span><span class="p">:</span>
@@ -481,7 +436,7 @@ Une CI qui ne distingue pas « les tests ont échoué » de « la CI a échoué 
 <h2>Exécuter la même chose sur sa machine<a class="headerlink" href="#executer-la-meme-chose-sur-sa-machine" title="Lien vers cette rubrique"></a></h2>
 <p>C’est la propriété la plus utile du dispositif, et celle qu’il faut rechercher dans tout projet : <strong>la CI ne fait rien que vous ne puissiez reproduire à l’identique chez vous</strong>.</p>
 <div class="literal-block-wrapper docutils container" id="id4">
-<div class="code-block-caption"><span class="caption-number">Code source 49 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">docker/docker-compose.yml</span></code></span><a class="headerlink" href="#id4" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">docker/docker-compose.yml</span></code></span><a class="headerlink" href="#id4" title="Lien vers ce code"></a></div>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># docker-compose.yml lives in docker/ ; every relative path is relative to this folder:</span>
 <span class="c1">#   build context ".." = repository root, sources mounted from ../src.</span>
 <span class="c1">#</span>
@@ -551,7 +506,7 @@ C’est le bon outil pour <strong>travailler</strong> ; pour vérifier exactemen
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text"><code class="docutils literal notranslate"><span class="pre">docker/start.sh</span></code></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <div class="literal-block-wrapper docutils container" id="id5">
-<div class="code-block-caption"><span class="caption-number">Code source 50 </span><span class="caption-text">docker/start.sh</span><a class="headerlink" href="#id5" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-text">docker/start.sh</span><a class="headerlink" href="#id5" title="Lien vers ce code"></a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/usr/bin/env bash</span>
 <span class="c1"># Build the Docker image (if needed) and open a shell in the five-bar container.</span>
 <span class="c1">#</span>
@@ -726,15 +681,12 @@ Pour éviter de découvrir un problème de formatage après plusieurs minutes d�
 
            </div>
           </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
-        <a href="p03s04_use_simulation_to_write_tests.html" class="btn btn-neutral float-left" title="Utiliser la simulation pour écrire des tests" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
-        <a href="p03s06_cheatsheet_five_bars.html" class="btn btn-neutral float-right" title="Aide-mémoire : les commandes du 5 barres" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
-    </div>
+          <footer>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, Manuel YGUEL (cours) - 2026, Ilian, Agathe et Félicien (projet).</p>
+    <p>&#169; Copyright 2024, Manuel YGUEL.</p>
   </div>
 
   Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un

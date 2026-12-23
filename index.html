@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Système 5 barres avec ROS2 &mdash; Documentation Système 5 barres avec ROS2 1.0.0</title>
+  <title>Table des matières &mdash; Documentation Cours d&#39;Informatique Industrielle avec ROS2 1.0.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -24,11 +24,10 @@
       <script src="_static/copybutton.js?v=30646c52"></script>
       <script src="_static/translations.js?v=e6b791cb"></script>
       <script src="_static/design-tabs.js?v=f930bc37"></script>
-      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Recherche" href="search.html" />
-    <link rel="next" title="Système 5 barres de dessin robotisé avec Raspberry Pi et ROS2" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html" /> 
+    <link rel="next" title="système 5 barres de dessin robotisé avec Raspberry Pi et ROS2" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -40,7 +39,7 @@
           
           
           <a href="#" class="icon icon-home">
-            Système 5 barres avec ROS2
+            Cours d'Informatique Industrielle avec ROS2
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
@@ -50,18 +49,10 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Projet : système 5 barres</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Travaux Pratiques</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html">Système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html">système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
 <li class="toctree-l1"><a class="reference internal" href="p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html">Ubuntu &amp; RPi &amp; ROS2</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Cours : informatique industrielle &amp; ROS2</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="c00_introduction/p00s00_index.html">Introduction</a></li>
-<li class="toctree-l1"><a class="reference internal" href="c01_create_and_publish_doc/p01s00_index.html">Premier projet &amp; doc</a></li>
-<li class="toctree-l1"><a class="reference internal" href="c02_first_ros2_project_pimped/p02s00_index.html">Tutoriel ROS2 épicé</a></li>
-<li class="toctree-l1"><a class="reference internal" href="c03_test_your_code/p03s00_index.html">Tester le code</a></li>
-<li class="toctree-l1"><a class="reference internal" href="c04_collaborate_with_coders/p04s00_index.html">Les outils nécessaires pour collaborer entre codeurs</a></li>
 </ul>
 
         </div>
@@ -70,7 +61,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="#">Système 5 barres avec ROS2</a>
+          <a href="#">Cours d'Informatique Industrielle avec ROS2</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -78,7 +69,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Système 5 barres avec ROS2</li>
+      <li class="breadcrumb-item active">Table des matières</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/index.rst.txt" rel="nofollow"> Afficher la source de la page</a>
       </li>
@@ -88,216 +79,70 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="systeme-5-barres-avec-ros2">
-<h1>Système 5 barres avec ROS2<a class="headerlink" href="#systeme-5-barres-avec-ros2" title="Lien vers cette rubrique"></a></h1>
-<p>Ce site documente la mise en œuvre d’un système 5 barres porte-stylo, piloté avec ROS2 depuis un Raspberry Pi 5.
-Il est réalisé dans le cadre du cours d’informatique industrielle avec ROS2.</p>
-<figure class="align-center" id="id1">
-<a class="reference internal image-reference" href="_images/real_system_photo.png"><img alt="Photographie du système 5 barres réel" src="_images/real_system_photo.png" style="width: 60%;" />
-</a>
-<figcaption>
-<p><span class="caption-number">Fig. 1 </span><span class="caption-text">Le système 5 barres étudié</span><a class="headerlink" href="#id1" title="Lien vers cette image"></a></p>
-</figcaption>
-</figure>
-<section id="presentation-du-projet">
-<h2>Présentation du projet<a class="headerlink" href="#presentation-du-projet" title="Lien vers cette rubrique"></a></h2>
-<p>Un système 5 barres est un mécanisme plan à chaîne fermée : un bâti et quatre bras reliés par des liaisons pivots.
-Deux moteurs, fixés au bâti, orientent les deux bras qui leur sont reliés.
-La combinaison de leurs angles détermine la position du stylo dans le plan de dessin.</p>
-<p>Le projet a trois objectifs :</p>
-<ul class="simple">
-<li><p>piloter la position du stylo pour dessiner avec le système réel ;</p></li>
-<li><p>reproduire ce comportement en simulation ;</p></li>
-<li><p>documenter et tester chaque étape.</p></li>
-</ul>
-<p>La consigne complète est donnée dans la page <a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html#five-bars-project"><span class="std std-ref">Système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</span></a>.</p>
-</section>
-<section id="equipe-et-avancement">
-<h2>Équipe et avancement<a class="headerlink" href="#equipe-et-avancement" title="Lien vers cette rubrique"></a></h2>
-<p>Chaque étape correspond à une page, complétée par son responsable.
-États possibles : <em>à faire</em>, <em>en cours</em>, <em>terminé</em>.</p>
-<p>Les numéros sont ceux de la consigne.
-Les lignes suivent l’ordre de réalisation : la simulation précède les essais réels.</p>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 6.0%" />
-<col style="width: 44.0%" />
-<col style="width: 16.0%" />
-<col style="width: 22.0%" />
-<col style="width: 12.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>N°</p></th>
-<th class="head"><p>Étape</p></th>
-<th class="head"><p>Responsable</p></th>
-<th class="head"><p>Page</p></th>
-<th class="head"><p>État</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>1</p></td>
-<td><p>Décrire la plateforme mécanique</p></td>
-<td><p>Ilian</p></td>
-<td><p><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s02_mechanical_description.html#mechanical-description"><span class="std std-ref">Mécanique</span></a></p></td>
-<td><p>à faire</p></td>
-</tr>
-<tr class="row-odd"><td><p>2</p></td>
-<td><p>Décrire le matériel électronique</p></td>
-<td><p>Ilian</p></td>
-<td><p><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s01_material_description.html#five-bars-hardware"><span class="std std-ref">Matériel</span></a></p></td>
-<td><p>à faire</p></td>
-</tr>
-<tr class="row-even"><td><p>3</p></td>
-<td><p>Créer la description URDF</p></td>
-<td><p>Ilian</p></td>
-<td><p><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s03_urdf.html#five-bars-urdf"><span class="std std-ref">URDF</span></a></p></td>
-<td><p>à faire</p></td>
-</tr>
-<tr class="row-odd"><td><p>4</p></td>
-<td><p>Visualiser le modèle avec RViz</p></td>
-<td><p>Ilian</p></td>
-<td><p><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s03_urdf.html#five-bars-rviz"><span class="std std-ref">URDF</span></a></p></td>
-<td><p>à faire</p></td>
-</tr>
-<tr class="row-even"><td><p>5</p></td>
-<td><p>Établir les modèles géométriques et les équations de pilotage</p></td>
-<td><p>Agathe</p></td>
-<td><p><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s04_modelling.html#five-bars-modelling"><span class="std std-ref">Modélisation</span></a></p></td>
-<td><p>en cours</p></td>
-</tr>
-<tr class="row-odd"><td><p>6</p></td>
-<td><p>Créer le package ROS2 de contrôle</p></td>
-<td><p>Agathe</p></td>
-<td><p><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s05_ros2_package.html#five-bars-ros2-package"><span class="std std-ref">Package ROS2</span></a></p></td>
-<td><p>à faire</p></td>
-</tr>
-<tr class="row-even"><td><p>7</p></td>
-<td><p>Créer et documenter les tests</p></td>
-<td><p>Agathe</p></td>
-<td><p><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s06_tests.html#five-bars-tests"><span class="std std-ref">Tests</span></a></p></td>
-<td><p>à faire</p></td>
-</tr>
-<tr class="row-odd"><td><p>8</p></td>
-<td><p>Créer le code de dessin</p></td>
-<td><p>Félicien</p></td>
-<td><p><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s07_drawing.html#five-bars-drawing"><span class="std std-ref">Dessin</span></a></p></td>
-<td><p>à faire</p></td>
-</tr>
-<tr class="row-even"><td><p>10</p></td>
-<td><p>Créer le code de simulation</p></td>
-<td><p>Félicien</p></td>
-<td><p><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s08_simulation.html#five-bars-simulation"><span class="std std-ref">Simulation</span></a></p></td>
-<td><p>à faire</p></td>
-</tr>
-<tr class="row-odd"><td><p>11</p></td>
-<td><p>Tester en simulation avec Gazebo et RViz</p></td>
-<td><p>Félicien</p></td>
-<td><p><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s08_simulation.html#five-bars-simulation-tests"><span class="std std-ref">Simulation</span></a></p></td>
-<td><p>à faire</p></td>
-</tr>
-<tr class="row-even"><td><p>9</p></td>
-<td><p>Piloter les moteurs et tester sur le système réel</p></td>
-<td><p>Félicien</p></td>
-<td><p><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s09_real_tests.html#five-bars-real-tests"><span class="std std-ref">Essais réels</span></a></p></td>
-<td><p>à faire</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="table-des-matieres">
-<h2>Table des matières<a class="headerlink" href="#table-des-matieres" title="Lien vers cette rubrique"></a></h2>
+  <section id="table-des-matieres">
+<h1>Table des matières<a class="headerlink" href="#table-des-matieres" title="Lien vers cette rubrique"></a></h1>
 <div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Projet : système 5 barres</span></p>
+</div>
+<p>SiPaPf_info_indus_tutorial documentation
+!!! SCHINDELUX is ON the FLUX !!!
+Add your content using <code class="docutils literal notranslate"><span class="pre">reStructuredText</span></code> syntax. See the
+<a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/index.html">reStructuredText</a>
+documentation for details.</p>
+<blockquote>
+<div><p>c00_introduction/p00s00_index
+c01_create_and_publish_doc/p01s00_index
+c02_first_ros2_project_pimped/p02s00_index
+c03_test_your_code/p03s00_index
+c04_collaborate_with_coders/p04s00_index</p>
+</div></blockquote>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Travaux Pratiques</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html">Système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html">système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s01_material_description.html">Description du matériel de la plateforme système 5 barres</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s02_mechanical_description.html">Description mécanique de la plateforme système 5 barres</a></li>
-<li class="toctree-l2"><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s03_urdf.html">Génération de la description URDF du système 5 barres</a></li>
-<li class="toctree-l2"><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s04_modelling.html">Modélisation et équations de pilotage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s05_ros2_package.html">Package ROS2 de contrôle</a></li>
-<li class="toctree-l2"><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s06_tests.html">Tests et validation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s07_drawing.html">Dessiner avec le système 5 barres</a></li>
-<li class="toctree-l2"><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s08_simulation.html">Simulation du système 5 barres</a></li>
-<li class="toctree-l2"><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s09_real_tests.html">Essais sur le système réel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s03_urdf.html">Génération de la description URDF du système 5 barres</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s03_urdf.html#extraction-des-modeles-3d-en-step">Extraction des modèles 3D en step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s03_urdf.html#conversion-des-modeles-3d-en-collada">Conversion des modèles 3D en collada</a></li>
+<li class="toctree-l3"><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s03_urdf.html#creation-du-fichier-urdf">Création du fichier URDF</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html#description-du-projet">Description du projet</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html">Ubuntu &amp; RPi &amp; ROS2</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s01_installation_of_ubuntu.html">Installation d’Ubuntu sur le Raspberry Pi 5</a></li>
-<li class="toctree-l2"><a class="reference internal" href="p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s02_installation_of_ros2.html">Installation de ROS2 sur le Raspberry Pi 5</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s01_installation_of_ubuntu.html">Installation d’Ubuntu sur le Raspberry Pi 5</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s01_installation_of_ubuntu.html#sources-documentaires">Sources documentaires</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s02_installation_of_ros2.html">Installation de ROS2 sur le Raspberry Pi 5</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s02_installation_of_ros2.html#installation">Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s02_installation_of_ros2.html#sources-documentaires">Sources documentaires</a></li>
 </ul>
 </li>
 </ul>
-</div>
-<div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Cours : informatique industrielle &amp; ROS2</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="c00_introduction/p00s00_index.html">Introduction</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="c00_introduction/p00s01_intro.html">Développement informatique avec ROS2</a></li>
-<li class="toctree-l2"><a class="reference internal" href="c00_introduction/p00s01_intro.html#qu-est-ce-qu-un-logiciel-de-qualite">Qu’est-ce qu’un logiciel de qualité ?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="c00_introduction/p00s01_intro.html#deroule-du-cours">Déroulé du cours</a></li>
-<li class="toctree-l2"><a class="reference internal" href="c00_introduction/p00s01_intro.html#performances">Performances</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="c01_create_and_publish_doc/p01s00_index.html">Premier projet &amp; doc</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="c01_create_and_publish_doc/p01s01_quality_docs.html">Exemple de documentations de qualité</a></li>
-<li class="toctree-l2"><a class="reference internal" href="c01_create_and_publish_doc/p01s02_create_and_publish_doc.html">Création du projet</a></li>
-<li class="toctree-l2"><a class="reference internal" href="c01_create_and_publish_doc/p01s03_git.html">Introduction au versionning avec git</a></li>
-<li class="toctree-l2"><a class="reference internal" href="c01_create_and_publish_doc/p01s04_create_doc.html">Création d’une première documentation sphinx</a></li>
-<li class="toctree-l2"><a class="reference internal" href="c01_create_and_publish_doc/p01s05_www_doc.html">Publier la documentation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="c01_create_and_publish_doc/p01s06_cooperate_by_pull_request.html">Coopérer grâce aux pull requests</a></li>
-<li class="toctree-l2"><a class="reference internal" href="c01_create_and_publish_doc/p01s07_understand_git.html">Pour aller plus loin : Comprendre git</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="c02_first_ros2_project_pimped/p02s00_index.html">Tutoriel ROS2 épicé</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="c02_first_ros2_project_pimped/p02s01_pimped_pubsub.html">Rappels : setup ROS2</a></li>
-<li class="toctree-l2"><a class="reference internal" href="c02_first_ros2_project_pimped/p02s01_pimped_pubsub.html#premiers-pas-avec-le-package-scara-tutorial-ros2">Premiers pas avec le package scara_tutorial_ros2</a></li>
-<li class="toctree-l2"><a class="reference internal" href="c02_first_ros2_project_pimped/p02s02_add_parameters.html">Utiliser la librairie generate_parameter_library</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="c03_test_your_code/p03s00_index.html">Tester le code</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="c03_test_your_code/p03s01_run_ros2_tests.html">Lancer les tests de ROS2 et les analyser</a></li>
-<li class="toctree-l2"><a class="reference internal" href="c03_test_your_code/p03s02_write_tests_with_gtest.html">Écrire des tests C++ avec Google Test</a></li>
-<li class="toctree-l2"><a class="reference internal" href="c03_test_your_code/p03s03_write_tests_for_python.html">Écrire des tests pour du code Python</a></li>
-<li class="toctree-l2"><a class="reference internal" href="c03_test_your_code/p03s04_use_simulation_to_write_tests.html">Utiliser la simulation pour écrire des tests</a></li>
-<li class="toctree-l2"><a class="reference internal" href="c03_test_your_code/p03s05_create_CI_for_automatically_runing_your_tests.html">Exécuter les tests automatiquement : l’intégration continue</a></li>
-<li class="toctree-l2"><a class="reference internal" href="c03_test_your_code/p03s06_cheatsheet_five_bars.html">Aide-mémoire : les commandes du 5 barres</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="c04_collaborate_with_coders/p04s00_index.html">Les outils nécessaires pour collaborer entre codeurs</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="c04_collaborate_with_coders/p04s01_format_your_code.html">Formater automatiquement le code</a></li>
-<li class="toctree-l2"><a class="reference internal" href="c04_collaborate_with_coders/p04s01_format_your_code.html#conventions-de-codage">Conventions de codage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="c04_collaborate_with_coders/p04s02_format_rst.html">Formatter automatiquement la documentation RestructuredText (RST)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="c04_collaborate_with_coders/p04s10_precommit.html">L’outil pre-commit</a></li>
-</ul>
 </li>
 </ul>
-</div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>La partie « Cours » est l’œuvre de Manuel YGUEL.
-Sa version d’origine est publiée sur <a class="reference external" href="https://yguel.github.io/informatique_industrielle_avec_ROS2/">le site du cours</a>.</p>
 </div>
 </section>
 <section id="index-figures-et-tableaux">
-<h2>Index, figures et tableaux<a class="headerlink" href="#index-figures-et-tableaux" title="Lien vers cette rubrique"></a></h2>
+<h1>Index, figures et tableaux<a class="headerlink" href="#index-figures-et-tableaux" title="Lien vers cette rubrique"></a></h1>
 <ul class="simple">
 <li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
 </ul>
-</section>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
-        <a href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html" class="btn btn-neutral float-right" title="Système 5 barres de dessin robotisé avec Raspberry Pi et ROS2" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html" class="btn btn-neutral float-right" title="système 5 barres de dessin robotisé avec Raspberry Pi et ROS2" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, Manuel YGUEL (cours) - 2026, Ilian, Agathe et Félicien (projet).</p>
+    <p>&#169; Copyright 2024, Manuel YGUEL.</p>
   </div>
 
   Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
