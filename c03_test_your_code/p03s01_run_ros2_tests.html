@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lancer les tests de ROS2 et les analyser &mdash; Documentation Cours d&#39;Informatique Industrielle avec ROS2 1.0.0</title>
+  <title>Lancer les tests de ROS2 et les analyser &mdash; Documentation Système 5 barres avec ROS2 1.0.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -26,7 +26,9 @@
       <script src="../_static/design-tabs.js?v=f930bc37"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Recherche" href="../search.html" /> 
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="Écrire des tests C++ avec Google Test" href="p03s02_write_tests_with_gtest.html" />
+    <link rel="prev" title="Tester le code" href="p03s00_index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -38,7 +40,7 @@
           
           
           <a href="../index.html" class="icon icon-home">
-            Cours d'Informatique Industrielle avec ROS2
+            Système 5 barres avec ROS2
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -48,10 +50,35 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Travaux Pratiques</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Projet : système 5 barres</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html">système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html">Système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html">Ubuntu &amp; RPi &amp; ROS2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Cours : informatique industrielle &amp; ROS2</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../c00_introduction/p00s00_index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c01_create_and_publish_doc/p01s00_index.html">Premier projet &amp; doc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c02_first_ros2_project_pimped/p02s00_index.html">Tutoriel ROS2 épicé</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="p03s00_index.html">Tester le code</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Lancer les tests de ROS2 et les analyser</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#lancer-les-tests-sur-tous-les-paquets-du-repertoire-de-travail">Lancer les tests sur tous les paquets du répertoire de travail</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#exemple-d-execution-sans-erreur">Exemple d’exécution sans erreur</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#exemple-d-execution-avec-erreurs">Exemple d’exécution avec erreurs</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#lancer-les-tests-pour-un-paquet-specifique">Lancer les tests pour un paquet spécifique</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#analyser-les-resultats-des-tests">Analyser les résultats des tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="p03s02_write_tests_with_gtest.html">Écrire des tests C++ avec Google Test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p03s03_write_tests_for_python.html">Écrire des tests pour du code Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p03s04_use_simulation_to_write_tests.html">Utiliser la simulation pour écrire des tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p03s05_create_CI_for_automatically_runing_your_tests.html">Exécuter les tests automatiquement : l’intégration continue</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p03s06_cheatsheet_five_bars.html">Aide-mémoire : les commandes du 5 barres</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../c04_collaborate_with_coders/p04s00_index.html">Les outils nécessaires pour collaborer entre codeurs</a></li>
 </ul>
 
         </div>
@@ -60,7 +87,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">Cours d'Informatique Industrielle avec ROS2</a>
+          <a href="../index.html">Système 5 barres avec ROS2</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -68,6 +95,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="p03s00_index.html">Tester le code</a></li>
       <li class="breadcrumb-item active">Lancer les tests de ROS2 et les analyser</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/c03_test_your_code/p03s01_run_ros2_tests.rst.txt" rel="nofollow"> Afficher la source de la page</a>
@@ -199,7 +227,7 @@ Les cas d’usage sont très rares: principalement pour débuguer les CMakeLists
 <label class="sd-tab-label" for="sd-tab-item-0">
 Humble</label><div class="sd-tab-content docutils">
 <div class="literal-block-wrapper docutils container" id="id2">
-<div class="code-block-caption"><span class="caption-text">settings.json</span><a class="headerlink" href="#id2" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 7 </span><span class="caption-text">settings.json</span><a class="headerlink" href="#id2" title="Lien vers ce code"></a></div>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"editor.formatOnSave"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"editor.detectIndentation"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
@@ -295,7 +323,7 @@ Humble</label><div class="sd-tab-content docutils">
 <label class="sd-tab-label" for="sd-tab-item-1">
 Jazzy</label><div class="sd-tab-content docutils">
 <div class="literal-block-wrapper docutils container" id="id3">
-<div class="code-block-caption"><span class="caption-text">settings.json</span><a class="headerlink" href="#id3" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 8 </span><span class="caption-text">settings.json</span><a class="headerlink" href="#id3" title="Lien vers ce code"></a></div>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"editor.formatOnSave"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"editor.detectIndentation"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
@@ -408,7 +436,7 @@ Ils devront néanmoins être corrigés pour que le code soit conforme aux standa
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">tasks.json</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <div class="literal-block-wrapper docutils container" id="id4">
-<div class="code-block-caption"><span class="caption-text">tasks.json</span><a class="headerlink" href="#id4" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 9 </span><span class="caption-text">tasks.json</span><a class="headerlink" href="#id4" title="Lien vers ce code"></a></div>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">    </span><span class="c1">// See https://go.microsoft.com/fwlink/?LinkId=733558</span>
 <span class="w">    </span><span class="c1">// for the documentation about the tasks.json format</span>
@@ -674,12 +702,15 @@ Plus d’information sur ces outils sont fournies dans le chapitre <a class="ref
 
            </div>
           </div>
-          <footer>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="p03s00_index.html" class="btn btn-neutral float-left" title="Tester le code" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="p03s02_write_tests_with_gtest.html" class="btn btn-neutral float-right" title="Écrire des tests C++ avec Google Test" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, Manuel YGUEL.</p>
+    <p>&#169; Copyright 2024, Manuel YGUEL (cours) - 2026, Ilian, Agathe et Félicien (projet).</p>
   </div>
 
   Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un

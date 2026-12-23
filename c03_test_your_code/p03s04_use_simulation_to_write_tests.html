@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Utiliser la simulation pour écrire des tests &mdash; Documentation Cours d&#39;Informatique Industrielle avec ROS2 1.0.0</title>
+  <title>Utiliser la simulation pour écrire des tests &mdash; Documentation Système 5 barres avec ROS2 1.0.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -27,7 +27,9 @@
       <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Recherche" href="../search.html" /> 
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="Exécuter les tests automatiquement : l’intégration continue" href="p03s05_create_CI_for_automatically_runing_your_tests.html" />
+    <link rel="prev" title="Écrire des tests pour du code Python" href="p03s03_write_tests_for_python.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -39,7 +41,7 @@
           
           
           <a href="../index.html" class="icon icon-home">
-            Cours d'Informatique Industrielle avec ROS2
+            Système 5 barres avec ROS2
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -49,10 +51,52 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Travaux Pratiques</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Projet : système 5 barres</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html">système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html">Système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html">Ubuntu &amp; RPi &amp; ROS2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Cours : informatique industrielle &amp; ROS2</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../c00_introduction/p00s00_index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c01_create_and_publish_doc/p01s00_index.html">Premier projet &amp; doc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c02_first_ros2_project_pimped/p02s00_index.html">Tutoriel ROS2 épicé</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="p03s00_index.html">Tester le code</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="p03s01_run_ros2_tests.html">Lancer les tests de ROS2 et les analyser</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p03s02_write_tests_with_gtest.html">Écrire des tests C++ avec Google Test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p03s03_write_tests_for_python.html">Écrire des tests pour du code Python</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Utiliser la simulation pour écrire des tests</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#le-probleme-de-l-oracle">Le problème de l’oracle</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#les-strategies-possibles-et-leurs-limites">Les stratégies possibles, et leurs limites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pourquoi-le-robot-reel-ne-peut-pas-servir-de-test-unitaire">Pourquoi le robot réel ne peut pas servir de test unitaire</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#la-simulation-comme-verite-terrain-et-pourquoi-c-est-valide">La simulation comme vérité terrain, et pourquoi c’est valide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#deux-chemins-de-calcul-independants">Deux chemins de calcul indépendants</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#la-simulation-headless">La simulation « headless »</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#le-banc-de-test-du-projet">Le banc de test du projet</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#le-harnais-c-mujoco-five-bars-hpp">Le harnais C++ : <code class="docutils literal notranslate"><span class="pre">mujoco_five_bars.hpp</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#le-harnais-python-fivebarssim">Le harnais Python : <code class="docutils literal notranslate"><span class="pre">FiveBarsSim</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#valider-l-oracle-avant-de-s-en-servir">Valider l’oracle avant de s’en servir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#une-seule-source-de-verite-pour-la-geometrie">Une seule source de vérité pour la géométrie</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#choisir-les-cas-de-test-et-les-tolerances">Choisir les cas de test et les tolérances</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#choisir-les-configurations">Choisir les configurations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#choisir-les-tolerances">Choisir les tolérances</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#ce-que-la-simulation-ne-testera-jamais">Ce que la simulation ne testera jamais</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#exercices">Exercices</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="p03s05_create_CI_for_automatically_runing_your_tests.html">Exécuter les tests automatiquement : l’intégration continue</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p03s06_cheatsheet_five_bars.html">Aide-mémoire : les commandes du 5 barres</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../c04_collaborate_with_coders/p04s00_index.html">Les outils nécessaires pour collaborer entre codeurs</a></li>
 </ul>
 
         </div>
@@ -61,7 +105,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">Cours d'Informatique Industrielle avec ROS2</a>
+          <a href="../index.html">Système 5 barres avec ROS2</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -69,6 +113,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="p03s00_index.html">Tester le code</a></li>
       <li class="breadcrumb-item active">Utiliser la simulation pour écrire des tests</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/c03_test_your_code/p03s04_use_simulation_to_write_tests.rst.txt" rel="nofollow"> Afficher la source de la page</a>
@@ -208,7 +253,7 @@ Cette séparation est une règle de conception générale : <strong>le calcul ne
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text"><code class="docutils literal notranslate"><span class="pre">test/mujoco_five_bars.hpp</span></code> (fichier complet)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <div class="literal-block-wrapper docutils container" id="id1">
-<div class="code-block-caption"><span class="caption-text">test/mujoco_five_bars.hpp</span><a class="headerlink" href="#id1" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 37 </span><span class="caption-text">test/mujoco_five_bars.hpp</span><a class="headerlink" href="#id1" title="Lien vers ce code"></a></div>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Harnais de test : simulation MuJoCo HEADLESS du système 5 barres (API C de MuJoCo).</span>
 <span class="c1">//</span>
 <span class="c1">// Sert de vérité terrain aux tests du modèle géométrique : on asservit (q1, q4)</span>
@@ -440,7 +485,7 @@ C’est une illustration de ce que doit faire une remise à zéro : non pas « r
 <code class="docutils literal notranslate"><span class="pre">closureError()</span></code> donne la distance résiduelle entre les deux points <code class="docutils literal notranslate"><span class="pre">A3</span></code>, ce qui permet aux tests de <strong>vérifier la qualité de leur propre référence</strong> avant de s’en servir.</p>
 <p>Ces deux vérifications sont justement ce que la fixture fait systématiquement, avant de rendre la main au test :</p>
 <div class="literal-block-wrapper docutils container" id="id2">
-<div class="code-block-caption"><span class="caption-text">Toute mesure est accompagnée de la vérification de ses conditions de validité</span><a class="headerlink" href="#id2" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 38 </span><span class="caption-text">Toute mesure est accompagnée de la vérification de ses conditions de validité</span><a class="headerlink" href="#id2" title="Lien vers ce code"></a></div>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="c1">/// Asservit (q1, q4) depuis 'home' ; renvoie les angles mesurés et la position du stylo.</span>
 <span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="n">JointAngles</span><span class="p">,</span><span class="w"> </span><span class="n">PenPosition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">simulate</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">q1</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">q4</span><span class="p">)</span>
 <span class="w">  </span><span class="p">{</span>
@@ -467,7 +512,7 @@ Elle est utilisée à la fois par les tests, par les nœuds ROS 2 et par les int
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text"><code class="docutils literal notranslate"><span class="pre">five_bars_mujoco/sim.py</span></code> (fichier complet)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <div class="literal-block-wrapper docutils container" id="id3">
-<div class="code-block-caption"><span class="caption-text">five_bars_mujoco/sim.py</span><a class="headerlink" href="#id3" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 39 </span><span class="caption-text">five_bars_mujoco/sim.py</span><a class="headerlink" href="#id3" title="Lien vers ce code"></a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">"""Simulation MuJoCo du système 5 barres (sans dépendance ROS).</span>
 
 <span class="sd">Conventions (voir five_bars_description/config/geometry.yaml) :</span>
@@ -791,7 +836,7 @@ Les faire se confirmer l’une l’autre est l’objet d’un des tests du banc 
 <p id="index-2">Si les tests font confiance à la simulation, alors <strong>la simulation doit elle-même être testée</strong>.
 C’est la raison d’être de la suite <code class="docutils literal notranslate"><span class="pre">TestFiveBarsSim</span></code> du paquet <code class="docutils literal notranslate"><span class="pre">five_bars_mujoco</span></code>, qui doit passer dès le départ :</p>
 <div class="literal-block-wrapper docutils container" id="id4">
-<div class="code-block-caption"><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_mujoco/test/test_sim.py</span></code> — les tests du banc de test</span><a class="headerlink" href="#id4" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 40 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_mujoco/test/test_sim.py</span></code> — les tests du banc de test</span><a class="headerlink" href="#id4" title="Lien vers ce code"></a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">"""Tests (qui PASSENT) du modèle de simulation : sanity checks du MJCF et du solveur de fermeture."""</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">unittest</span>
@@ -872,7 +917,7 @@ C’est la raison d’être de la suite <code class="docutils literal notranslat
 </table>
 <p>La même précaution est reprise dans la suite de cinématique, sous le nom <code class="docutils literal notranslate"><span class="pre">SimulationHarness</span></code> (C++) ou <code class="docutils literal notranslate"><span class="pre">TestSimulationHarness</span></code> (Python), avec deux tests qui ancrent la simulation au monde réel :</p>
 <div class="literal-block-wrapper docutils container" id="id5">
-<div class="code-block-caption"><span class="caption-text">La simulation est comparée à une mesure faite sur la CAO</span><a class="headerlink" href="#id5" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 41 </span><span class="caption-text">La simulation est comparée à une mesure faite sur la CAO</span><a class="headerlink" href="#id5" title="Lien vers ce code"></a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">TestSimulationHarness</span><span class="p">(</span><span class="n">MujocoTestCase</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Vérifie le banc de test lui-même (ces tests doivent PASSER)."""</span>
 
@@ -902,7 +947,7 @@ Leur rôle est celui d’un <strong>arbitre</strong> : si une suite de cinémati
 <p>Un piège subtil guette ce genre de test : si le code testé et son oracle tiennent chacun leur propre copie des dimensions du robot, les tests échoueront dès que l’une des deux copies changera — et, pire, ils pourront passer alors que le code est faux, parce que les deux copies seront fausses ensemble.</p>
 <p>Le projet évite ce piège en désignant un fichier unique comme source de vérité :</p>
 <div class="literal-block-wrapper docutils container" id="id6">
-<div class="code-block-caption"><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_description/config/geometry.yaml</span></code> — la seule définition de la géométrie</span><a class="headerlink" href="#id6" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 42 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_description/config/geometry.yaml</span></code> — la seule définition de la géométrie</span><a class="headerlink" href="#id6" title="Lien vers ce code"></a></div>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="nt">l0</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.13798</span><span class="w">          </span><span class="c1"># |A1A5| bâti</span>
 <span class="w">  </span><span class="nt">l1</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.080000</span><span class="w">          </span><span class="c1"># |A1A2| bras gauche  (link1)</span>
 <span class="w">  </span><span class="nt">l2</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.157000</span><span class="w">          </span><span class="c1"># |A2A3| avant-bras gauche (link2, porte le stylo)</span>
@@ -921,7 +966,7 @@ Leur rôle est celui d’un <strong>arbitre</strong> : si une suite de cinémati
 </div>
 <p>À partir de ce fichier, un script génère le modèle MuJoCo ; l’URDF le lit par <code class="docutils literal notranslate"><span class="pre">xacro</span></code> ; et les tests, eux, <strong>relisent la géométrie dans le modèle MuJoCo</strong> au lieu de la recopier :</p>
 <div class="literal-block-wrapper docutils container" id="id7">
-<div class="code-block-caption"><span class="caption-text">La géométrie passée au code testé est extraite du modèle de simulation</span><a class="headerlink" href="#id7" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 43 </span><span class="caption-text">La géométrie passée au code testé est extraite du modèle de simulation</span><a class="headerlink" href="#id7" title="Lien vers ce code"></a></div>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="c1">/// Paramètres géométriques lus dans le modèle MuJoCo (source de vérité des tests).</span>
 <span class="w">  </span><span class="n">five_bars_kinematics</span><span class="o">::</span><span class="n">Geometry</span><span class="w"> </span><span class="nf">geometry</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 <span class="w">  </span><span class="p">{</span>
@@ -936,7 +981,7 @@ Leur rôle est celui d’un <strong>arbitre</strong> : si une suite de cinémati
 </div>
 </div>
 <div class="literal-block-wrapper docutils container" id="id8">
-<div class="code-block-caption"><span class="caption-text">Même extraction, côté Python</span><a class="headerlink" href="#id8" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 44 </span><span class="caption-text">Même extraction, côté Python</span><a class="headerlink" href="#id8" title="Lien vers ce code"></a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_model</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="n">mujoco</span><span class="o">.</span><span class="n">MjModel</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"FiveBarsGeometry"</span><span class="p">:</span>
         <span class="n">body</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="n">model</span><span class="o">.</span><span class="n">body</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">pos</span>  <span class="c1"># noqa: E731</span>
@@ -969,7 +1014,7 @@ Toute « source unique de vérité » doit ainsi être confrontée, au moins en 
 <section id="choisir-les-configurations">
 <h3>Choisir les configurations<a class="headerlink" href="#choisir-les-configurations" title="Lien vers cette rubrique"></a></h3>
 <div class="literal-block-wrapper docutils container" id="id9">
-<div class="code-block-caption"><span class="caption-text">Les configurations et les cibles balayées par les tests</span><a class="headerlink" href="#id9" title="Lien vers ce code"></a></div>
+<div class="code-block-caption"><span class="caption-number">Code source 45 </span><span class="caption-text">Les configurations et les cibles balayées par les tests</span><a class="headerlink" href="#id9" title="Lien vers ce code"></a></div>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Configurations de test (degrés) : mode d'assemblage du robot, loin des singularités.</span>
 <span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">tuple</span><span class="o">&lt;</span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">jointGrid</span><span class="p">()</span>
 <span class="p">{</span>
@@ -1086,12 +1131,15 @@ C’est exactement ce que l’on attend d’une bonne suite de tests : <strong>r
 
            </div>
           </div>
-          <footer>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="p03s03_write_tests_for_python.html" class="btn btn-neutral float-left" title="Écrire des tests pour du code Python" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="p03s05_create_CI_for_automatically_runing_your_tests.html" class="btn btn-neutral float-right" title="Exécuter les tests automatiquement : l’intégration continue" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, Manuel YGUEL.</p>
+    <p>&#169; Copyright 2024, Manuel YGUEL (cours) - 2026, Ilian, Agathe et Félicien (projet).</p>
   </div>
 
   Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un

@@ -1,6 +1,8 @@
-###################################################
- Génération de la description URDF du système 5 barres
-###################################################
+.. _five_bars_urdf:
+
+########################################################
+Génération de la description URDF du système 5 barres
+########################################################
 
 Nous allons utiliser le modèle 3D au format step conçu et réalisé par M. Olivier PICCIN pour générer la description URDF du système 5 barres.
 
@@ -106,3 +108,19 @@ Création du fichier URDF
 =========================
 
 Dans un fichier URDF les modèles 3D sont référencés par des balises ``<mesh>``.
+
+.. admonition:: À compléter par Ilian (étape 3)
+
+   * structure du fichier : corps, liaisons, repères
+   * choix fait pour représenter la chaîne fermée
+
+.. _five_bars_rviz:
+
+=========================
+Visualisation avec RViz
+=========================
+
+.. admonition:: À compléter par Ilian (étape 4)
+
+   * commande de lancement
+   * capture d'écran du modèle
