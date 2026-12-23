@@ -17,9 +17,9 @@
 
 # -- Project information -----------------------------------------------------
 
-project = "Système 5 barres avec ROS2"
-copyright = "2024, Manuel YGUEL (cours) - 2026, Ilian, Agathe et Félicien (projet)"
-author = "Ilian, Agathe et Félicien, d'après le cours de Manuel YGUEL"
+project = "Cours d'Informatique Industrielle avec ROS2"
+copyright = "2024, Manuel YGUEL"
+author = "Manuel YGUEL"
 
 # The full version, including alpha/beta/rc tags
 release = "1.0.0"
