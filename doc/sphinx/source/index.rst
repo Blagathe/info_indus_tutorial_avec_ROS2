@@ -70,7 +70,7 @@ Les étapes suivent l'ordre de réalisation : la simulation précède les essais
      - Créer le package ROS2 de contrôle
      - Agathe
      - :ref:`Package ROS2 <five_bars_ros2_package>`
-     - à faire
+     - terminé
    * - 6
      - Créer et documenter les tests
      - Agathe

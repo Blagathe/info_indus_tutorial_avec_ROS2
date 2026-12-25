@@ -1,0 +1,12 @@
+five_bars_control:
+  geometry:
+    l0: {type: double, read_only: true, description: "Longueur A1A5 (m)", validation: {gt<>: [0.0]}}
+    l1: {type: double, read_only: true, description: "Longueur A1A2 (m)", validation: {gt<>: [0.0]}}
+    l2: {type: double, read_only: true, description: "Longueur A2A3 (m)", validation: {gt<>: [0.0]}}
+    l3: {type: double, read_only: true, description: "Longueur A4A3 (m)", validation: {gt<>: [0.0]}}
+    l4: {type: double, read_only: true, description: "Longueur A5A4 (m)", validation: {gt<>: [0.0]}}
+    pen_dx: {type: double, read_only: true, description: "Decalage du stylo selon x2 (m)"}
+    pen_dy: {type: double, read_only: true, description: "Decalage du stylo selon y2 (m)"}
+  limits:
+    q1: {type: double_array, read_only: true, description: "Limites de q1 [min, max] (rad)", validation: {fixed_size<>: [2]}}
+    q4: {type: double_array, read_only: true, description: "Limites de q4 [min, max] (rad)", validation: {fixed_size<>: [2]}}
