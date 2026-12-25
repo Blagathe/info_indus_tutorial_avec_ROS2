@@ -3,8 +3,8 @@
 <package format="3">
   <name>five_bars_control</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="root@todo.todo">root</maintainer>
+  <description>Nœud de contrôle du système 5 barres : convertit une position du stylo en angles moteurs.</description>
+  <maintainer email="79588754+Blagathe@users.noreply.github.com">Blagathe</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
