@@ -10,6 +10,7 @@
   <buildtool_depend>ament_cmake</buildtool_depend>
 
   <exec_depend>five_bars_description</exec_depend>
+  <exec_depend>five_bars_control</exec_depend>
   <exec_depend>five_bars_hardware</exec_depend>
   <exec_depend>five_bars_mujoco</exec_depend>
   <exec_depend>controller_manager</exec_depend>
