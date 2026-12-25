@@ -8,8 +8,9 @@ Description du matériel de la plateforme système 5 barres
 Vue d'ensemble
 ****************
 
-.. admonition:: À compléter par Ilian (étape 2)
+.. admonition:: À compléter par Ilian (étape 1)
 
+   * constitution mécanique : bâti, bras et porte-stylo
    * liste des composants et rôle de chacun
    * schéma de câblage
 
@@ -17,7 +18,7 @@ Vue d'ensemble
 Actionneurs et carte Dynamixel
 ********************************
 
-.. admonition:: À compléter par Ilian (étape 2)
+.. admonition:: À compléter par Ilian (étape 1)
 
    * référence exacte des moteurs et de la carte, relevée sur le système
    * caractéristiques utiles au pilotage
@@ -27,7 +28,7 @@ Actionneurs et carte Dynamixel
 Raspberry Pi 5 et alimentation
 ********************************
 
-.. admonition:: À compléter par Ilian (étape 2)
+.. admonition:: À compléter par Ilian (étape 1)
 
    * rôle du Raspberry Pi 5 et liaison avec la carte Dynamixel
    * alimentation des moteurs et du Raspberry Pi 5
