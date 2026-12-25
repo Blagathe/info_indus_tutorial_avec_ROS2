@@ -109,7 +109,7 @@ Création du fichier URDF
 
 Dans un fichier URDF les modèles 3D sont référencés par des balises ``<mesh>``.
 
-.. admonition:: À compléter par Ilian (étape 3)
+.. admonition:: À compléter par Ilian (étape 2)
 
    * structure du fichier : corps, liaisons, repères
    * choix fait pour représenter la chaîne fermée
@@ -120,7 +120,7 @@ Dans un fichier URDF les modèles 3D sont référencés par des balises ``<mesh>
 Visualisation avec RViz
 =========================
 
-.. admonition:: À compléter par Ilian (étape 4)
+.. admonition:: À compléter par Ilian (étape 3)
 
    * commande de lancement
    * capture d'écran du modèle

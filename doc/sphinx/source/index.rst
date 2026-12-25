@@ -35,8 +35,7 @@ La consigne complète est donnée dans la page :ref:`five_bars_project`.
 Chaque étape correspond à une page, complétée par son responsable.
 États possibles : *à faire*, *en cours*, *terminé*.
 
-Les numéros sont ceux de la consigne.
-Les lignes suivent l'ordre de réalisation : la simulation précède les essais réels.
+Les étapes suivent l'ordre de réalisation : la simulation précède les essais réels.
 
 .. list-table::
    :header-rows: 1
@@ -48,56 +47,51 @@ Les lignes suivent l'ordre de réalisation : la simulation précède les essais 
      - Page
      - État
    * - 1
-     - Décrire la plateforme mécanique
-     - Ilian
-     - :ref:`Mécanique <mechanical_description>`
-     - à faire
-   * - 2
-     - Décrire le matériel électronique
+     - Décrire la plateforme : mécanique et matériel électronique
      - Ilian
      - :ref:`Matériel <five_bars_hardware>`
      - à faire
-   * - 3
+   * - 2
      - Créer la description URDF
      - Ilian
      - :ref:`URDF <five_bars_urdf>`
      - à faire
-   * - 4
+   * - 3
      - Visualiser le modèle avec RViz
      - Ilian
      - :ref:`URDF <five_bars_rviz>`
      - à faire
-   * - 5
+   * - 4
      - Établir les modèles géométriques et les équations de pilotage
      - Agathe
      - :ref:`Modélisation <five_bars_modelling>`
-     - en cours
-   * - 6
+     - terminé
+   * - 5
      - Créer le package ROS2 de contrôle
      - Agathe
      - :ref:`Package ROS2 <five_bars_ros2_package>`
      - à faire
-   * - 7
+   * - 6
      - Créer et documenter les tests
      - Agathe
      - :ref:`Tests <five_bars_tests>`
      - à faire
-   * - 8
+   * - 7
      - Créer le code de dessin
      - Félicien
      - :ref:`Dessin <five_bars_drawing>`
      - à faire
-   * - 10
+   * - 8
      - Créer le code de simulation
      - Félicien
      - :ref:`Simulation <five_bars_simulation>`
      - à faire
-   * - 11
+   * - 9
      - Tester en simulation avec Gazebo et RViz
      - Félicien
      - :ref:`Simulation <five_bars_simulation_tests>`
      - à faire
-   * - 9
+   * - 10
      - Piloter les moteurs et tester sur le système réel
      - Félicien
      - :ref:`Essais réels <five_bars_real_tests>`
