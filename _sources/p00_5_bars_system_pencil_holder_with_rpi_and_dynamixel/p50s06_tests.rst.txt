@@ -10,7 +10,7 @@ La méthode est présentée dans le chapitre :doc:`Tester le code </c03_test_you
 Stratégie de test
 *******************
 
-.. admonition:: À compléter par Agathe (étape 7)
+.. admonition:: À compléter par Agathe (étape 6)
 
    * parties testées, outils et critères de réussite
 
@@ -18,7 +18,7 @@ Stratégie de test
 Exécution des tests
 *********************
 
-.. admonition:: À compléter par Agathe (étape 7)
+.. admonition:: À compléter par Agathe (étape 6)
 
    * commandes à lancer
 
@@ -26,6 +26,6 @@ Exécution des tests
 Résultats
 ***********
 
-.. admonition:: À compléter par Agathe (étape 7)
+.. admonition:: À compléter par Agathe (étape 6)
 
    * résultats obtenus, date et version du code testée

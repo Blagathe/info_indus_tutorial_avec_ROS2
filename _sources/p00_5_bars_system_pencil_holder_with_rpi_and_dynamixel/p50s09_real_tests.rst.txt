@@ -10,7 +10,7 @@ Ces essais sont réalisés après la validation en simulation (voir :ref:`five_b
 Pilotage des moteurs
 **********************
 
-.. admonition:: À compléter par Félicien (étape 9)
+.. admonition:: À compléter par Félicien (étape 10)
 
    * liaison avec les moteurs et correspondance des angles avec le modèle
    * mise en service et précautions
@@ -19,7 +19,7 @@ Pilotage des moteurs
 Résultats
 ***********
 
-.. admonition:: À compléter par Félicien (étape 9)
+.. admonition:: À compléter par Félicien (étape 10)
 
    * photos des dessins
    * écarts constatés avec la simulation

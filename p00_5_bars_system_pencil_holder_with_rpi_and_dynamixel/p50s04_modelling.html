@@ -24,6 +24,7 @@
       <script src="../_static/copybutton.js?v=30646c52"></script>
       <script src="../_static/translations.js?v=e6b791cb"></script>
       <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Recherche" href="../search.html" />
@@ -54,12 +55,25 @@
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="p50s00_index.html">Système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="p50s01_material_description.html">Description du matériel de la plateforme système 5 barres</a></li>
-<li class="toctree-l2"><a class="reference internal" href="p50s02_mechanical_description.html">Description mécanique de la plateforme système 5 barres</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p50s03_urdf.html">Génération de la description URDF du système 5 barres</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Modélisation et équations de pilotage</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#parametrage">Paramétrage</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#modele-geometrique-direct">Modèle géométrique direct</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#modele-geometrique-inverse">Modèle géométrique inverse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#schema-cinematique-et-parametrage">Schéma cinématique et paramétrage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#geometrie">Géométrie</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#equations-de-fermeture">Équations de fermeture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#modele-geometrique-direct">Modèle géométrique direct</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#definition-et-objectif">Définition et objectif</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#obtention">Obtention</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#code-python">Code Python</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#utilisation-dans-le-projet">Utilisation dans le projet</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#modele-geometrique-inverse">Modèle géométrique inverse</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">Définition et objectif</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2">Obtention</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3">Code Python</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">Utilisation dans le projet</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="p50s05_ros2_package.html">Package ROS2 de contrôle</a></li>
@@ -107,37 +121,386 @@
            <div itemprop="articleBody">
              
   <section id="modelisation-et-equations-de-pilotage">
-<span id="five-bars-modelling"></span><h1>Modélisation et équations de pilotage<a class="headerlink" href="#modelisation-et-equations-de-pilotage" title="Lien vers cette rubrique"></a></h1>
-<p>La consigne désigne ce travail par le terme « dynamique ».
-Il s’agit ici de relier les angles des moteurs à la position du stylo : ce sont donc des modèles géométriques, qui ne font intervenir ni forces ni couples.</p>
-<p>Cette page s’appuie sur la géométrie donnée dans la page <a class="reference internal" href="p50s02_mechanical_description.html#mechanical-description"><span class="std std-ref">Description mécanique de la plateforme système 5 barres</span></a>.</p>
-<section id="parametrage">
-<h2>Paramétrage<a class="headerlink" href="#parametrage" title="Lien vers cette rubrique"></a></h2>
-<div class="admonition-a-completer-par-agathe-etape-5 admonition">
-<p class="admonition-title">À compléter par Agathe (étape 5)</p>
-<ul class="simple">
-<li><p>repère, angles moteurs et longueurs utilisés</p></li>
-</ul>
-</div>
+<span id="five-bars-modelling"></span><span id="mechanical-description"></span><h1>Modélisation et équations de pilotage<a class="headerlink" href="#modelisation-et-equations-de-pilotage" title="Lien vers cette rubrique"></a></h1>
+<section id="schema-cinematique-et-parametrage">
+<h2>Schéma cinématique et paramétrage<a class="headerlink" href="#schema-cinematique-et-parametrage" title="Lien vers cette rubrique"></a></h2>
+<figure class="align-center" id="id5">
+<img alt="Schéma cinématique du système 5 barres avec les points A1 à A5, les longueurs l0 à l4 et les angles q1 à q4" src="../_images/schema_cinematique.svg" />
+<figcaption>
+<p><span class="caption-number">Fig. 2 </span><span class="caption-text">Schéma cinématique et paramétrage du système 5 barres</span><a class="headerlink" href="#id5" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+<p>Le repère fixe <span class="math notranslate nohighlight">\(R_0(A_1, \vec{x}_0, \vec{y}_0)\)</span> est lié au bâti.
+Chaque barre porte un repère <span class="math notranslate nohighlight">\(R_i(\vec{x}_i, \vec{y}_i)\)</span>, obtenu par une rotation autour de l’axe <span class="math notranslate nohighlight">\(\vec{z}_0\)</span>, commun à tous les repères.
+Sur le schéma, les quatre angles sont mesurés à partir de <span class="math notranslate nohighlight">\(\vec{x}_0\)</span>.</p>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-number">Tableau 1 </span><span class="caption-text">Angles et repères</span><a class="headerlink" href="#id6" title="Lien vers ce tableau"></a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 40.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Angle</p></th>
+<th class="head"><p>Rotation</p></th>
+<th class="head"><p>Direction de <span class="math notranslate nohighlight">\(\vec{x}_i\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(q_1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(R_1\)</span> par rapport à <span class="math notranslate nohighlight">\(R_0\)</span></p></td>
+<td><p>de <span class="math notranslate nohighlight">\(A_1\)</span> vers <span class="math notranslate nohighlight">\(A_2\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(q_2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(R_2\)</span> par rapport à <span class="math notranslate nohighlight">\(R_0\)</span></p></td>
+<td><p>de <span class="math notranslate nohighlight">\(A_2\)</span> vers <span class="math notranslate nohighlight">\(A_3\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(q_3\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(R_3\)</span> par rapport à <span class="math notranslate nohighlight">\(R_0\)</span></p></td>
+<td><p>de <span class="math notranslate nohighlight">\(A_3\)</span> vers <span class="math notranslate nohighlight">\(A_4\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(q_4\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(R_4\)</span> par rapport à <span class="math notranslate nohighlight">\(R_0\)</span></p></td>
+<td><p>de <span class="math notranslate nohighlight">\(A_5\)</span> vers <span class="math notranslate nohighlight">\(A_4\)</span></p></td>
+</tr>
+</tbody>
+</table>
+<p>Les angles <span class="math notranslate nohighlight">\(q_1\)</span> et <span class="math notranslate nohighlight">\(q_4\)</span> sont imposés par les moteurs.
+Les angles <span class="math notranslate nohighlight">\(q_2\)</span> et <span class="math notranslate nohighlight">\(q_3\)</span> sont passifs : ils résultent de la fermeture de la chaîne.</p>
+<p>Le changement de repère de <span class="math notranslate nohighlight">\(R_i\)</span> vers <span class="math notranslate nohighlight">\(R_0\)</span> s’écrit :</p>
+<div class="math notranslate nohighlight">
+\[\vec{x}_i = \cos q_i\,\vec{x}_0 + \sin q_i\,\vec{y}_0
+\qquad
+\vec{y}_i = -\sin q_i\,\vec{x}_0 + \cos q_i\,\vec{y}_0\]</div>
+</section>
+<section id="geometrie">
+<h2>Géométrie<a class="headerlink" href="#geometrie" title="Lien vers cette rubrique"></a></h2>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-number">Tableau 2 </span><span class="caption-text">Dimensions du système 5 barres</span><a class="headerlink" href="#id7" title="Lien vers ce tableau"></a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 40.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Paramètre</p></th>
+<th class="head"><p>Définition</p></th>
+<th class="head"><p>Schéma, valeurs vérifiées dans la CAO (mm)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(l_0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(A_1A_5\)</span>, bâti</p></td>
+<td><p>137,98</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(l_1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(A_1A_2\)</span>, bras gauche</p></td>
+<td><p>80</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(l_2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(A_2A_3\)</span>, avant-bras gauche</p></td>
+<td><p>157</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(l_3\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(A_3A_4\)</span>, avant-bras droit</p></td>
+<td><p>147</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(l_4\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(A_4A_5\)</span>, bras droit</p></td>
+<td><p>79</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(p_x\)</span></p></td>
+<td><p>décalage du stylo par rapport à <span class="math notranslate nohighlight">\(A_3\)</span>, selon <span class="math notranslate nohighlight">\(\vec{x}_2\)</span></p></td>
+<td><p>-16 (mesuré dans la CAO)</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(p_y\)</span></p></td>
+<td><p>décalage du stylo par rapport à <span class="math notranslate nohighlight">\(A_3\)</span>, selon <span class="math notranslate nohighlight">\(\vec{y}_2\)</span></p></td>
+<td><p>21 (mesuré dans la CAO)</p></td>
+</tr>
+</tbody>
+</table>
+<p>Le stylo, noté <span class="math notranslate nohighlight">\(P\)</span>, est fixé sur l’avant-bras gauche et n’est pas en <span class="math notranslate nohighlight">\(A_3\)</span> :</p>
+<div class="math notranslate nohighlight" id="equation-pen-offset">
+<span class="eqno">(1)<a class="headerlink" href="#equation-pen-offset" title="Lien vers cette équation"></a></span>\[\overrightarrow{A_3P} = p_x\,\vec{x}_2 + p_y\,\vec{y}_2\]</div>
+</section>
+<section id="equations-de-fermeture">
+<span id="five-bars-closure"></span><h2>Équations de fermeture<a class="headerlink" href="#equations-de-fermeture" title="Lien vers cette rubrique"></a></h2>
+<p>Le mécanisme forme une boucle : en parcourant toutes les barres, on revient au point de départ.</p>
+<div class="math notranslate nohighlight">
+\[\overrightarrow{A_1A_2} + \overrightarrow{A_2A_3} + \overrightarrow{A_3A_4} + \overrightarrow{A_4A_5} + \overrightarrow{A_5A_1} = \vec{0}\]</div>
+<p>Avec <span class="math notranslate nohighlight">\(\overrightarrow{A_4A_5} = -l_4\,\vec{x}_4\)</span> et <span class="math notranslate nohighlight">\(\overrightarrow{A_5A_1} = -l_0\,\vec{x}_0\)</span>, on obtient :</p>
+<div class="math notranslate nohighlight" id="equation-closure-vector">
+<span class="eqno">(2)<a class="headerlink" href="#equation-closure-vector" title="Lien vers cette équation"></a></span>\[l_1\,\vec{x}_1 + l_2\,\vec{x}_2 + l_3\,\vec{x}_3 - l_4\,\vec{x}_4 - l_0\,\vec{x}_0 = \vec{0}\]</div>
+<p>En projetant dans <span class="math notranslate nohighlight">\(R_0\)</span> à l’aide des changements de repère :</p>
+<div class="math notranslate nohighlight" id="equation-closure">
+<span class="eqno">(3)<a class="headerlink" href="#equation-closure" title="Lien vers cette équation"></a></span>\[\begin{split}\begin{cases}
+l_1\cos q_1 + l_2\cos q_2 + l_3\cos q_3 - l_4\cos q_4 - l_0 = 0 \\
+l_1\sin q_1 + l_2\sin q_2 + l_3\sin q_3 - l_4\sin q_4 = 0
+\end{cases}\end{split}\]</div>
+<p>Ces deux équations relient les quatre angles : si deux angles sont connus, les deux autres s’en déduisent, à un choix de configuration près.</p>
+<p>La position du stylo s’obtient en allant de <span class="math notranslate nohighlight">\(A_1\)</span> à <span class="math notranslate nohighlight">\(A_3\)</span>, puis en ajoutant le décalage du stylo donné par l’équation <a class="reference internal" href="#equation-pen-offset">(1)</a> :</p>
+<div class="math notranslate nohighlight">
+\[\overrightarrow{A_1P} = \overrightarrow{A_1A_2} + \overrightarrow{A_2A_3} + \overrightarrow{A_3P}
+= l_1\,\vec{x}_1 + l_2\,\vec{x}_2 + \underbrace{p_x\,\vec{x}_2 + p_y\,\vec{y}_2}_{\text{décalage du stylo}}\]</div>
+<p>En projetant dans <span class="math notranslate nohighlight">\(R_0\)</span> :</p>
+<div class="math notranslate nohighlight" id="equation-pen-position">
+<span class="eqno">(4)<a class="headerlink" href="#equation-pen-position" title="Lien vers cette équation"></a></span>\[\begin{split}\begin{cases}
+x = l_1\cos q_1 + (l_2 + p_x)\cos q_2 - p_y\sin q_2 \\
+y = l_1\sin q_1 + (l_2 + p_x)\sin q_2 + p_y\cos q_2
+\end{cases}\end{split}\]</div>
 </section>
 <section id="modele-geometrique-direct">
 <h2>Modèle géométrique direct<a class="headerlink" href="#modele-geometrique-direct" title="Lien vers cette rubrique"></a></h2>
-<div class="admonition-a-completer-par-agathe-etape-5 admonition">
-<p class="admonition-title">À compléter par Agathe (étape 5)</p>
-<ul class="simple">
-<li><p>position du stylo en fonction des angles moteurs</p></li>
-</ul>
+<section id="definition-et-objectif">
+<h3>Définition et objectif<a class="headerlink" href="#definition-et-objectif" title="Lien vers cette rubrique"></a></h3>
+<p>Le modèle géométrique direct (MGD) donne la position de l’organe terminal à partir des angles des moteurs.
+Ici, il répond à la question : <strong>où se trouve le stylo quand les moteurs sont aux angles</strong> <span class="math notranslate nohighlight">\(q_1\)</span> <strong>et</strong> <span class="math notranslate nohighlight">\(q_4\)</span> <strong>?</strong></p>
+<div class="math notranslate nohighlight">
+\[(q_1,\ q_4) \longmapsto (x,\ y)\]</div>
+</section>
+<section id="obtention">
+<h3>Obtention<a class="headerlink" href="#obtention" title="Lien vers cette rubrique"></a></h3>
+<p><strong>1. Regrouper les termes connus.</strong>
+<span class="math notranslate nohighlight">\(q_1\)</span> et <span class="math notranslate nohighlight">\(q_4\)</span> étant connus, l’équation <a class="reference internal" href="#equation-closure-vector">(2)</a> donne le vecteur <span class="math notranslate nohighlight">\(\overrightarrow{A_2A_4}\)</span> :</p>
+<div class="math notranslate nohighlight">
+\[\overrightarrow{A_2A_4} = l_2\,\vec{x}_2 + l_3\,\vec{x}_3 = l_0\,\vec{x}_0 + l_4\,\vec{x}_4 - l_1\,\vec{x}_1\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{cases}
+D_x = l_0 + l_4\cos q_4 - l_1\cos q_1 \\
+D_y = l_4\sin q_4 - l_1\sin q_1
+\end{cases}
+\qquad
+d = \sqrt{D_x^2 + D_y^2}\end{split}\]</div>
+<p><strong>2. Éliminer</strong> <span class="math notranslate nohighlight">\(q_3\)</span> <strong>pour obtenir</strong> <span class="math notranslate nohighlight">\(q_2\)</span>.
+On isole le terme qui contient <span class="math notranslate nohighlight">\(q_3\)</span> :</p>
+<div class="math notranslate nohighlight">
+\[l_3\,\vec{x}_3 = \overrightarrow{A_2A_4} - l_2\,\vec{x}_2\]</div>
+<p>On élève au carré. Comme <span class="math notranslate nohighlight">\(\vec{x}_2\)</span> et <span class="math notranslate nohighlight">\(\vec{x}_3\)</span> sont unitaires, <span class="math notranslate nohighlight">\(q_3\)</span> disparaît :</p>
+<div class="math notranslate nohighlight">
+\[l_3^2 = d^2 + l_2^2 - 2\,l_2\,\overrightarrow{A_2A_4}\cdot\vec{x}_2\]</div>
+<p>Avec <span class="math notranslate nohighlight">\(\vec{x}_2 = \cos q_2\,\vec{x}_0 + \sin q_2\,\vec{y}_0\)</span>, le produit scalaire se développe :</p>
+<div class="math notranslate nohighlight">
+\[l_3^2 = d^2 + l_2^2 - 2\,l_2\,(D_x\cos q_2 + D_y\sin q_2)\]</div>
+<p>On regroupe les termes en <span class="math notranslate nohighlight">\(q_2\)</span> d’un seul côté :</p>
+<div class="math notranslate nohighlight">
+\[D_x\cos q_2 + D_y\sin q_2 = \frac{l_2^2 + d^2 - l_3^2}{2\,l_2}\]</div>
+<p>On note <span class="math notranslate nohighlight">\(\delta\)</span> l’angle entre <span class="math notranslate nohighlight">\(\vec{x}_0\)</span> et <span class="math notranslate nohighlight">\(\overrightarrow{A_2A_4}\)</span> :</p>
+<div class="math notranslate nohighlight">
+\[\delta = \operatorname{atan2}(D_y,\ D_x)
+\qquad
+D_x = d\cos\delta
+\qquad
+D_y = d\sin\delta\]</div>
+<p>Le membre de gauche devient un seul cosinus, car <span class="math notranslate nohighlight">\(\cos\delta\cos q_2 + \sin\delta\sin q_2 = \cos(q_2 - \delta)\)</span> :</p>
+<div class="math notranslate nohighlight">
+\[d\cos(q_2 - \delta) = \frac{l_2^2 + d^2 - l_3^2}{2\,l_2}
+\quad\Longrightarrow\quad
+\cos(q_2 - \delta) = \frac{l_2^2 + d^2 - l_3^2}{2\,l_2\,d}\]</div>
+<p>Un cosinus correspond à deux angles opposés, donc il y a deux solutions :</p>
+<div class="math notranslate nohighlight">
+\[q_2 = \delta \pm \arccos\frac{l_2^2 + d^2 - l_3^2}{2\,l_2\,d}\]</div>
+<p>Chaque signe correspond à une façon d’assembler le mécanisme : avec le signe +, <span class="math notranslate nohighlight">\(A_3\)</span> est à gauche du vecteur <span class="math notranslate nohighlight">\(\overrightarrow{A_2A_4}\)</span> ; avec le signe -, il est à droite.
+Sur le schéma, <span class="math notranslate nohighlight">\(A_3\)</span> est à gauche, du côté opposé au bâti. On garde donc le signe + :</p>
+<div class="math notranslate nohighlight">
+\[q_2 = \operatorname{atan2}(D_y,\ D_x) + \arccos\frac{l_2^2 + d^2 - l_3^2}{2\,l_2\,d}\]</div>
+<p><span class="math notranslate nohighlight">\(D_x\)</span>, <span class="math notranslate nohighlight">\(D_y\)</span> et <span class="math notranslate nohighlight">\(d\)</span> ne dépendent que de <span class="math notranslate nohighlight">\(q_1\)</span> et <span class="math notranslate nohighlight">\(q_4\)</span>, donc <span class="math notranslate nohighlight">\(q_2\)</span> aussi.</p>
+<p><strong>3. En déduire</strong> <span class="math notranslate nohighlight">\(q_3\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[q_3 = \operatorname{atan2}(D_y - l_2\sin q_2,\ D_x - l_2\cos q_2)\]</div>
+<p>Cet angle n’est pas nécessaire pour calculer la position du stylo.</p>
+<p><strong>4. Calculer la position du stylo, décalage compris.</strong>
+L’équation <a class="reference internal" href="#equation-pen-position">(4)</a> donne <span class="math notranslate nohighlight">\(x\)</span> et <span class="math notranslate nohighlight">\(y\)</span> en fonction de <span class="math notranslate nohighlight">\(q_1\)</span> et <span class="math notranslate nohighlight">\(q_2\)</span>.
+On y remplace <span class="math notranslate nohighlight">\(q_2\)</span> par l’expression obtenue à l’étape 2 :</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{cases}
+x = l_1\cos q_1 + l_2\cos q_2(q_1, q_4) + p_x\cos q_2(q_1, q_4) - p_y\sin q_2(q_1, q_4) \\
+y = l_1\sin q_1 + l_2\sin q_2(q_1, q_4) + p_x\sin q_2(q_1, q_4) + p_y\cos q_2(q_1, q_4)
+\end{cases}\end{split}\]</div>
+<p>La position <span class="math notranslate nohighlight">\((x, y)\)</span> ne dépend alors plus que de <span class="math notranslate nohighlight">\(q_1\)</span> et <span class="math notranslate nohighlight">\(q_4\)</span>, les angles des moteurs, que l’on commande.</p>
+<p>Le décalage du stylo par rapport à <span class="math notranslate nohighlight">\(A_3\)</span> intervient ici, par les termes en <span class="math notranslate nohighlight">\(p_x = -16\)</span> mm et <span class="math notranslate nohighlight">\(p_y = 21\)</span> mm.
+Sans ces termes, on obtiendrait la position de <span class="math notranslate nohighlight">\(A_3\)</span> et non celle du stylo.</p>
+<p><strong>Condition d’existence.</strong>
+La chaîne ne peut se fermer que si <span class="math notranslate nohighlight">\(|l_2 - l_3| \le d \le l_2 + l_3\)</span>, avec <span class="math notranslate nohighlight">\(d \ne 0\)</span>.</p>
+</section>
+<section id="code-python">
+<h3>Code Python<a class="headerlink" href="#code-python" title="Lien vers cette rubrique"></a></h3>
+<p>Le code calcule directement <span class="math notranslate nohighlight">\(A_3\)</span>, sans passer par les angles <span class="math notranslate nohighlight">\(q_2\)</span> et <span class="math notranslate nohighlight">\(q_3\)</span>.
+Il utilise les deux composantes de <span class="math notranslate nohighlight">\(\overrightarrow{A_2A_3}\)</span> : <span class="math notranslate nohighlight">\(a\)</span> le long de <span class="math notranslate nohighlight">\(\overrightarrow{A_2A_4}\)</span> et <span class="math notranslate nohighlight">\(h\)</span> perpendiculairement.
+Les deux écritures sont équivalentes : en notant <span class="math notranslate nohighlight">\(\alpha\)</span> l’arc cosinus de l’étape 2, <span class="math notranslate nohighlight">\(a = l_2\cos\alpha\)</span> et <span class="math notranslate nohighlight">\(h = l_2\sin\alpha\)</span>.
+Le décalage du stylo est ajouté à la fin, avec <code class="docutils literal notranslate"><span class="pre">pen_dx</span></code> pour <span class="math notranslate nohighlight">\(p_x\)</span> et <code class="docutils literal notranslate"><span class="pre">pen_dy</span></code> pour <span class="math notranslate nohighlight">\(p_y\)</span>.
+Les longueurs sont en mètres et les angles en radians.</p>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-number">Code source 1 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/kinematics.py</span></code> : modèle géométrique direct</span><a class="headerlink" href="#id8" title="Lien vers ce code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">forward_kinematics</span><span class="p">(</span><span class="n">q1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">q4</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">geometry</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Modèle géométrique direct.</span>
+
+<span class="sd">    :param q1: angle absolu du bras gauche (rad)</span>
+<span class="sd">    :param q4: angle absolu du bras droit (rad)</span>
+<span class="sd">    :param geometry: paramètres géométriques</span>
+<span class="sd">    :return: (x, y) de la pointe du stylo dans R0 (m), ou None si la chaîne ne</span>
+<span class="sd">             peut pas se fermer pour ces angles (|A2A4| &gt; l2 + l3 ou &lt; |l2 - l3|).</span>
+<span class="sd">    """</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="n">geometry</span>
+
+    <span class="c1"># Position des coudes A2 et A4</span>
+    <span class="n">x2</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">l1</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">q1</span><span class="p">)</span>
+    <span class="n">y2</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">l1</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">q1</span><span class="p">)</span>
+    <span class="n">x4</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">l0</span> <span class="o">+</span> <span class="n">g</span><span class="o">.</span><span class="n">l4</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">q4</span><span class="p">)</span>
+    <span class="n">y4</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">l4</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">q4</span><span class="p">)</span>
+
+    <span class="c1"># Distance A2A4 et test de fermeture de la chaîne</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">x4</span> <span class="o">-</span> <span class="n">x2</span><span class="p">,</span> <span class="n">y4</span> <span class="o">-</span> <span class="n">y2</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">d</span> <span class="o">&gt;</span> <span class="n">g</span><span class="o">.</span><span class="n">l2</span> <span class="o">+</span> <span class="n">g</span><span class="o">.</span><span class="n">l3</span> <span class="ow">or</span> <span class="n">d</span> <span class="o">&lt;</span> <span class="nb">abs</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">l2</span> <span class="o">-</span> <span class="n">g</span><span class="o">.</span><span class="n">l3</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="c1"># A3 = intersection des cercles (A2, l2) et (A4, l3), à gauche de A2-&gt;A4</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">l2</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">g</span><span class="o">.</span><span class="n">l3</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">d</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">d</span><span class="p">)</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">l2</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">a</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">ux</span> <span class="o">=</span> <span class="p">(</span><span class="n">x4</span> <span class="o">-</span> <span class="n">x2</span><span class="p">)</span> <span class="o">/</span> <span class="n">d</span>
+    <span class="n">uy</span> <span class="o">=</span> <span class="p">(</span><span class="n">y4</span> <span class="o">-</span> <span class="n">y2</span><span class="p">)</span> <span class="o">/</span> <span class="n">d</span>
+    <span class="n">x3</span> <span class="o">=</span> <span class="n">x2</span> <span class="o">+</span> <span class="n">a</span> <span class="o">*</span> <span class="n">ux</span> <span class="o">-</span> <span class="n">h</span> <span class="o">*</span> <span class="n">uy</span>
+    <span class="n">y3</span> <span class="o">=</span> <span class="n">y2</span> <span class="o">+</span> <span class="n">a</span> <span class="o">*</span> <span class="n">uy</span> <span class="o">+</span> <span class="n">h</span> <span class="o">*</span> <span class="n">ux</span>
+
+    <span class="c1"># Pointe du stylo : P = A3 + pen_dx * u2 + pen_dy * v2</span>
+    <span class="n">u2x</span> <span class="o">=</span> <span class="p">(</span><span class="n">x3</span> <span class="o">-</span> <span class="n">x2</span><span class="p">)</span> <span class="o">/</span> <span class="n">g</span><span class="o">.</span><span class="n">l2</span>
+    <span class="n">u2y</span> <span class="o">=</span> <span class="p">(</span><span class="n">y3</span> <span class="o">-</span> <span class="n">y2</span><span class="p">)</span> <span class="o">/</span> <span class="n">g</span><span class="o">.</span><span class="n">l2</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">x3</span> <span class="o">+</span> <span class="n">g</span><span class="o">.</span><span class="n">pen_dx</span> <span class="o">*</span> <span class="n">u2x</span> <span class="o">-</span> <span class="n">g</span><span class="o">.</span><span class="n">pen_dy</span> <span class="o">*</span> <span class="n">u2y</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">y3</span> <span class="o">+</span> <span class="n">g</span><span class="o">.</span><span class="n">pen_dx</span> <span class="o">*</span> <span class="n">u2y</span> <span class="o">+</span> <span class="n">g</span><span class="o">.</span><span class="n">pen_dy</span> <span class="o">*</span> <span class="n">u2x</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</pre></div>
 </div>
+</div>
+</section>
+<section id="utilisation-dans-le-projet">
+<h3>Utilisation dans le projet<a class="headerlink" href="#utilisation-dans-le-projet" title="Lien vers cette rubrique"></a></h3>
+<ul class="simple">
+<li><p><strong>Suivi du stylo :</strong> les moteurs ne mesurent que leurs angles. Dans un nœud ROS2, le MGD permettra d’en déduire la position du stylo.</p></li>
+<li><p><strong>Contrôle des commandes :</strong> appliquer le MGD aux angles calculés par le modèle inverse doit redonner la position demandée.</p></li>
+<li><p><strong>Essais :</strong> en simulation puis sur le système réel, comparer la position calculée à la position observée permet de chiffrer l’écart.</p></li>
+</ul>
+</section>
 </section>
 <section id="modele-geometrique-inverse">
 <h2>Modèle géométrique inverse<a class="headerlink" href="#modele-geometrique-inverse" title="Lien vers cette rubrique"></a></h2>
-<div class="admonition-a-completer-par-agathe-etape-5 admonition">
-<p class="admonition-title">À compléter par Agathe (étape 5)</p>
-<ul class="simple">
-<li><p>angles moteurs en fonction de la position du stylo</p></li>
-<li><p>choix de la solution et positions inatteignables</p></li>
-</ul>
+<section id="id1">
+<h3>Définition et objectif<a class="headerlink" href="#id1" title="Lien vers cette rubrique"></a></h3>
+<p>Le modèle géométrique inverse (MGI) donne les angles des moteurs à partir de la position de l’organe terminal.
+Ici, il répond à la question : <strong>quels angles</strong> <span class="math notranslate nohighlight">\(q_1\)</span> <strong>et</strong> <span class="math notranslate nohighlight">\(q_4\)</span> <strong>envoyer aux moteurs pour placer le stylo en</strong> <span class="math notranslate nohighlight">\((x, y)\)</span> <strong>?</strong></p>
+<div class="math notranslate nohighlight">
+\[(x,\ y) \longmapsto (q_1,\ q_4)\]</div>
+</section>
+<section id="id2">
+<h3>Obtention<a class="headerlink" href="#id2" title="Lien vers cette rubrique"></a></h3>
+<p><strong>1. Prendre en compte le décalage du stylo.</strong>
+Le point à atteindre est <span class="math notranslate nohighlight">\(P\)</span>, pas <span class="math notranslate nohighlight">\(A_3\)</span>. On exprime donc <span class="math notranslate nohighlight">\(P\)</span> depuis <span class="math notranslate nohighlight">\(A_2\)</span> :</p>
+<div class="math notranslate nohighlight">
+\[\overrightarrow{A_2P} = (l_2 + p_x)\,\vec{x}_2 + p_y\,\vec{y}_2\]</div>
+<p><span class="math notranslate nohighlight">\(A_2\)</span>, <span class="math notranslate nohighlight">\(A_3\)</span> et <span class="math notranslate nohighlight">\(P\)</span> appartiennent à la même barre, donc la distance <span class="math notranslate nohighlight">\(r = A_2P\)</span> et l’angle <span class="math notranslate nohighlight">\(\beta\)</span> entre <span class="math notranslate nohighlight">\(\vec{x}_2\)</span> et <span class="math notranslate nohighlight">\(\overrightarrow{A_2P}\)</span> sont constants, et contiennent tout le décalage :</p>
+<div class="math notranslate nohighlight">
+\[r = \sqrt{(l_2 + p_x)^2 + p_y^2} \approx 142{,}56\ \text{mm}
+\qquad
+\beta = \operatorname{atan2}(p_y,\ l_2 + p_x) \approx 8{,}47°\]</div>
+<p><strong>2. Calculer</strong> <span class="math notranslate nohighlight">\(q_1\)</span>.
+On isole <span class="math notranslate nohighlight">\(\overrightarrow{A_2P} = \overrightarrow{A_1P} - l_1\,\vec{x}_1\)</span>, puis on élève au carré. Avec <span class="math notranslate nohighlight">\(d_1 = A_1P = \sqrt{x^2 + y^2}\)</span> :</p>
+<div class="math notranslate nohighlight">
+\[r^2 = d_1^2 + l_1^2 - 2\,l_1\,(x\cos q_1 + y\sin q_1)\]</div>
+<p>La résolution est la même que pour <span class="math notranslate nohighlight">\(q_2\)</span> dans le modèle direct :</p>
+<div class="math notranslate nohighlight">
+\[q_1 = \operatorname{atan2}(y,\ x) + \arccos\frac{l_1^2 + d_1^2 - r^2}{2\,l_1\,d_1}\]</div>
+<p>Le signe + correspond au montage du robot, avec <span class="math notranslate nohighlight">\(A_2\)</span> à gauche du vecteur <span class="math notranslate nohighlight">\(\overrightarrow{A_1P}\)</span>.</p>
+<p><strong>3. En déduire</strong> <span class="math notranslate nohighlight">\(q_2\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[q_2 = \operatorname{atan2}(y - l_1\sin q_1,\ x - l_1\cos q_1) - \beta\]</div>
+<p><strong>4. Éliminer</strong> <span class="math notranslate nohighlight">\(q_3\)</span> <strong>pour obtenir</strong> <span class="math notranslate nohighlight">\(q_4\)</span>.
+<span class="math notranslate nohighlight">\(q_1\)</span> et <span class="math notranslate nohighlight">\(q_2\)</span> étant connus, l’équation <a class="reference internal" href="#equation-closure-vector">(2)</a> donne le vecteur <span class="math notranslate nohighlight">\(\overrightarrow{A_5A_3}\)</span> :</p>
+<div class="math notranslate nohighlight">
+\[\overrightarrow{A_5A_3} = l_4\,\vec{x}_4 - l_3\,\vec{x}_3 = l_1\,\vec{x}_1 + l_2\,\vec{x}_2 - l_0\,\vec{x}_0\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{cases}
+E_x = l_1\cos q_1 + l_2\cos q_2 - l_0 \\
+E_y = l_1\sin q_1 + l_2\sin q_2
+\end{cases}
+\qquad
+d_5 = \sqrt{E_x^2 + E_y^2}\end{split}\]</div>
+<p>On isole <span class="math notranslate nohighlight">\(l_3\,\vec{x}_3 = l_4\,\vec{x}_4 - \overrightarrow{A_5A_3}\)</span>, puis on élève au carré et on résout de la même façon :</p>
+<div class="math notranslate nohighlight">
+\[q_4 = \operatorname{atan2}(E_y,\ E_x) - \arccos\frac{l_4^2 + d_5^2 - l_3^2}{2\,l_4\,d_5}\]</div>
+<p>Le signe - correspond au montage du robot, avec <span class="math notranslate nohighlight">\(A_4\)</span> à droite du vecteur <span class="math notranslate nohighlight">\(\overrightarrow{A_5A_3}\)</span>.</p>
+<p><strong>5. En déduire</strong> <span class="math notranslate nohighlight">\(q_3\)</span>, qui n’est pas nécessaire pour commander les moteurs :</p>
+<div class="math notranslate nohighlight">
+\[q_3 = \operatorname{atan2}(l_4\sin q_4 - E_y,\ l_4\cos q_4 - E_x)\]</div>
+<p><strong>Conditions d’existence.</strong>
+Le point est atteignable si <span class="math notranslate nohighlight">\(|l_1 - r| \le d_1 \le l_1 + r\)</span> et <span class="math notranslate nohighlight">\(|l_4 - l_3| \le d_5 \le l_4 + l_3\)</span>, avec <span class="math notranslate nohighlight">\(d_1\)</span> et <span class="math notranslate nohighlight">\(d_5\)</span> non nuls.</p>
+</section>
+<section id="id3">
+<h3>Code Python<a class="headerlink" href="#id3" title="Lien vers cette rubrique"></a></h3>
+<p>Comme pour le modèle direct, le code construit les points <span class="math notranslate nohighlight">\(A_2\)</span>, <span class="math notranslate nohighlight">\(A_3\)</span> et <span class="math notranslate nohighlight">\(A_4\)</span>, puis calcule les angles.
+La variable <code class="docutils literal notranslate"><span class="pre">phi</span></code> correspond à <span class="math notranslate nohighlight">\(q_2\)</span>.</p>
+<div class="literal-block-wrapper docutils container" id="id9">
+<div class="code-block-caption"><span class="caption-number">Code source 2 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/kinematics.py</span></code> : modèle géométrique inverse</span><a class="headerlink" href="#id9" title="Lien vers ce code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">inverse_kinematics</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">geometry</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Modèle géométrique inverse.</span>
+
+<span class="sd">    :param x: abscisse de la pointe du stylo dans R0 (m)</span>
+<span class="sd">    :param y: ordonnée de la pointe du stylo dans R0 (m)</span>
+<span class="sd">    :param geometry: paramètres géométriques</span>
+<span class="sd">    :return: (q1, q4) en rad, dans ]-pi, pi], ou None si le point n'est pas atteignable.</span>
+
+<span class="sd">    Indice : le stylo étant rigidement lié à link2, la chaîne A1 -&gt; A2 -&gt; P est un</span>
+<span class="sd">    bras plan à 2 segments de longueurs l1 et |A2P|. Une fois A2 trouvé, on en déduit</span>
+<span class="sd">    A3, puis A4 (et q4) par la chaîne droite A5 -&gt; A4 -&gt; A3.</span>
+<span class="sd">    """</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="n">geometry</span>
+
+    <span class="c1"># Le stylo est fixe sur link2 : |A2P| = r et angle beta entre A2A3 et A2P</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">l2</span> <span class="o">+</span> <span class="n">g</span><span class="o">.</span><span class="n">pen_dx</span><span class="p">,</span> <span class="n">g</span><span class="o">.</span><span class="n">pen_dy</span><span class="p">)</span>
+    <span class="n">beta</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">pen_dy</span><span class="p">,</span> <span class="n">g</span><span class="o">.</span><span class="n">l2</span> <span class="o">+</span> <span class="n">g</span><span class="o">.</span><span class="n">pen_dx</span><span class="p">)</span>
+
+    <span class="c1"># A2 = intersection des cercles (A1, l1) et (P, r), à gauche de A1-&gt;P</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">d</span> <span class="o">&gt;</span> <span class="n">g</span><span class="o">.</span><span class="n">l1</span> <span class="o">+</span> <span class="n">r</span> <span class="ow">or</span> <span class="n">d</span> <span class="o">&lt;</span> <span class="nb">abs</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">l1</span> <span class="o">-</span> <span class="n">r</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">l1</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">r</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">d</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">d</span><span class="p">)</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">l1</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">a</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">ux</span> <span class="o">=</span> <span class="n">x</span> <span class="o">/</span> <span class="n">d</span>
+    <span class="n">uy</span> <span class="o">=</span> <span class="n">y</span> <span class="o">/</span> <span class="n">d</span>
+    <span class="n">x2</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">ux</span> <span class="o">-</span> <span class="n">h</span> <span class="o">*</span> <span class="n">uy</span>
+    <span class="n">y2</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">uy</span> <span class="o">+</span> <span class="n">h</span> <span class="o">*</span> <span class="n">ux</span>
+    <span class="n">q1</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">y2</span><span class="p">,</span> <span class="n">x2</span><span class="p">)</span>
+
+    <span class="c1"># A3 : direction A2-&gt;P tournée de -beta, à distance l2 de A2</span>
+    <span class="n">phi</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="n">y2</span><span class="p">,</span> <span class="n">x</span> <span class="o">-</span> <span class="n">x2</span><span class="p">)</span> <span class="o">-</span> <span class="n">beta</span>
+    <span class="n">x3</span> <span class="o">=</span> <span class="n">x2</span> <span class="o">+</span> <span class="n">g</span><span class="o">.</span><span class="n">l2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">phi</span><span class="p">)</span>
+    <span class="n">y3</span> <span class="o">=</span> <span class="n">y2</span> <span class="o">+</span> <span class="n">g</span><span class="o">.</span><span class="n">l2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">phi</span><span class="p">)</span>
+
+    <span class="c1"># A4 = intersection des cercles (A5, l4) et (A3, l3), à droite de A5-&gt;A3</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">x3</span> <span class="o">-</span> <span class="n">g</span><span class="o">.</span><span class="n">l0</span><span class="p">,</span> <span class="n">y3</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">d</span> <span class="o">&gt;</span> <span class="n">g</span><span class="o">.</span><span class="n">l4</span> <span class="o">+</span> <span class="n">g</span><span class="o">.</span><span class="n">l3</span> <span class="ow">or</span> <span class="n">d</span> <span class="o">&lt;</span> <span class="nb">abs</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">l4</span> <span class="o">-</span> <span class="n">g</span><span class="o">.</span><span class="n">l3</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">l4</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">g</span><span class="o">.</span><span class="n">l3</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">d</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">d</span><span class="p">)</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">l4</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">a</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">ux</span> <span class="o">=</span> <span class="p">(</span><span class="n">x3</span> <span class="o">-</span> <span class="n">g</span><span class="o">.</span><span class="n">l0</span><span class="p">)</span> <span class="o">/</span> <span class="n">d</span>
+    <span class="n">uy</span> <span class="o">=</span> <span class="n">y3</span> <span class="o">/</span> <span class="n">d</span>
+    <span class="n">x4</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">l0</span> <span class="o">+</span> <span class="n">a</span> <span class="o">*</span> <span class="n">ux</span> <span class="o">+</span> <span class="n">h</span> <span class="o">*</span> <span class="n">uy</span>
+    <span class="n">y4</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">uy</span> <span class="o">-</span> <span class="n">h</span> <span class="o">*</span> <span class="n">ux</span>
+    <span class="n">q4</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">y4</span><span class="p">,</span> <span class="n">x4</span> <span class="o">-</span> <span class="n">g</span><span class="o">.</span><span class="n">l0</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="p">(</span><span class="n">q1</span><span class="p">,</span> <span class="n">q4</span><span class="p">)</span>
+</pre></div>
 </div>
+</div>
+</section>
+<section id="id4">
+<h3>Utilisation dans le projet<a class="headerlink" href="#id4" title="Lien vers cette rubrique"></a></h3>
+<ul class="simple">
+<li><p><strong>Package de contrôle</strong> (<a class="reference internal" href="p50s05_ros2_package.html#five-bars-ros2-package"><span class="std std-ref">Package ROS2 de contrôle</span></a>) : le nœud ROS2 recevra une position du stylo, appellera le MGI, puis publiera <code class="docutils literal notranslate"><span class="pre">[q1,</span> <span class="pre">q4]</span></code> en radians. Le contrôleur <code class="docutils literal notranslate"><span class="pre">forward_position_controller</span></code> de l’espace de travail attend ces deux angles sur le topic <code class="docutils literal notranslate"><span class="pre">/forward_position_controller/commands</span></code>.</p></li>
+<li><p><strong>Dessin</strong> (<a class="reference internal" href="p50s07_drawing.html#five-bars-drawing"><span class="std std-ref">Dessiner avec le système 5 barres</span></a>) : un dessin est une suite de points <span class="math notranslate nohighlight">\((x, y)\)</span>. Le MGI convertit chaque point en angles moteurs.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Les limites de débattement des moteurs seront à prendre en compte dans la commande, à partir du fichier <code class="docutils literal notranslate"><span class="pre">five_bars_description/config/geometry.yaml</span></code>.</p>
+</div>
+</section>
 </section>
 </section>
 

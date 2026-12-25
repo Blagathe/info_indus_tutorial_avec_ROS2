@@ -8,7 +8,7 @@ Package ROS2 de contrôle
 Architecture
 **************
 
-.. admonition:: À compléter par Agathe (étape 6)
+.. admonition:: À compléter par Agathe (étape 5)
 
    * nœuds, topics et types de messages
    * schéma des échanges
@@ -17,7 +17,7 @@ Architecture
 Installation et compilation
 *****************************
 
-.. admonition:: À compléter par Agathe (étape 6)
+.. admonition:: À compléter par Agathe (étape 5)
 
    * dépendances et commandes
 
@@ -25,7 +25,7 @@ Installation et compilation
 Utilisation
 *************
 
-.. admonition:: À compléter par Agathe (étape 6)
+.. admonition:: À compléter par Agathe (étape 5)
 
    * commandes de lancement et paramètres
    * exemple de commande de position
