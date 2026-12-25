@@ -24,6 +24,7 @@
       <script src="../_static/copybutton.js?v=30646c52"></script>
       <script src="../_static/translations.js?v=e6b791cb"></script>
       <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Recherche" href="../search.html" />
@@ -57,9 +58,37 @@
 <li class="toctree-l2"><a class="reference internal" href="p50s03_urdf.html">Génération de la description URDF du système 5 barres</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p50s04_modelling.html">Modélisation et équations de pilotage</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Package ROS2 de contrôle</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#architecture">Architecture</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#installation-et-compilation">Installation et compilation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#utilisation">Utilisation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#a-quoi-sert-ce-package">À quoi sert ce package ?</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#vocabulaire">Vocabulaire</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#ou-se-trouve-t-il-dans-le-projet">Où se trouve-t-il dans le projet ?</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#sur-quoi-s-appuie-t-il">Sur quoi s’appuie-t-il ?</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#point-de-depart">Point de départ</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#ce-qui-existait-deja">Ce qui existait déjà</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ce-qui-manquait">Ce qui manquait</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#verifier-l-existant-envoyer-des-angles">Vérifier l’existant : envoyer des angles</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#comment-fonctionne-t-il">Comment fonctionne-t-il ?</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#les-topics-utilises">Les topics utilisés</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#de-la-commande-aux-moteurs">De la commande aux moteurs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#le-traitement-d-une-position">Le traitement d’une position</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#comment-une-position-est-elle-verifiee">Comment une position est-elle vérifiée ?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#les-parametres">Les paramètres</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#comment-l-utiliser">Comment l’utiliser ?</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#lancer-la-simulation-avec-le-noeud">Lancer la simulation avec le nœud</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#verifier-que-le-noeud-fonctionne">Vérifier que le nœud fonctionne</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#envoyer-une-position">Envoyer une position</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#comprendre-la-reponse">Comprendre la réponse</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tests-realises">Tests réalisés</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#autres-situations">Autres situations</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="p50s06_tests.html">Tests et validation</a></li>
@@ -107,34 +136,590 @@
              
   <section id="package-ros2-de-controle">
 <span id="five-bars-ros2-package"></span><h1>Package ROS2 de contrôle<a class="headerlink" href="#package-ros2-de-controle" title="Lien vers cette rubrique"></a></h1>
-<section id="architecture">
-<h2>Architecture<a class="headerlink" href="#architecture" title="Lien vers cette rubrique"></a></h2>
-<div class="admonition-a-completer-par-agathe-etape-5 admonition">
-<p class="admonition-title">À compléter par Agathe (étape 5)</p>
+<section id="a-quoi-sert-ce-package">
+<h2>À quoi sert ce package ?<a class="headerlink" href="#a-quoi-sert-ce-package" title="Lien vers cette rubrique"></a></h2>
+<p>Le package <code class="docutils literal notranslate"><span class="pre">five_bars_control</span></code> permet de <strong>commander le robot en donnant la position voulue du stylo</strong>, au lieu des angles des moteurs.</p>
+<p>Le robot est entraîné par deux moteurs, qui ne comprennent que des angles : <span class="math notranslate nohighlight">\(q_1\)</span> pour le bras gauche et <span class="math notranslate nohighlight">\(q_4\)</span> pour le bras droit.
+Pour dessiner, on raisonne au contraire en positions : « placer le stylo en x = 3 cm, y = 17 cm ».
+Le package fait la conversion entre les deux et refuse les positions que le robot ne peut pas atteindre.</p>
+<p>Il s’utilise dès que l’on veut placer le stylo à une position (x, y), à la main ou depuis un programme de dessin.
+Pour tester directement les moteurs, on peut envoyer des angles sans ce package (voir <a class="reference internal" href="#five-bars-angle-test"><span class="std std-ref">Vérifier l’existant : envoyer des angles</span></a>).</p>
+<p>Le package traite chaque position séparément : il ne contrôle pas un chemin à suivre par le stylo entre deux positions.
+Pour tracer par exemple une ligne, il faut donc envoyer une suite de positions proches.</p>
+<section id="vocabulaire">
+<h3>Vocabulaire<a class="headerlink" href="#vocabulaire" title="Lien vers cette rubrique"></a></h3>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-number">Tableau 3 </span><span class="caption-text">Notions ROS2 utilisées dans cette page</span><a class="headerlink" href="#id1" title="Lien vers ce tableau"></a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Mot</p></th>
+<th class="head"><p>Signification</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Package</p></td>
+<td><p>Dossier qui regroupe le code et les fichiers d’une fonction du robot.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Nœud</p></td>
+<td><p>Programme ROS2 en cours d’exécution.</p></td>
+</tr>
+<tr class="row-even"><td><p>Topic</p></td>
+<td><p>Canal de communication qui porte un nom. <br>
+Des nœuds y publient des messages, d’autres les reçoivent.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Message</p></td>
+<td><p>Donnée envoyée sur un topic. <br>
+Son type fixe son contenu : une position, une liste de nombres, etc.</p></td>
+</tr>
+<tr class="row-even"><td><p>Paramètre</p></td>
+<td><p>Valeur de réglage donnée à un nœud à son démarrage.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fichier launch</p></td>
+<td><p>Fichier qui démarre un ou plusieurs nœuds en une seule commande.</p></td>
+</tr>
+<tr class="row-even"><td><p>Bringup</p></td>
+<td><p>Mise en route du robot : démarrer ensemble tous les nœuds nécessaires. <br>
+Par habitude, un package lui est réservé : ici <code class="docutils literal notranslate"><span class="pre">five_bars_bringup</span></code>. <br>
+Il ne contient pas de nœud, mais les fichiers launch qui démarrent <br>
+ceux des autres packages, et leurs réglages.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="ou-se-trouve-t-il-dans-le-projet">
+<h2>Où se trouve-t-il dans le projet ?<a class="headerlink" href="#ou-se-trouve-t-il-dans-le-projet" title="Lien vers cette rubrique"></a></h2>
+<p>Tous les packages ROS2 du robot sont dans le dossier <code class="docutils literal notranslate"><span class="pre">mujoco/five_bars_ws/src</span></code> du dépôt.
+Celui-ci est dans <code class="docutils literal notranslate"><span class="pre">mujoco/five_bars_ws/src/five_bars_control</span></code> :</p>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Tableau 4 </span><span class="caption-text">Fichiers du package <code class="docutils literal notranslate"><span class="pre">five_bars_control</span></code></span><a class="headerlink" href="#id2" title="Lien vers ce tableau"></a></caption>
+<colgroup>
+<col style="width: 48.0%" />
+<col style="width: 52.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Fichier</p></th>
+<th class="head"><p>Rôle</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/five_bars_control_node.cpp</span></code></p></td>
+<td><p>code C++ du nœud</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">src/five_bars_control_parameters.yaml</span></code></p></td>
+<td><p>liste des paramètres attendus par le nœud (nom, type, contraintes)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">launch/control.launch.py</span></code></p></td>
+<td><p>démarre le nœud et lui transmet ses paramètres</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code></p></td>
+<td><p>instructions de compilation</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">package.xml</span></code></p></td>
+<td><p>nom du package et liste de ses dépendances</p></td>
+</tr>
+</tbody>
+</table>
+<p>Un autre fichier a été ajouté hors de ce dossier : <code class="docutils literal notranslate"><span class="pre">mujoco/five_bars_ws/src/five_bars_bringup/launch/control_sim.launch.py</span></code>.
+Il démarre la simulation et le nœud de contrôle ensemble.</p>
+<section id="sur-quoi-s-appuie-t-il">
+<h3>Sur quoi s’appuie-t-il ?<a class="headerlink" href="#sur-quoi-s-appuie-t-il" title="Lien vers cette rubrique"></a></h3>
+<p>Le package réutilise deux packages du projet, situés dans le même dossier <code class="docutils literal notranslate"><span class="pre">src</span></code> :</p>
 <ul class="simple">
-<li><p>nœuds, topics et types de messages</p></li>
-<li><p>schéma des échanges</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics</span></code> contient les modèles géométriques. Le nœud utilise le modèle inverse, qui calcule les angles à partir de la position (voir <a class="reference internal" href="p50s04_modelling.html#five-bars-modelling"><span class="std std-ref">Modélisation et équations de pilotage</span></a>) ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">five_bars_description</span></code> contient le fichier <code class="docutils literal notranslate"><span class="pre">config/geometry.yaml</span></code>, où sont écrites les longueurs des barres et les limites des moteurs.</p></li>
 </ul>
+<p>Il utilise aussi des bibliothèques ROS2 :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">rclcpp</span></code> : écrire un nœud en C++ ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">geometry_msgs</span></code> et <code class="docutils literal notranslate"><span class="pre">std_msgs</span></code> : types des messages ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">generate_parameter_library</span></code> : lire et vérifier les paramètres.</p></li>
+</ul>
+</section>
+</section>
+<section id="point-de-depart">
+<h2>Point de départ<a class="headerlink" href="#point-de-depart" title="Lien vers cette rubrique"></a></h2>
+<section id="ce-qui-existait-deja">
+<h3>Ce qui existait déjà<a class="headerlink" href="#ce-qui-existait-deja" title="Lien vers cette rubrique"></a></h3>
+<p>Avant ce package, le dossier <code class="docutils literal notranslate"><span class="pre">mujoco/five_bars_ws/src</span></code> contenait déjà de quoi simuler le robot :</p>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Tableau 5 </span><span class="caption-text">Packages existants</span><a class="headerlink" href="#id3" title="Lien vers ce tableau"></a></caption>
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Package</p></th>
+<th class="head"><p>Rôle</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">five_bars_description</span></code></p></td>
+<td><p>dimensions, limites et modèles 3D du robot</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics</span></code></p></td>
+<td><p>modèles géométriques direct et inverse</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">five_bars_mujoco</span></code></p></td>
+<td><p>simulation du robot avec le logiciel MuJoCo</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">five_bars_hardware</span></code></p></td>
+<td><p>liaison entre <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> et la simulation</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">five_bars_bringup</span></code></p></td>
+<td><p>fichiers launch et réglages de <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> est l’ensemble d’outils ROS2 qui pilote les moteurs.
+Il est réglé ici avec un contrôleur nommé <code class="docutils literal notranslate"><span class="pre">forward_position_controller</span></code> : il reçoit deux angles et les transmet aux moteurs.</p>
+</section>
+<section id="ce-qui-manquait">
+<h3>Ce qui manquait<a class="headerlink" href="#ce-qui-manquait" title="Lien vers cette rubrique"></a></h3>
+<ul class="simple">
+<li><p>On ne pouvait envoyer que des <strong>angles</strong>. Il fallait calculer soi-même ceux qui correspondent à une position.</p></li>
+<li><p>Le modèle inverse existait, mais <strong>aucun nœud ROS2 ne l’utilisait</strong>.</p></li>
+<li><p>Rien ne prévenait qu’une position était impossible à atteindre.</p></li>
+</ul>
+<p>Le package <code class="docutils literal notranslate"><span class="pre">five_bars_control</span></code> relie donc le modèle inverse au contrôleur existant.</p>
+</section>
+<section id="verifier-l-existant-envoyer-des-angles">
+<span id="five-bars-angle-test"></span><h3>Vérifier l’existant : envoyer des angles<a class="headerlink" href="#verifier-l-existant-envoyer-des-angles" title="Lien vers cette rubrique"></a></h3>
+<p>Ce test a été fait avant de créer le package, pour vérifier que la simulation obéit bien aux angles demandés.
+Il fonctionne sans le nœud de contrôle.</p>
+<p><strong>1. Lancer la simulation.</strong>
+Dans un premier terminal, depuis la racine du dépôt :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>mujoco/five_bars_ws
+docker/start.sh<span class="w"> </span>ros2<span class="w"> </span>launch<span class="w"> </span>five_bars_bringup<span class="w"> </span>ros2_control_sim.launch.py
+</pre></div>
+</div>
+<p>Le script <code class="docutils literal notranslate"><span class="pre">docker/start.sh</span></code> démarre un conteneur Docker, c’est-à-dire un environnement isolé où ROS2 et la simulation sont déjà installés.
+Au premier lancement, il construit cet environnement, ce qui prend plusieurs minutes.
+Il compile ensuite les packages, puis exécute la commande écrite après son nom.
+Une fenêtre MuJoCo affiche le robot.</p>
+<p><strong>2. Ouvrir un second terminal dans le conteneur.</strong>
+Laisser le premier ouvert et, dans un nouveau terminal, depuis la racine du dépôt :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>mujoco/five_bars_ws
+docker/start.sh
+</pre></div>
+</div>
+<p>Le conteneur étant déjà démarré, le script y ouvre simplement un terminal.</p>
+<p><strong>3. Envoyer les angles.</strong>
+Dans ce second terminal, demander <span class="math notranslate nohighlight">\(q_1 = 1{,}8\)</span> rad et <span class="math notranslate nohighlight">\(q_4 = 0{,}8\)</span> rad :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--once<span class="w"> </span>/forward_position_controller/commands<span class="w"> </span>std_msgs/msg/Float64MultiArray<span class="w"> </span><span class="s2">"{data: [1.8, 0.8]}"</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">pub</span></code> publie un message sur un topic, et <code class="docutils literal notranslate"><span class="pre">--once</span></code> l’envoie une seule fois.
+Le robot bouge dans la fenêtre MuJoCo.</p>
+<p><strong>4. Lire la position du stylo.</strong>
+Une fois le robot immobile :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>--once<span class="w"> </span>/five_bars/sim/pen_position
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">echo</span></code> affiche les messages reçus sur un topic.
+Celui-ci est publié par la simulation, en mètres.</p>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-number">Tableau 6 </span><span class="caption-text">Résultat pour les angles [1,8 ; 0,8]</span><a class="headerlink" href="#id4" title="Lien vers ce tableau"></a></caption>
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Position du stylo</p></th>
+<th class="head"><p>x (m)</p></th>
+<th class="head"><p>y (m)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Calculée avec le modèle direct</p></td>
+<td><p>0,07988</p></td>
+<td><p>0,18139</p></td>
+</tr>
+<tr class="row-odd"><td><p>Lue dans la simulation</p></td>
+<td><p>0,07988</p></td>
+<td><p>0,18139</p></td>
+</tr>
+</tbody>
+</table>
+<p>Les deux positions sont identiques : la simulation et le modèle géométrique sont cohérents.
+Pour arrêter la simulation, appuyer sur <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> dans le premier terminal.</p>
+</section>
+</section>
+<section id="comment-fonctionne-t-il">
+<h2>Comment fonctionne-t-il ?<a class="headerlink" href="#comment-fonctionne-t-il" title="Lien vers cette rubrique"></a></h2>
+<p>Le package créé contient un seul nœud, nommé <code class="docutils literal notranslate"><span class="pre">five_bars_control</span></code>.
+Le tableau suit une demande, de la position voulue jusqu’au mouvement du robot.</p>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-number">Tableau 7 </span><span class="caption-text">Trajet d’une demande de position</span><a class="headerlink" href="#id5" title="Lien vers ce tableau"></a></caption>
+<colgroup>
+<col style="width: 6.0%" />
+<col style="width: 27.0%" />
+<col style="width: 37.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>N°</p></th>
+<th class="head"><p>Qui agit</p></th>
+<th class="head"><p>Action</p></th>
+<th class="head"><p>Exemple</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>L’utilisateur <br>
+ou un programme</p></td>
+<td><p>publie la position voulue sur le topic <br>
+<code class="docutils literal notranslate"><span class="pre">/five_bars/pen_target</span></code></p></td>
+<td><p>x = 0,03 m <br>
+y = 0,17 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Le nœud <br>
+<code class="docutils literal notranslate"><span class="pre">five_bars_control</span></code></p></td>
+<td><p>calcule les angles avec le modèle inverse</p></td>
+<td><p>q1 = 2,354 rad <br>
+q4 = 1,161 rad</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Le nœud <br>
+<code class="docutils literal notranslate"><span class="pre">five_bars_control</span></code></p></td>
+<td><p>vérifie que les angles respectent <br>
+les limites des moteurs</p></td>
+<td><p>angles acceptés</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Le nœud <br>
+<code class="docutils literal notranslate"><span class="pre">five_bars_control</span></code></p></td>
+<td><p>publie les angles sur le topic <br>
+<code class="docutils literal notranslate"><span class="pre">/forward_position_controller/commands</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[2.354,</span> <span class="pre">1.161]</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ros2_control</span></code></p></td>
+<td><p>transmet les angles aux moteurs, simulés ici</p></td>
+<td><p>le stylo se déplace <br>
+en (0,03 ; 0,17)</p></td>
+</tr>
+</tbody>
+</table>
+<p>Les étapes 1 à 4 sont apportées par ce package. L’étape 5 existait déjà.</p>
+<p>Si la position est impossible, le traitement s’arrête à l’étape 2 ou 3 : le nœud affiche un avertissement et n’envoie rien.
+Le robot garde alors sa dernière consigne.</p>
+<section id="les-topics-utilises">
+<h3>Les topics utilisés<a class="headerlink" href="#les-topics-utilises" title="Lien vers cette rubrique"></a></h3>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-number">Tableau 8 </span><span class="caption-text">Topics du nœud</span><a class="headerlink" href="#id6" title="Lien vers ce tableau"></a></caption>
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 14.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Nom du topic</p></th>
+<th class="head"><p>Le nœud</p></th>
+<th class="head"><p>Contenu du message</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/five_bars/pen_target</span></code></p></td>
+<td><p>le reçoit</p></td>
+<td><p>position voulue du stylo, en mètres <br>
+type : <code class="docutils literal notranslate"><span class="pre">geometry_msgs/msg/PointStamped</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/forward_position_controller/commands</span></code></p></td>
+<td><p>le publie</p></td>
+<td><p>angles <code class="docutils literal notranslate"><span class="pre">[q1,</span> <span class="pre">q4]</span></code>, en radians <br>
+type : <code class="docutils literal notranslate"><span class="pre">std_msgs/msg/Float64MultiArray</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="de-la-commande-aux-moteurs">
+<h3>De la commande aux moteurs<a class="headerlink" href="#de-la-commande-aux-moteurs" title="Lien vers cette rubrique"></a></h3>
+<p>Le contrôleur <code class="docutils literal notranslate"><span class="pre">forward_position_controller</span></code>, chargé par <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code>, reçoit les angles publiés sur <code class="docutils literal notranslate"><span class="pre">/forward_position_controller/commands</span></code> et garde les derniers reçus.
+<code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> fonctionne en boucle, 100 fois par seconde : à chaque tour, il transmet ces angles à la liaison avec les moteurs.
+En simulation, cette liaison ne les envoie à MuJoCo que s’ils ont changé.
+Sans nouveau message, la dernière consigne reste donc active et le robot garde sa position.</p>
+</section>
+<section id="le-traitement-d-une-position">
+<h3>Le traitement d’une position<a class="headerlink" href="#le-traitement-d-une-position" title="Lien vers cette rubrique"></a></h3>
+<p>La fonction <code class="docutils literal notranslate"><span class="pre">onTarget</span></code> est appelée à chaque position reçue. Elle réalise les étapes 2 à 4 du tableau :</p>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-number">Code source 3 </span><span class="caption-text">Fonction <code class="docutils literal notranslate"><span class="pre">onTarget</span></code> du nœud</span><a class="headerlink" href="#id7" title="Lien vers ce code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">onTarget</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">PointStamped</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">msg</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">five_bars_kinematics</span><span class="o">::</span><span class="n">inverseKinematics</span><span class="p">(</span>
+<span class="w">    </span><span class="p">{</span><span class="n">msg</span><span class="p">.</span><span class="n">point</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">msg</span><span class="p">.</span><span class="n">point</span><span class="p">.</span><span class="n">y</span><span class="p">},</span><span class="w"> </span><span class="n">geometry_</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">q</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">RCLCPP_WARN</span><span class="p">(</span><span class="n">get_logger</span><span class="p">(),</span><span class="w"> </span><span class="s">"Cible refusée : point inatteignable"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">lim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">params_</span><span class="p">.</span><span class="n">limits</span><span class="p">;</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">q1_ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">q</span><span class="o">-&gt;</span><span class="n">q1</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">lim</span><span class="p">.</span><span class="n">q1</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">q</span><span class="o">-&gt;</span><span class="n">q1</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">lim</span><span class="p">.</span><span class="n">q1</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">q4_ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">q</span><span class="o">-&gt;</span><span class="n">q4</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">lim</span><span class="p">.</span><span class="n">q4</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">q</span><span class="o">-&gt;</span><span class="n">q4</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">lim</span><span class="p">.</span><span class="n">q4</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">q1_ok</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">q4_ok</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">RCLCPP_WARN</span><span class="p">(</span>
+<span class="w">      </span><span class="n">get_logger</span><span class="p">(),</span><span class="w"> </span><span class="s">"Cible refusée : hors limites (q1=%.3f, q4=%.3f)"</span><span class="p">,</span><span class="w"> </span><span class="n">q</span><span class="o">-&gt;</span><span class="n">q1</span><span class="p">,</span><span class="w"> </span><span class="n">q</span><span class="o">-&gt;</span><span class="n">q4</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">Float64MultiArray</span><span class="w"> </span><span class="n">command</span><span class="p">;</span>
+<span class="w">  </span><span class="n">command</span><span class="p">.</span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">q</span><span class="o">-&gt;</span><span class="n">q1</span><span class="p">,</span><span class="w"> </span><span class="n">q</span><span class="o">-&gt;</span><span class="n">q4</span><span class="p">};</span>
+<span class="w">  </span><span class="n">publisher_</span><span class="o">-&gt;</span><span class="n">publish</span><span class="p">(</span><span class="n">command</span><span class="p">);</span>
+<span class="w">  </span><span class="n">RCLCPP_INFO</span><span class="p">(</span><span class="n">get_logger</span><span class="p">(),</span><span class="w"> </span><span class="s">"Commande : q1=%.3f, q4=%.3f"</span><span class="p">,</span><span class="w"> </span><span class="n">q</span><span class="o">-&gt;</span><span class="n">q1</span><span class="p">,</span><span class="w"> </span><span class="n">q</span><span class="o">-&gt;</span><span class="n">q4</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">inverseKinematics</span></code> calcule les angles. Si aucun ne convient, <code class="docutils literal notranslate"><span class="pre">q</span></code> est vide et la position est refusée.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">q1_ok</span></code> et <code class="docutils literal notranslate"><span class="pre">q4_ok</span></code> indiquent si chaque angle est entre ses limites. Si l’un des deux est faux, la position est refusée.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">publish</span></code> envoie les angles au contrôleur.</p></li>
+</ul>
+</section>
+<section id="comment-une-position-est-elle-verifiee">
+<h3>Comment une position est-elle vérifiée ?<a class="headerlink" href="#comment-une-position-est-elle-verifiee" title="Lien vers cette rubrique"></a></h3>
+<p>Le nœud fait deux vérifications différentes, dans cet ordre.</p>
+<p><strong>1. Les barres peuvent-elles atteindre ce point ?</strong>
+Cette vérification ne dépend que des dimensions du robot : longueurs des barres et décalage du stylo.
+Un point peut être trop loin, même bras tendus, ou trop près, même bras repliés.
+Le calcul compare donc deux distances à un minimum et à un maximum :</p>
+<table class="docutils align-default" id="id8">
+<caption><span class="caption-number">Tableau 9 </span><span class="caption-text">Distances acceptées avec les dimensions actuelles</span><a class="headerlink" href="#id8" title="Lien vers ce tableau"></a></caption>
+<colgroup>
+<col style="width: 60.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Distance vérifiée</p></th>
+<th class="head"><p>Minimum (m)</p></th>
+<th class="head"><p>Maximum (m)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Côté gauche : de l’axe du moteur gauche (<span class="math notranslate nohighlight">\(A_1\)</span>) <br>
+au stylo</p></td>
+<td><p>0,063</p></td>
+<td><p>0,223</p></td>
+</tr>
+<tr class="row-odd"><td><p>Côté droit : de l’axe du moteur droit (<span class="math notranslate nohighlight">\(A_5\)</span>) <br>
+à l’articulation des deux avant-bras (<span class="math notranslate nohighlight">\(A_3\)</span>)</p></td>
+<td><p>0,068</p></td>
+<td><p>0,226</p></td>
+</tr>
+</tbody>
+</table>
+<p>Si une seule des deux distances est hors de son intervalle, le point est <strong>inatteignable</strong> et aucun angle n’est calculé.
+Par exemple, (0,5 ; 0,5) est à 0,707 m du moteur gauche, au-delà du maximum de 0,223 m.</p>
+<p>Les formules sont dans la page <a class="reference internal" href="p50s04_modelling.html#five-bars-modelling"><span class="std std-ref">Modélisation et équations de pilotage</span></a>, partie « Modèle géométrique inverse », sous « Conditions d’existence ».</p>
+<p><strong>2. Les moteurs peuvent-ils prendre ces angles ?</strong>
+Un point accessible aux barres peut demander un angle qu’un moteur ne doit pas prendre.
+Les angles calculés sont donc comparés aux limites :</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(q_1\)</span> doit être entre 0,5236 et 2,9671 rad, soit de 30° à 170° ;</p></li>
+<li><p><span class="math notranslate nohighlight">\(q_4\)</span> doit être entre 0,1745 et 2,6180 rad, soit de 10° à 150°.</p></li>
+</ul>
+<p>Si un angle dépasse, le point est <strong>hors limites</strong>.
+Par exemple, (0,14 ; 0,15) est accessible aux barres, mais demande <span class="math notranslate nohighlight">\(q_4\)</span> = -0,002 rad.</p>
+<table class="docutils align-default" id="id9">
+<caption><span class="caption-number">Tableau 10 </span><span class="caption-text">Où sont écrites ces vérifications ?</span><a class="headerlink" href="#id9" title="Lien vers ce tableau"></a></caption>
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 76.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Élément</p></th>
+<th class="head"><p>Emplacement, dans <code class="docutils literal notranslate"><span class="pre">mujoco/five_bars_ws/src</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Vérification 1</p></td>
+<td><p>fonction <code class="docutils literal notranslate"><span class="pre">inverseKinematics</span></code> <br>
+<code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/src/kinematics.cpp</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Vérification 2</p></td>
+<td><p>fonction <code class="docutils literal notranslate"><span class="pre">onTarget</span></code> <br>
+<code class="docutils literal notranslate"><span class="pre">five_bars_control/src/five_bars_control_node.cpp</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Longueurs et limites</p></td>
+<td><p>sections <code class="docutils literal notranslate"><span class="pre">geometry</span></code> et <code class="docutils literal notranslate"><span class="pre">limits</span></code> <br>
+<code class="docutils literal notranslate"><span class="pre">five_bars_description/config/geometry.yaml</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Avertissement</p>
+<p>Le nœud ne vérifie pas les <strong>collisions</strong>, par exemple entre deux barres ou avec un objet.
+Il ne vérifie pas non plus le trajet entre deux positions : seule la position d’arrivée est contrôlée.</p>
 </div>
 </section>
-<section id="installation-et-compilation">
-<h2>Installation et compilation<a class="headerlink" href="#installation-et-compilation" title="Lien vers cette rubrique"></a></h2>
-<div class="admonition-a-completer-par-agathe-etape-5 admonition">
-<p class="admonition-title">À compléter par Agathe (étape 5)</p>
-<ul class="simple">
-<li><p>dépendances et commandes</p></li>
-</ul>
-</div>
+<section id="les-parametres">
+<h3>Les paramètres<a class="headerlink" href="#les-parametres" title="Lien vers cette rubrique"></a></h3>
+<p>Le nœud a besoin des dimensions du robot et des limites des moteurs.
+Le fichier <code class="docutils literal notranslate"><span class="pre">control.launch.py</span></code> les lit dans <code class="docutils literal notranslate"><span class="pre">five_bars_description/config/geometry.yaml</span></code> et les transmet au nœud à son démarrage.</p>
+<table class="docutils align-default" id="id10">
+<caption><span class="caption-number">Tableau 11 </span><span class="caption-text">Paramètres du nœud</span><a class="headerlink" href="#id10" title="Lien vers ce tableau"></a></caption>
+<colgroup>
+<col style="width: 42.0%" />
+<col style="width: 58.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Paramètre</p></th>
+<th class="head"><p>Signification</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">geometry.l0</span></code> à <code class="docutils literal notranslate"><span class="pre">geometry.l4</span></code></p></td>
+<td><p>longueurs des barres, en mètres</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">geometry.pen_dx</span></code>, <code class="docutils literal notranslate"><span class="pre">geometry.pen_dy</span></code></p></td>
+<td><p>décalage du stylo par rapport au point <span class="math notranslate nohighlight">\(A_3\)</span>, en mètres <br>
+(voir l’équation <a class="reference internal" href="p50s04_modelling.html#equation-pen-offset">(1)</a> de la page <a class="reference internal" href="p50s04_modelling.html#five-bars-modelling"><span class="std std-ref">Modélisation</span></a>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">limits.q1</span></code>, <code class="docutils literal notranslate"><span class="pre">limits.q4</span></code></p></td>
+<td><p>angles minimal et maximal de chaque moteur, en radians</p></td>
+</tr>
+</tbody>
+</table>
+<p>Ces valeurs ne peuvent pas être changées pendant l’exécution.</p>
 </section>
-<section id="utilisation">
-<h2>Utilisation<a class="headerlink" href="#utilisation" title="Lien vers cette rubrique"></a></h2>
-<div class="admonition-a-completer-par-agathe-etape-5 admonition">
-<p class="admonition-title">À compléter par Agathe (étape 5)</p>
-<ul class="simple">
-<li><p>commandes de lancement et paramètres</p></li>
-<li><p>exemple de commande de position</p></li>
-</ul>
+</section>
+<section id="comment-l-utiliser">
+<h2>Comment l’utiliser ?<a class="headerlink" href="#comment-l-utiliser" title="Lien vers cette rubrique"></a></h2>
+<section id="lancer-la-simulation-avec-le-noeud">
+<h3>Lancer la simulation avec le nœud<a class="headerlink" href="#lancer-la-simulation-avec-le-noeud" title="Lien vers cette rubrique"></a></h3>
+<p>Si une simulation est déjà lancée, l’arrêter avec <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code>.
+Dans un premier terminal, depuis la racine du dépôt :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>mujoco/five_bars_ws
+docker/start.sh<span class="w"> </span>ros2<span class="w"> </span>launch<span class="w"> </span>five_bars_bringup<span class="w"> </span>control_sim.launch.py<span class="w"> </span>rviz:<span class="o">=</span><span class="nb">true</span>
+</pre></div>
 </div>
+<p>Cette commande compile les packages, puis démarre la simulation, <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> et le nœud de contrôle.
+L’option <code class="docutils literal notranslate"><span class="pre">rviz:=true</span></code> ouvre aussi RViz, l’outil de visualisation de ROS2. Elle est facultative.</p>
+</section>
+<section id="verifier-que-le-noeud-fonctionne">
+<h3>Vérifier que le nœud fonctionne<a class="headerlink" href="#verifier-que-le-noeud-fonctionne" title="Lien vers cette rubrique"></a></h3>
+<p>Dans un second terminal, depuis la racine du dépôt :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>mujoco/five_bars_ws
+docker/start.sh
+</pre></div>
+</div>
+<p>Puis, dans le terminal du conteneur qui vient de s’ouvrir :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>list
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">/five_bars/pen_target</span></code> doit apparaître dans la liste.
+S’il est absent, attendre quelques secondes et recommencer : ROS2 met un peu de temps à détecter les nœuds.</p>
+</section>
+<section id="envoyer-une-position">
+<h3>Envoyer une position<a class="headerlink" href="#envoyer-une-position" title="Lien vers cette rubrique"></a></h3>
+<p>Dans le second terminal, demander x = 0,03 m et y = 0,17 m :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--once<span class="w"> </span>/five_bars/pen_target<span class="w"> </span>geometry_msgs/msg/PointStamped<span class="w"> </span><span class="s2">"{header: {frame_id: base}, point: {x: 0.03, y: 0.17}}"</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">x</span></code> et <code class="docutils literal notranslate"><span class="pre">y</span></code> sont en <strong>mètres</strong>. L’origine est l’axe du moteur gauche (<span class="math notranslate nohighlight">\(A_1\)</span>), l’axe x est dirigé vers le moteur droit et l’axe y vers le stylo.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">frame_id:</span> <span class="pre">base</span></code> indique que la position est donnée par rapport au bâti. Le nœud ne vérifie pas ce champ : une position donnée dans un autre repère serait mal interprétée.</p></li>
+</ul>
+<p>Une fois le robot immobile, lire la position atteinte :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>--once<span class="w"> </span>/five_bars/sim/pen_position
+</pre></div>
+</div>
+<p>Lors du test, le stylo a bien atteint la position demandée.</p>
+</section>
+<section id="comprendre-la-reponse">
+<h3>Comprendre la réponse<a class="headerlink" href="#comprendre-la-reponse" title="Lien vers cette rubrique"></a></h3>
+<p>La réponse du nœud s’affiche dans le <strong>premier</strong> terminal :</p>
+<table class="docutils align-default" id="id11">
+<caption><span class="caption-number">Tableau 12 </span><span class="caption-text">Messages du nœud</span><a class="headerlink" href="#id11" title="Lien vers ce tableau"></a></caption>
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Message</p></th>
+<th class="head"><p>Signification</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Commande</span> <span class="pre">:</span> <span class="pre">q1=...,</span> <span class="pre">q4=...</span></code></p></td>
+<td><p>position acceptée, angles envoyés aux moteurs</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Cible</span> <span class="pre">refusée</span> <span class="pre">:</span> <span class="pre">point</span> <span class="pre">inatteignable</span></code></p></td>
+<td><p>les barres sont trop courtes, ou ne peuvent pas <br>
+se replier assez, pour atteindre ce point</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Cible</span> <span class="pre">refusée</span> <span class="pre">:</span> <span class="pre">hors</span> <span class="pre">limites</span> <span class="pre">(q1=...,</span> <span class="pre">q4=...)</span></code></p></td>
+<td><p>le point est à portée des barres, <br>
+mais un moteur devrait dépasser ses limites</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tests-realises">
+<h3>Tests réalisés<a class="headerlink" href="#tests-realises" title="Lien vers cette rubrique"></a></h3>
+<p>Ces positions ont été envoyées au nœud en simulation :</p>
+<table class="docutils align-default" id="id12">
+<caption><span class="caption-number">Tableau 13 </span><span class="caption-text">Réponses obtenues</span><a class="headerlink" href="#id12" title="Lien vers ce tableau"></a></caption>
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 16.0%" />
+<col style="width: 16.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Position (m)</p></th>
+<th class="head"><p>q1 (rad)</p></th>
+<th class="head"><p>q4 (rad)</p></th>
+<th class="head"><p>Réponse</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>(0,05 ; 0,18)</p></td>
+<td><p>2,093</p></td>
+<td><p>1,052</p></td>
+<td><p>acceptée, position atteinte par le stylo</p></td>
+</tr>
+<tr class="row-odd"><td><p>(0,08 ; 0,19)</p></td>
+<td><p>1,695</p></td>
+<td><p>0,909</p></td>
+<td><p>acceptée, position atteinte par le stylo</p></td>
+</tr>
+<tr class="row-even"><td><p>(0,03 ; 0,17)</p></td>
+<td><p>2,354</p></td>
+<td><p>1,161</p></td>
+<td><p>acceptée, position atteinte par le stylo</p></td>
+</tr>
+<tr class="row-odd"><td><p>(0,14 ; 0,15)</p></td>
+<td><p>1,359</p></td>
+<td><p>-0,002</p></td>
+<td><p>refusée : q4 est inférieur à sa limite de 0,1745 rad (10°)</p></td>
+</tr>
+<tr class="row-even"><td><p>(0,5 ; 0,5)</p></td>
+<td><p>aucun</p></td>
+<td><p>aucun</p></td>
+<td><p>refusée : point inatteignable</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="autres-situations">
+<h3>Autres situations<a class="headerlink" href="#autres-situations" title="Lien vers cette rubrique"></a></h3>
+<ul>
+<li><p><strong>La simulation tourne déjà sans le nœud</strong>, lancée avec <code class="docutils literal notranslate"><span class="pre">ros2_control_sim.launch.py</span></code> : démarrer seulement le nœud, dans un terminal du conteneur :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>five_bars_control<span class="w"> </span>control.launch.py
+</pre></div>
+</div>
+</li>
+<li><p><strong>Robot réel</strong> : le package n’a été testé qu’en simulation. La liaison entre <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> et les vrais moteurs reste à réaliser (voir <a class="reference internal" href="p50s09_real_tests.html#five-bars-real-tests"><span class="std std-ref">Essais sur le système réel</span></a>).</p></li>
+</ul>
+</section>
 </section>
 </section>
 
