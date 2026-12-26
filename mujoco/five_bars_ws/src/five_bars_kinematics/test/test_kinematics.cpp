@@ -192,3 +192,19 @@ TEST_F(InverseKinematics, UnreachablePointReturnsNullopt)
   EXPECT_FALSE(inverseKinematics({0.5, 0.5}, geometry_).has_value());  // trop loin
   EXPECT_FALSE(inverseKinematics({0.0, 0.0}, geometry_).has_value());  // sur l'axe moteur
 }
+
+TEST_F(InverseKinematics, DrawingTargetsRespectJointLimits)
+{
+  // Toute la zone de dessin doit être accessible sans dépasser les limites des moteurs.
+  const auto [q1_min, q1_max] = sim_->jointRange("joint_q1");
+  const auto [q4_min, q4_max] = sim_->jointRange("joint_q4");
+  for (const auto & target : xyTargets()) {
+    SCOPED_TRACE(testing::Message() << "cible x=" << target.x << " y=" << target.y);
+    const auto r = inverseKinematics(target, geometry_);
+    ASSERT_TRUE(r.has_value());
+    EXPECT_GE(r->q1, q1_min);
+    EXPECT_LE(r->q1, q1_max);
+    EXPECT_GE(r->q4, q4_min);
+    EXPECT_LE(r->q4, q4_max);
+  }
+}

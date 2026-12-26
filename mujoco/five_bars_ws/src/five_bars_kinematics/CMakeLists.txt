@@ -44,6 +44,14 @@ if(BUILD_TESTING)
   ament_add_pytest_test(test_kinematics_py test/test_kinematics.py
     TIMEOUT 300
     ENV FIVE_BARS_MJCF=${FIVE_BARS_MJCF})
+
+  # Interface C (non installée) pour comparer les versions C++ et Python avec ctypes
+  add_library(kinematics_c_api SHARED test/kinematics_c_api.cpp)
+  target_link_libraries(kinematics_c_api ${PROJECT_NAME})
+  ament_add_pytest_test(test_cpp_python_consistency test/test_cpp_python_consistency.py
+    TIMEOUT 300
+    ENV FIVE_BARS_MJCF=${FIVE_BARS_MJCF}
+      FIVE_BARS_KINEMATICS_C_API=$<TARGET_FILE:kinematics_c_api>)
 endif()
 
 ament_package()
