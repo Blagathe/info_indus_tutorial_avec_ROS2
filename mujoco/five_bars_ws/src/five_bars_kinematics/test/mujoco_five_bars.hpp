@@ -139,6 +139,13 @@ public:
       body_x("link3"), site_pos("pen_tip", 0) - l2, site_pos("pen_tip", 1)};
   }
 
+  /// Limites d'une articulation (rad), lues dans le modèle MuJoCo.
+  std::array<double, 2> jointRange(const std::string & name) const
+  {
+    const int j = id(mjOBJ_JOINT, name);
+    return {model_->jnt_range[2 * j], model_->jnt_range[2 * j + 1]};
+  }
+
   const mjModel * model() const {return model_;}
 
 private:

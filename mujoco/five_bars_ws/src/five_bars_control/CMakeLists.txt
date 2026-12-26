@@ -31,4 +31,12 @@ target_link_libraries(five_bars_control_node
 install(TARGETS five_bars_control_node DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY launch DESTINATION share/${PROJECT_NAME})
 
+# Tests du nœud
+if(BUILD_TESTING)
+  find_package(ament_cmake_pytest REQUIRED)
+  ament_add_pytest_test(test_control_node test/test_control_node.py
+    TIMEOUT 60
+    ENV FIVE_BARS_CONTROL_NODE=$<TARGET_FILE:five_bars_control_node>)
+endif()
+
 ament_package()
