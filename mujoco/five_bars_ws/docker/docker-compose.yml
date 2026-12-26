@@ -41,5 +41,5 @@ services:
       bash -c "colcon build --event-handlers console_cohesion+ &&
                colcon test --event-handlers console_direct+ --return-code-on-test-failure;
                ret=$$?; colcon test-result --verbose;
-               mkdir -p /ws/test_results && cp build/*/test_results/*/*.xml /ws/test_results/ 2>/dev/null;
+               mkdir -p /ws/test_results && cp build/*/test_results/*/*.xml build/*/pytest.xml /ws/test_results/ 2>/dev/null;
                exit $$ret"

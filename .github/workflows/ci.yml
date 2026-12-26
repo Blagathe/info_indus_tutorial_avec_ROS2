@@ -35,7 +35,7 @@ jobs:
           docker run --rm -v "$PWD/test_results:/ws/test_results" five_bars:ci bash -c '
             colcon test --event-handlers console_direct+ --return-code-on-test-failure; ret=$?
             colcon test-result --verbose
-            cp build/*/test_results/*/*.xml /ws/test_results/ 2>/dev/null || true
+            cp build/*/test_results/*/*.xml build/*/pytest.xml /ws/test_results/ 2>/dev/null || true
             exit $ret'
 
       - name: Rapport de tests
