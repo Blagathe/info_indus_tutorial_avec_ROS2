@@ -28,7 +28,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Recherche" href="../search.html" />
-    <link rel="next" title="Tests et validation" href="p50s06_tests.html" />
+    <link rel="next" title="Tests existants et validation" href="p50s06_tests.html" />
     <link rel="prev" title="Modélisation et équations de pilotage" href="p50s04_modelling.html" /> 
 </head>
 
@@ -89,9 +89,11 @@
 <li class="toctree-l4"><a class="reference internal" href="#autres-situations">Autres situations</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#evolution-controle-des-collisions">Évolution : contrôle des collisions</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="p50s06_tests.html">Tests et validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s06_tests.html">Tests existants et validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s06_collision_test.html">Nouveau test : détection de collision</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p50s07_drawing.html">Dessiner avec le système 5 barres</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p50s08_simulation.html">Simulation du système 5 barres</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p50s09_real_tests.html">Essais sur le système réel</a></li>
@@ -721,6 +723,13 @@ mais un moteur devrait dépasser ses limites</p></td>
 </ul>
 </section>
 </section>
+<section id="evolution-controle-des-collisions">
+<h2>Évolution : contrôle des collisions<a class="headerlink" href="#evolution-controle-des-collisions" title="Lien vers cette rubrique"></a></h2>
+<p>Cette page a été rédigée <strong>avant</strong> la création du test de détection de collision.</p>
+<p>Désormais, le nœud vérifie aussi que les deux bras ne se touchent pas.
+Il refuse toute position pour laquelle les axes <span class="math notranslate nohighlight">\(A_2\)</span> et <span class="math notranslate nohighlight">\(A_4\)</span> seraient à moins de 35 mm l’un de l’autre, affiche <code class="docutils literal notranslate"><span class="pre">Cible</span> <span class="pre">refusée</span> <span class="pre">:</span> <span class="pre">collision</span> <span class="pre">entre</span> <span class="pre">les</span> <span class="pre">bras</span></code> et n’envoie rien aux moteurs.</p>
+<p>Ce contrôle et son test sont présentés dans la page <a class="reference internal" href="p50s06_collision_test.html#five-bars-collision-test"><span class="std std-ref">Nouveau test : détection de collision</span></a>.</p>
+</section>
 </section>
 
 
@@ -728,7 +737,7 @@ mais un moteur devrait dépasser ses limites</p></td>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
         <a href="p50s04_modelling.html" class="btn btn-neutral float-left" title="Modélisation et équations de pilotage" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
-        <a href="p50s06_tests.html" class="btn btn-neutral float-right" title="Tests et validation" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="p50s06_tests.html" class="btn btn-neutral float-right" title="Tests existants et validation" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

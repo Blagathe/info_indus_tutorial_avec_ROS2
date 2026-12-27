@@ -1,0 +1,574 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nouveau test : détection de collision &mdash; Documentation Système 5 barres avec ROS2 1.0.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2f145f6b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=05dadb3a"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=30646c52"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="Dessiner avec le système 5 barres" href="p50s07_drawing.html" />
+    <link rel="prev" title="Tests existants et validation" href="p50s06_tests.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Système 5 barres avec ROS2
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Projet : système 5 barres</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="p50s00_index.html">Système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="p50s01_material_description.html">Description du matériel de la plateforme système 5 barres</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s03_urdf.html">Génération de la description URDF du système 5 barres</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s04_modelling.html">Modélisation et équations de pilotage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s05_ros2_package.html">Package ROS2 de contrôle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s06_tests.html">Tests existants et validation</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Nouveau test : détection de collision</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#introduction-et-contexte">Introduction et contexte</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#objectif-et-demarche">Objectif et démarche</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#quand-les-bras-se-touchent">Quand les bras se touchent</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#distance-de-contact">Distance de contact</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#lien-avec-la-singularite">Lien avec la singularité</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#distance-minimale-retenue">Distance minimale retenue</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#le-test">Le test</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#simulation-comme-reference">Simulation comme référence</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#positions-testees">Positions testées</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#code-du-test">Code du test</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#le-code-ajoute-au-noeud">Le code ajouté au nœud</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#distance-minimale-dans-la-configuration">Distance minimale dans la configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#controle-de-la-distance">Contrôle de la distance</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#resultats-et-analyse">Résultats et analyse</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#tests-du-noeud">Tests du nœud</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#verifier-que-le-test-sait-echouer">Vérifier que le test sait échouer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tous-les-tests-du-projet">Tous les tests du projet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#essai-en-simulation">Essai en simulation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#limites-et-ameliorations">Limites et améliorations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="p50s07_drawing.html">Dessiner avec le système 5 barres</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s08_simulation.html">Simulation du système 5 barres</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s09_real_tests.html">Essais sur le système réel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s00_index.html#description-du-projet">Description du projet</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html">Ubuntu &amp; RPi &amp; ROS2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Cours : informatique industrielle &amp; ROS2</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../c00_introduction/p00s00_index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c01_create_and_publish_doc/p01s00_index.html">Premier projet &amp; doc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c02_first_ros2_project_pimped/p02s00_index.html">Tutoriel ROS2 épicé</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c03_test_your_code/p03s00_index.html">Tester le code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c04_collaborate_with_coders/p04s00_index.html">Les outils nécessaires pour collaborer entre codeurs</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Système 5 barres avec ROS2</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="p50s00_index.html">Système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
+      <li class="breadcrumb-item active">Nouveau test : détection de collision</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s06_collision_test.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="nouveau-test-detection-de-collision">
+<span id="five-bars-collision-test"></span><h1>Nouveau test : détection de collision<a class="headerlink" href="#nouveau-test-detection-de-collision" title="Lien vers cette rubrique"></a></h1>
+<section id="introduction-et-contexte">
+<h2>Introduction et contexte<a class="headerlink" href="#introduction-et-contexte" title="Lien vers cette rubrique"></a></h2>
+<p>Dans le cadre du développement de tests pour ce projet et pour le code développé, le cas le plus important à traiter est la <strong>détection de collision</strong>.</p>
+<p>En effet, jusqu’ici, seul le débattement angulaire des moteurs était limité. Cela n’empêche pas les bras de se toucher, notamment lorsque les axes <span class="math notranslate nohighlight">\(A_2\)</span> et <span class="math notranslate nohighlight">\(A_4\)</span> se rapprochent et que les barres <span class="math notranslate nohighlight">\(l_2\)</span> et <span class="math notranslate nohighlight">\(l_3\)</span> s’alignent presque (voir la figure ci-dessous).</p>
+<p>C’est un cas que l’on veut <strong>absolument éviter</strong>. Il est critique pour deux raisons :</p>
+<ul class="simple">
+<li><p>il pourrait abîmer les moteurs, qui forceraient les bras l’un contre l’autre ;</p></li>
+<li><p>il précède une <strong>singularité</strong> : l’alignement de <span class="math notranslate nohighlight">\(A_2\)</span>, <span class="math notranslate nohighlight">\(A_3\)</span> et <span class="math notranslate nohighlight">\(A_4\)</span>, barres repliées l’une sur l’autre.</p></li>
+</ul>
+<p>C’est pourquoi cette page s’attarde sur ce cas et développe le test, ainsi que le code approprié.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/collision_a2_a4.png"><img alt="Simulation MuJoCo où les pièces montées en A2 et A4 se traversent." src="../_images/collision_a2_a4.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3 </span><span class="caption-text">Collision entre les bras gauche (vert) et droit (bleu) dans la simulation : les pièces montées en <span class="math notranslate nohighlight">\(A_2\)</span> et <span class="math notranslate nohighlight">\(A_4\)</span> occupent la même place.</span><a class="headerlink" href="#id1" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+<p>La simulation laisse les pièces se traverser, car les contacts n’y sont pas activés. Sur le robot réel, elles se heurteraient.</p>
+</section>
+<section id="objectif-et-demarche">
+<h2>Objectif et démarche<a class="headerlink" href="#objectif-et-demarche" title="Lien vers cette rubrique"></a></h2>
+<p>Deux éléments sont développés :</p>
+<ul class="simple">
+<li><p><strong>le code</strong>, dans le nœud de contrôle : il calcule la distance entre <span class="math notranslate nohighlight">\(A_2\)</span> et <span class="math notranslate nohighlight">\(A_4\)</span> pour la position demandée et refuse la position si cette distance est trop courte ;</p></li>
+<li><p><strong>le test</strong>, qui vérifie que le nœud refuse les positions dangereuses et accepte les autres.</p></li>
+</ul>
+<p>Le travail suit le développement piloté par les tests, présenté dans la page <a class="reference internal" href="p50s06_tests.html#five-bars-tests"><span class="std std-ref">Tests existants et validation</span></a>.</p>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Tableau 24 </span><span class="caption-text">Étapes réalisées</span><a class="headerlink" href="#id2" title="Lien vers ce tableau"></a></caption>
+<colgroup>
+<col style="width: 8.0%" />
+<col style="width: 52.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>N°</p></th>
+<th class="head"><p>Étape</p></th>
+<th class="head"><p>Résultat</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Créer une branche git à partir de <code class="docutils literal notranslate"><span class="pre">rolling</span></code> à jour</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">feat/detection-collision</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Écrire le test</p></td>
+<td><p>il échoue : le contrôle n’existe pas</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Ajouter la distance minimale à la configuration</p></td>
+<td><p>le nœud reçoit 0,035 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Ajouter le contrôle dans le nœud</p></td>
+<td><p>les 5 tests du nœud réussissent</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Essayer de mauvaises valeurs de distance</p></td>
+<td><p>le test les détecte</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Lancer tous les tests, puis la simulation</p></td>
+<td><p>aucune régression, <br>
+position dangereuse refusée</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="quand-les-bras-se-touchent">
+<h2>Quand les bras se touchent<a class="headerlink" href="#quand-les-bras-se-touchent" title="Lien vers cette rubrique"></a></h2>
+<section id="distance-de-contact">
+<h3>Distance de contact<a class="headerlink" href="#distance-de-contact" title="Lien vers cette rubrique"></a></h3>
+<p>Sur la CAO, les pièces montées autour de <span class="math notranslate nohighlight">\(A_2\)</span> et de <span class="math notranslate nohighlight">\(A_4\)</span> ont un rayon de 15 mm.
+Elles se touchent donc quand les deux axes sont à 15 + 15 = <strong>30 mm</strong>.</p>
+<p>Ce résultat a été contrôlé en cherchant les contacts entre les modèles 3D des bras, tous les 2° dans les limites des moteurs :</p>
+<ul class="simple">
+<li><p>la plus grande distance <span class="math notranslate nohighlight">\(A_2A_4\)</span> avec un contact est de 29,96 mm ;</p></li>
+<li><p>la plus petite sans contact est de 30,06 mm.</p></li>
+</ul>
+<p>Aucune autre collision entre les bras n’a été trouvée au-dessus de 30 mm. <strong>Surveiller la distance</strong> <span class="math notranslate nohighlight">\(A_2A_4\)</span> <strong>suffit donc</strong> pour ces deux bras.</p>
+<p>Les collisions se trouvent toutes vers <span class="math notranslate nohighlight">\(q_1\)</span> = 30 à 52° et <span class="math notranslate nohighlight">\(q_4\)</span> = 128 à 150°, des angles autorisés pour les moteurs.</p>
+</section>
+<section id="lien-avec-la-singularite">
+<h3>Lien avec la singularité<a class="headerlink" href="#lien-avec-la-singularite" title="Lien vers cette rubrique"></a></h3>
+<p>Au moment du contact, les barres <span class="math notranslate nohighlight">\(l_2\)</span> et <span class="math notranslate nohighlight">\(l_3\)</span> forment encore un angle d’environ 10°.
+La collision arrive donc avant l’alignement complet : l’éviter évite aussi cette singularité.</p>
+<p>L’autre alignement possible, barres tendues de part et d’autre de <span class="math notranslate nohighlight">\(A_3\)</span>, n’est pas atteignable : dans les limites des moteurs, l’angle entre <span class="math notranslate nohighlight">\(l_2\)</span> et <span class="math notranslate nohighlight">\(l_3\)</span> ne dépasse pas 151°.</p>
+</section>
+<section id="distance-minimale-retenue">
+<h3>Distance minimale retenue<a class="headerlink" href="#distance-minimale-retenue" title="Lien vers cette rubrique"></a></h3>
+<p>La distance minimale est fixée à <strong>35 mm</strong> : 30 mm de contact et 5 mm de marge.</p>
+</section>
+</section>
+<section id="le-test">
+<h2>Le test<a class="headerlink" href="#le-test" title="Lien vers cette rubrique"></a></h2>
+<p>Le test est écrit dans <code class="docutils literal notranslate"><span class="pre">five_bars_control/test/test_control_node.py</span></code>, avec les tests existants du nœud.
+Il lance le vrai nœud, lui envoie des positions et observe ses réponses.</p>
+<section id="simulation-comme-reference">
+<h3>Simulation comme référence<a class="headerlink" href="#simulation-comme-reference" title="Lien vers cette rubrique"></a></h3>
+<p>Pour juger le nœud, le test doit connaître la vraie distance <span class="math notranslate nohighlight">\(A_2A_4\)</span> sans reprendre les formules du nœud : une même erreur, présente des deux côtés, passerait inaperçue.</p>
+<p>La <strong>simulation MuJoCo</strong> sert donc de référence, comme pour les modèles géométriques (voir <a class="reference internal" href="../c03_test_your_code/p03s04_use_simulation_to_write_tests.html#use-simulation-to-write-tests"><span class="std std-ref">Utiliser la simulation pour écrire des tests</span></a>).
+Le test y place les bras aux angles demandés, puis lit la position des deux axes :</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">distance_a2_a4</span><span class="p">(</span><span class="n">q1</span><span class="p">,</span> <span class="n">q4</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Distance entre les axes A2 et A4 (m), lue dans la simulation MuJoCo."""</span>
+    <span class="n">sim</span> <span class="o">=</span> <span class="n">FiveBarsSim</span><span class="p">()</span>
+<span class="hll">    <span class="k">assert</span> <span class="n">sim</span><span class="o">.</span><span class="n">solve_closure</span><span class="p">(</span><span class="n">q1</span><span class="p">,</span> <span class="n">q4</span><span class="p">),</span> <span class="s2">"la simulation ne peut pas prendre cette position"</span>
+</span><span class="hll">    <span class="n">a2</span><span class="p">,</span> <span class="n">a4</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">site</span><span class="p">(</span><span class="s2">"A2"</span><span class="p">)</span><span class="o">.</span><span class="n">xpos</span><span class="p">,</span> <span class="n">sim</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">site</span><span class="p">(</span><span class="s2">"A4"</span><span class="p">)</span><span class="o">.</span><span class="n">xpos</span>
+</span>    <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">dist</span><span class="p">(</span><span class="n">a2</span><span class="p">,</span> <span class="n">a4</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">solve_closure</span></code> place les bras et referme la chaîne en <span class="math notranslate nohighlight">\(A_3\)</span>. Si c’est impossible, le test s’arrête au lieu d’utiliser une position fausse.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">site(&quot;A2&quot;).xpos</span></code> est la position de <span class="math notranslate nohighlight">\(A_2\)</span> calculée par MuJoCo.</p></li>
+</ul>
+</section>
+<section id="positions-testees">
+<h3>Positions testées<a class="headerlink" href="#positions-testees" title="Lien vers cette rubrique"></a></h3>
+<p>Les positions ont été choisies pour que <strong>seule la collision</strong> puisse expliquer un refus : elles sont atteignables et leurs angles respectent les limites des moteurs.</p>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Tableau 25 </span><span class="caption-text">Positions envoyées au nœud</span><a class="headerlink" href="#id3" title="Lien vers ce tableau"></a></caption>
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 13.0%" />
+<col style="width: 13.0%" />
+<col style="width: 16.0%" />
+<col style="width: 36.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Position (m)</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(q_1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(q_4\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(A_2A_4\)</span></p></th>
+<th class="head"><p>Réponse attendue</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>(0,11 ; -0,080)</p></td>
+<td><p>41,8°</p></td>
+<td><p>144,7°</p></td>
+<td><p>15,9 mm</p></td>
+<td><p>refusée : collision franche</p></td>
+</tr>
+<tr class="row-odd"><td><p>(0,13 ; -0,065)</p></td>
+<td><p>45,4°</p></td>
+<td><p>136,2°</p></td>
+<td><p>24,9 mm</p></td>
+<td><p>refusée : collision légère</p></td>
+</tr>
+<tr class="row-even"><td><p>(0,12 ; -0,065)</p></td>
+<td><p>49,1°</p></td>
+<td><p>132,4°</p></td>
+<td><p>32,4 mm</p></td>
+<td><p>refusée : dans la marge</p></td>
+</tr>
+<tr class="row-odd"><td><p>(0,12 ; -0,060)</p></td>
+<td><p>52,5°</p></td>
+<td><p>126,4°</p></td>
+<td><p>42,4 mm</p></td>
+<td><p>acceptée</p></td>
+</tr>
+</tbody>
+</table>
+<p>La dernière position est indispensable : sans elle, un nœud qui refuserait tout réussirait le test.</p>
+<p>Ces positions sont derrière l’axe des moteurs (y négatif). Dans la zone de dessin (x de 2 à 8 cm, y de 13 à 17 cm), <span class="math notranslate nohighlight">\(A_2A_4\)</span> reste supérieur à 220 mm.</p>
+</section>
+<section id="code-du-test">
+<h3>Code du test<a class="headerlink" href="#code-du-test" title="Lien vers cette rubrique"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">angles_within_limits</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Renvoie les angles de la cible, après avoir vérifié qu'ils respectent les limites."""</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">inverse_kinematics</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">geometry</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">assertIsNotNone</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="s2">"le point doit rester atteignable par les bras"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">((</span><span class="s2">"q1"</span><span class="p">,</span> <span class="s2">"q4"</span><span class="p">),</span> <span class="n">q</span><span class="p">):</span>
+        <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">"limits"</span><span class="p">][</span><span class="n">name</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">low</span> <span class="o">&lt;=</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="n">high</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> doit rester dans ses limites"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">q</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_target_causing_arm_collision_is_refused</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">COLLISION_TARGETS</span><span class="p">:</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">subTest</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">):</span>
+            <span class="n">q</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">angles_within_limits</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="hll">            <span class="bp">self</span><span class="o">.</span><span class="n">assertLess</span><span class="p">(</span><span class="n">distance_a2_a4</span><span class="p">(</span><span class="o">*</span><span class="n">q</span><span class="p">),</span> <span class="n">MIN_A2_A4</span><span class="p">,</span>
+</span><span class="hll">                            <span class="s2">"la cible ne provoque pas de collision"</span><span class="p">)</span>
+</span><span class="hll">            <span class="bp">self</span><span class="o">.</span><span class="n">assert_refused</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="s2">"collision"</span><span class="p">)</span>
+</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_target_near_collision_is_accepted</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">angles_within_limits</span><span class="p">(</span><span class="o">*</span><span class="n">NEAR_COLLISION_TARGET</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">assertGreater</span><span class="p">(</span><span class="n">distance_a2_a4</span><span class="p">(</span><span class="o">*</span><span class="n">q</span><span class="p">),</span> <span class="n">MIN_A2_A4</span><span class="p">)</span>
+<span class="hll">    <span class="bp">self</span><span class="o">.</span><span class="n">assert_accepted</span><span class="p">(</span><span class="o">*</span><span class="n">NEAR_COLLISION_TARGET</span><span class="p">)</span>
+</span>
+
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">angles_within_limits</span></code> vérifie que la position est atteignable et que ses angles respectent les limites.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">test_target_causing_arm_collision_is_refused</span></code> vérifie d’abord, avec la simulation, que la position est bien dangereuse. <code class="docutils literal notranslate"><span class="pre">assert_refused</span></code> contrôle ensuite que le nœud répond « collision » et n’envoie <strong>aucune commande</strong> aux moteurs.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">test_target_near_collision_is_accepted</span></code> vérifie qu’une position proche, mais sans collision, est acceptée.</p></li>
+</ul>
+<p>La distance minimale (<code class="docutils literal notranslate"><span class="pre">MIN_A2_A4</span></code>) est écrite dans le test et non lue dans la configuration du nœud. Une valeur fausse dans la configuration est ainsi détectée.</p>
+<p>Le test utilise le package de simulation, déclaré comme dépendance de test dans <code class="docutils literal notranslate"><span class="pre">package.xml</span></code> :</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;test_depend&gt;</span>five_bars_mujoco<span class="nt">&lt;/test_depend&gt;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="le-code-ajoute-au-noeud">
+<h2>Le code ajouté au nœud<a class="headerlink" href="#le-code-ajoute-au-noeud" title="Lien vers cette rubrique"></a></h2>
+<section id="distance-minimale-dans-la-configuration">
+<h3>Distance minimale dans la configuration<a class="headerlink" href="#distance-minimale-dans-la-configuration" title="Lien vers cette rubrique"></a></h3>
+<p>La valeur est ajoutée à <code class="docutils literal notranslate"><span class="pre">five_bars_description/config/geometry.yaml</span></code>, avec les limites des moteurs. Elle peut ainsi être changée sans modifier le code :</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">limits</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">q1</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.5236</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">2.9671</span><span class="p p-Indicator">]</span><span class="w">  </span><span class="c1"># [30°, 170°]</span>
+<span class="w">  </span><span class="nt">q4</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.1745</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">2.6180</span><span class="p p-Indicator">]</span><span class="w">  </span><span class="c1"># [10°, 150°]</span>
+<span class="hll"><span class="w">  </span><span class="nt">min_a2_a4</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.035</span><span class="w">      </span><span class="c1"># distance minimale A2A4 (m) : contact à 30 mm (CAO) + 5 mm de marge</span>
+</span></pre></div>
+</div>
+<p>Le nœud la déclare dans <code class="docutils literal notranslate"><span class="pre">five_bars_control/src/five_bars_control_parameters.yaml</span></code>. Elle doit être strictement positive et n’a pas de valeur par défaut : si elle manque, le nœud ne démarre pas.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">min_a2_a4</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="nv">double</span><span class="p p-Indicator">,</span><span class="nt"> read_only</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">,</span><span class="nt"> description</span><span class="p">:</span><span class="w"> </span><span class="s">"Distance</span><span class="nv"> </span><span class="s">minimale</span><span class="nv"> </span><span class="s">entre</span><span class="nv"> </span><span class="s">A2</span><span class="nv"> </span><span class="s">et</span><span class="nv"> </span><span class="s">A4</span><span class="nv"> </span><span class="s">(m)"</span><span class="p p-Indicator">,</span><span class="nt"> validation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">gt&lt;&gt;</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.0</span><span class="p p-Indicator">]}}</span>
+</pre></div>
+</div>
+<p>Pour vérifier que le nœud reçoit la valeur, on le lance dans un terminal du conteneur, puis on lit le paramètre dans un second :</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">root@insa-VirtualBox:/ws# </span>ros2<span class="w"> </span>param<span class="w"> </span>get<span class="w"> </span>/five_bars_control<span class="w"> </span>limits.min_a2_a4
+<span class="hll"><span class="go">Double value is: 0.035</span>
+</span></pre></div>
+</div>
+</section>
+<section id="controle-de-la-distance">
+<h3>Contrôle de la distance<a class="headerlink" href="#controle-de-la-distance" title="Lien vers cette rubrique"></a></h3>
+<p>Le contrôle est placé dans la fonction <code class="docutils literal notranslate"><span class="pre">onTarget</span></code> de <code class="docutils literal notranslate"><span class="pre">five_bars_control_node.cpp</span></code>, après celui des limites des moteurs et <strong>avant l’envoi de la commande</strong> :</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Distance entre les axes A2 et A4 : trop courte, les deux bras se touchent</span>
+<span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">geometry_</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">dx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g</span><span class="p">.</span><span class="n">l0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">g</span><span class="p">.</span><span class="n">l4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cos</span><span class="p">(</span><span class="n">q</span><span class="o">-&gt;</span><span class="n">q4</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">g</span><span class="p">.</span><span class="n">l1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cos</span><span class="p">(</span><span class="n">q</span><span class="o">-&gt;</span><span class="n">q1</span><span class="p">);</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">dy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g</span><span class="p">.</span><span class="n">l4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">sin</span><span class="p">(</span><span class="n">q</span><span class="o">-&gt;</span><span class="n">q4</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">g</span><span class="p">.</span><span class="n">l1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">sin</span><span class="p">(</span><span class="n">q</span><span class="o">-&gt;</span><span class="n">q1</span><span class="p">);</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">a2_a4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">hypot</span><span class="p">(</span><span class="n">dx</span><span class="p">,</span><span class="w"> </span><span class="n">dy</span><span class="p">);</span>
+<span class="hll"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a2_a4</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">lim</span><span class="p">.</span><span class="n">min_a2_a4</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="hll"><span class="w">  </span><span class="n">RCLCPP_WARN</span><span class="p">(</span>
+</span><span class="hll"><span class="w">    </span><span class="n">get_logger</span><span class="p">(),</span><span class="w"> </span><span class="s">"Cible refusée : collision entre les bras (A2A4=%.1f mm)"</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a2_a4</span><span class="p">);</span>
+</span><span class="hll"><span class="w">  </span><span class="k">return</span><span class="p">;</span>
+</span><span class="hll"><span class="p">}</span>
+</span></pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dx</span></code> et <code class="docutils literal notranslate"><span class="pre">dy</span></code> sont les écarts entre <span class="math notranslate nohighlight">\(A_4\)</span> et <span class="math notranslate nohighlight">\(A_2\)</span>, calculés avec <span class="math notranslate nohighlight">\(A_2 = (l_1\cos q_1 ;\ l_1\sin q_1)\)</span> et <span class="math notranslate nohighlight">\(A_4 = (l_0 + l_4\cos q_4 ;\ l_4\sin q_4)\)</span>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std::hypot(dx,</span> <span class="pre">dy)</span></code> donne la distance <span class="math notranslate nohighlight">\(\sqrt{dx^2 + dy^2}\)</span>.</p></li>
+<li><p>Si elle est trop courte, le nœud affiche la raison et s’arrête avec <code class="docutils literal notranslate"><span class="pre">return</span></code> : les moteurs ne reçoivent rien.</p></li>
+</ul>
+</section>
+</section>
+<section id="resultats-et-analyse">
+<h2>Résultats et analyse<a class="headerlink" href="#resultats-et-analyse" title="Lien vers cette rubrique"></a></h2>
+<p>Les commandes de cette partie sont à lancer dans le terminal du conteneur (voir <a class="reference internal" href="p50s06_tests.html#five-bars-tests-shell"><span class="std std-ref">Lancer les tests d’un package</span></a>).
+Les lignes importantes sont surlignées, et <code class="docutils literal notranslate"><span class="pre">[...]</span></code> remplace les lignes techniques retirées.</p>
+<section id="tests-du-noeud">
+<h3>Tests du nœud<a class="headerlink" href="#tests-du-noeud" title="Lien vers cette rubrique"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>colcon<span class="w"> </span>build<span class="w"> </span>--packages-select<span class="w"> </span>five_bars_control
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+colcon<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--packages-select<span class="w"> </span>five_bars_control<span class="w"> </span>--event-handlers<span class="w"> </span>console_direct+
+</pre></div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-number">Code source 5 </span><span class="caption-text">Résultat avec la distance minimale de 35 mm</span><a class="headerlink" href="#id4" title="Lien vers ce code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[...]
+collected 5 items
+
+<span class="hll">../../src/five_bars_control/test/test_control_node.py .....              [100%]
+</span>[...]
+<span class="hll">============================== 5 passed in 4.31s ===============================
+</span>[...]
+1/1 Test #1: test_control_node ................   Passed    6.17 sec
+<span class="hll">100% tests passed, 0 tests failed out of 1
+</span></pre></div>
+</div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">.....</span></code> : un point par test réussi. Un échec serait affiché par un <code class="docutils literal notranslate"><span class="pre">F</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">5</span> <span class="pre">passed</span></code> : les 3 tests existants du nœud et les 2 nouveaux réussissent.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">100%</span> <span class="pre">tests</span> <span class="pre">passed</span></code> : <code class="docutils literal notranslate"><span class="pre">colcon</span></code> compte le fichier entier comme un seul test. Un seul échec sur les cinq afficherait donc 0 %.</p></li>
+</ul>
+</section>
+<section id="verifier-que-le-test-sait-echouer">
+<h3>Vérifier que le test sait échouer<a class="headerlink" href="#verifier-que-le-test-sait-echouer" title="Lien vers cette rubrique"></a></h3>
+<p><strong>Question.</strong> Le test détecte-t-il un contrôle absent ou mal réglé ?</p>
+<p><strong>Modification.</strong> Seule la valeur de <code class="docutils literal notranslate"><span class="pre">min_a2_a4</span></code> est changée dans <code class="docutils literal notranslate"><span class="pre">geometry.yaml</span></code>. Après chaque changement, <code class="docutils literal notranslate"><span class="pre">five_bars_description</span></code> est recompilé et le test relancé.</p>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-number">Tableau 26 </span><span class="caption-text">Essais avec de mauvaises valeurs</span><a class="headerlink" href="#id5" title="Lien vers ce tableau"></a></caption>
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 14.0%" />
+<col style="width: 16.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Erreur simulée</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">min_a2_a4</span></code></p></th>
+<th class="head"><p>Résultat</p></th>
+<th class="head"><p>Ce que le test détecte</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Contrôle désactivé</p></td>
+<td><p>0,001 m</p></td>
+<td><p>1 échec <br>
+sur 5</p></td>
+<td><p>la position à 15,9 mm est acceptée</p></td>
+</tr>
+<tr class="row-odd"><td><p>Marge oubliée</p></td>
+<td><p>0,030 m</p></td>
+<td><p>1 échec <br>
+sur 5</p></td>
+<td><p>les positions à 15,9 et 24,9 mm sont <br>
+refusées, mais 32,4 mm est acceptée</p></td>
+</tr>
+<tr class="row-even"><td><p>Distance trop grande</p></td>
+<td><p>0,050 m</p></td>
+<td><p>1 échec <br>
+sur 5</p></td>
+<td><p>la position à 42,4 mm est refusée à tort</p></td>
+</tr>
+<tr class="row-odd"><td><p>Aucune</p></td>
+<td><p>0,035 m</p></td>
+<td><p>5 réussites</p></td>
+<td><p>rien</p></td>
+</tr>
+</tbody>
+</table>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-number">Code source 6 </span><span class="caption-text">Résultat avec le contrôle désactivé (0,001 m)</span><a class="headerlink" href="#id6" title="Lien vers ce code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>============================= test session starts ==============================
+collected 5 items
+
+<span class="hll">../../src/five_bars_control/test/test_control_node.py F....              [100%]
+</span>
+=================================== FAILURES ===================================
+_________ TestControlNode.test_target_causing_arm_collision_is_refused _________
+[...]
+                q = self.angles_within_limits(x, y)
+                self.assertLess(distance_a2_a4(*q), MIN_A2_A4,
+                                "la cible ne provoque pas de collision")
+<span class="hll">&gt;               self.assert_refused(x, y, "collision")
+</span>[...]
+/ws/src/five_bars_control/test/test_control_node.py:122: in assert_refused
+    self.assertIn(reason, self.send(x, y))
+<span class="hll">E   AssertionError: 'collision' not found in 'Commande : q1=0.730, q4=2.526'
+</span>----------------------------- Captured stderr call -----------------------------
+<span class="hll">[INFO] [1798384295.508213295] [five_bars_control]: Commande : q1=0.730, q4=2.526
+</span>[...]
+=========================== short test summary info ============================
+FAILED ../../src/five_bars_control/test/test_control_node.py::TestControlNode::test_target_causing_arm_collision_is_refused
+<span class="hll">========================= 1 failed, 4 passed in 1.18s ==========================
+</span></pre></div>
+</div>
+</div>
+<p>Cette sortie se lit en commençant par la dernière ligne, le bilan, puis en remontant :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">F....</span></code> : le premier test a échoué ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&gt;</span></code> : la ligne du test qui a échoué ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">E</span></code> : la cause. Le test attendait un refus pour « collision », mais le nœud a répondu « Commande » ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Captured</span> <span class="pre">stderr</span> <span class="pre">call</span></code> : ce que le nœud a affiché. Il a bien envoyé la commande dangereuse aux moteurs.</p></li>
+</ul>
+<p><strong>Analyse.</strong> Chaque mauvaise valeur est détectée. Les positions à 32,4 et 42,4 mm encadrent la valeur retenue : elles repèrent une distance minimale trop faible ou trop grande.</p>
+</section>
+<section id="tous-les-tests-du-projet">
+<h3>Tous les tests du projet<a class="headerlink" href="#tous-les-tests-du-projet" title="Lien vers cette rubrique"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>colcon<span class="w"> </span>build
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+colcon<span class="w"> </span><span class="nb">test</span>
+colcon<span class="w"> </span>test-result<span class="w"> </span>--verbose
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="hll">Summary: 37 tests, 0 errors, 0 failures, 0 skipped
+</span></pre></div>
+</div>
+<p>Le projet compte maintenant <strong>33 tests</strong> : les 31 existants et les 2 nouveaux. <code class="docutils literal notranslate"><span class="pre">colcon</span></code> ajoute 4 programmes de test entiers à ce total.
+Le contrôle ajouté n’a donc rien cassé dans le reste du projet.</p>
+</section>
+<section id="essai-en-simulation">
+<h3>Essai en simulation<a class="headerlink" href="#essai-en-simulation" title="Lien vers cette rubrique"></a></h3>
+<p>Les tests lancent le nœud seul. Cet essai vérifie toute la chaîne, jusqu’aux bras simulés.</p>
+<p>La simulation est lancée avec le nœud (voir <a class="reference internal" href="p50s05_ros2_package.html#five-bars-ros2-package"><span class="std std-ref">Package ROS2 de contrôle</span></a>), puis deux positions sont envoyées depuis un second terminal du conteneur :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--once<span class="w"> </span>/five_bars/pen_target<span class="w"> </span>geometry_msgs/msg/PointStamped<span class="w"> </span><span class="s2">"{header: {frame_id: base}, point: {x: 0.06, y: 0.15}}"</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--once<span class="w"> </span>/five_bars/pen_target<span class="w"> </span>geometry_msgs/msg/PointStamped<span class="w"> </span><span class="s2">"{header: {frame_id: base}, point: {x: 0.13, y: -0.065}}"</span>
+</pre></div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-number">Code source 7 </span><span class="caption-text">Réponses du nœud, dans le terminal de la simulation</span><a class="headerlink" href="#id7" title="Lien vers ce code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="hll">[five_bars_control_node-8] [INFO] [1798384912.343184835] [five_bars_control]: Commande : q1=2.271, q4=0.669
+</span><span class="hll">[five_bars_control_node-8] [WARN] [1798384926.545318290] [five_bars_control]: Cible refusée : collision entre les bras (A2A4=24.9 mm)
+</span></pre></div>
+</div>
+</div>
+<p>La première position est acceptée et les bras s’y déplacent. La seconde est refusée et <strong>les bras restent immobiles</strong>.</p>
+</section>
+</section>
+<section id="limites-et-ameliorations">
+<h2>Limites et améliorations<a class="headerlink" href="#limites-et-ameliorations" title="Lien vers cette rubrique"></a></h2>
+<ul class="simple">
+<li><p><strong>Trajet :</strong> seule la position d’arrivée est contrôlée, pas le mouvement entre deux positions.</p></li>
+<li><p><strong>Autres obstacles :</strong> seuls les deux bras sont pris en compte, pas les objets posés autour du robot.</p></li>
+<li><p><strong>Robot réel :</strong> la marge de 5 mm reste à confirmer par une mesure du jeu et de la précision des moteurs.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="p50s06_tests.html" class="btn btn-neutral float-left" title="Tests existants et validation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="p50s07_drawing.html" class="btn btn-neutral float-right" title="Dessiner avec le système 5 barres" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Manuel YGUEL (cours) - 2026, Ilian, Agathe et Félicien (projet).</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

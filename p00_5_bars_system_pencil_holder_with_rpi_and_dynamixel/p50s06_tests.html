@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tests et validation &mdash; Documentation Système 5 barres avec ROS2 1.0.0</title>
+  <title>Tests existants et validation &mdash; Documentation Système 5 barres avec ROS2 1.0.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -28,7 +28,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Recherche" href="../search.html" />
-    <link rel="next" title="Dessiner avec le système 5 barres" href="p50s07_drawing.html" />
+    <link rel="next" title="Nouveau test : détection de collision" href="p50s06_collision_test.html" />
     <link rel="prev" title="Package ROS2 de contrôle" href="p50s05_ros2_package.html" /> 
 </head>
 
@@ -58,7 +58,7 @@
 <li class="toctree-l2"><a class="reference internal" href="p50s03_urdf.html">Génération de la description URDF du système 5 barres</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p50s04_modelling.html">Modélisation et équations de pilotage</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p50s05_ros2_package.html">Package ROS2 de contrôle</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Tests et validation</a><ul>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Tests existants et validation</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#demarche">Démarche</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#strategie-de-test">Stratégie de test</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#familles-de-tests">Familles de tests</a></li>
@@ -95,6 +95,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#perspective-essais-sur-robot-reel">Perspective : essais sur robot réel</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="p50s06_collision_test.html">Nouveau test : détection de collision</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p50s07_drawing.html">Dessiner avec le système 5 barres</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p50s08_simulation.html">Simulation du système 5 barres</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p50s09_real_tests.html">Essais sur le système réel</a></li>
@@ -127,7 +128,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="p50s00_index.html">Système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
-      <li class="breadcrumb-item active">Tests et validation</li>
+      <li class="breadcrumb-item active">Tests existants et validation</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s06_tests.rst.txt" rel="nofollow"> Afficher la source de la page</a>
       </li>
@@ -137,11 +138,12 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="tests-et-validation">
-<span id="five-bars-tests"></span><h1>Tests et validation<a class="headerlink" href="#tests-et-validation" title="Lien vers cette rubrique"></a></h1>
+  <section id="tests-existants-et-validation">
+<span id="five-bars-tests"></span><h1>Tests existants et validation<a class="headerlink" href="#tests-existants-et-validation" title="Lien vers cette rubrique"></a></h1>
 <p>Le projet contient <strong>31 tests automatiques, tous réussis</strong> le 26 décembre 2026.
 La version testée est le commit <code class="docutils literal notranslate"><span class="pre">4a951ee</span></code> (identifiant donné par <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span></code> ou par la page <em>Commits</em> de GitHub).
-Les outils sont présentés dans le chapitre <a class="reference internal" href="../c03_test_your_code/p03s00_index.html"><span class="doc">Tester le code</span></a>.</p>
+Deux tests de détection de collision ont été ajoutés ensuite : ils sont présentés dans la page <a class="reference internal" href="p50s06_collision_test.html#five-bars-collision-test"><span class="std std-ref">Nouveau test : détection de collision</span></a>.</p>
+<p>Les outils sont présentés dans le chapitre <a class="reference internal" href="../c03_test_your_code/p03s00_index.html"><span class="doc">Tester le code</span></a>.</p>
 <section id="demarche">
 <h2>Démarche<a class="headerlink" href="#demarche" title="Lien vers cette rubrique"></a></h2>
 <p>Le projet a pour objectif de s’appuyer sur la méthode de <strong>développement piloté par les tests</strong> (TDD, <em>test-driven development</em>) :</p>
@@ -939,7 +941,7 @@ Une tolérance de <strong>1 mm</strong> est retenue pour l’instant. C’est un
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
         <a href="p50s05_ros2_package.html" class="btn btn-neutral float-left" title="Package ROS2 de contrôle" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
-        <a href="p50s07_drawing.html" class="btn btn-neutral float-right" title="Dessiner avec le système 5 barres" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="p50s06_collision_test.html" class="btn btn-neutral float-right" title="Nouveau test : détection de collision" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
