@@ -75,7 +75,7 @@ Les étapes suivent l'ordre de réalisation : la simulation précède les essais
      - Créer et documenter les tests
      - Agathe
      - :ref:`Tests <five_bars_tests>`
-     - à faire
+     - terminé
    * - 7
      - Créer le code de dessin
      - Félicien
@@ -93,7 +93,7 @@ Les étapes suivent l'ordre de réalisation : la simulation précède les essais
      - à faire
    * - 10
      - Piloter les moteurs et tester sur le système réel
-     - Félicien
+     - Ilian
      - :ref:`Essais réels <five_bars_real_tests>`
      - à faire
 
