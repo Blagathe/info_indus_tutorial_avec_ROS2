@@ -608,7 +608,8 @@ Tests automatiques sur GitHub
 Fonctionnement
 ==============
 
-Le fichier ``.github/workflows/ci.yml`` compile le projet et lance les 31 tests à chaque envoi de code et à chaque pull request.
+Les tests sont automatisés sur le dépôt de l'organisation, ``SiPaPf/info_indus_tutorial_avec_ROS2``.
+Le fichier ``.github/workflows/ci.yml`` compile le projet et lance tous les tests à chaque envoi de code et à chaque pull request.
 
 * La ligne ``build-and-test`` de la pull request est verte si tout réussit, rouge sinon.
 * Le détail se lit dans l'onglet *Actions* du dépôt.

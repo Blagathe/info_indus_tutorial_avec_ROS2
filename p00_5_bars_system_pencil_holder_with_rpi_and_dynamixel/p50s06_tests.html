@@ -54,6 +54,7 @@
               <p class="caption" role="heading"><span class="caption-text">Projet : système 5 barres</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="p50s00_index.html">Système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="p50s00_project_setup.html">Démarrage du projet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p50s01_material_description.html">Description du matériel de la plateforme système 5 barres</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p50s03_urdf.html">Génération de la description URDF du système 5 barres</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p50s04_modelling.html">Modélisation et équations de pilotage</a></li>
@@ -162,7 +163,7 @@ Les tests ajoutés après le code ont donc été essayés sur un code vide ou vo
 <section id="familles-de-tests">
 <h3>Familles de tests<a class="headerlink" href="#familles-de-tests" title="Lien vers cette rubrique"></a></h3>
 <table class="docutils align-default" id="id1">
-<caption><span class="caption-number">Tableau 14 </span><span class="caption-text">Les 31 tests par famille</span><a class="headerlink" href="#id1" title="Lien vers ce tableau"></a></caption>
+<caption><span class="caption-number">Tableau 15 </span><span class="caption-text">Les 31 tests par famille</span><a class="headerlink" href="#id1" title="Lien vers ce tableau"></a></caption>
 <colgroup>
 <col style="width: 21.0%" />
 <col style="width: 9.0%" />
@@ -216,7 +217,7 @@ Une longueur fausse n’est donc détectée que par le test de la position de re
 <p>Chaque tolérance est choisie au-dessus des imprécisions normales du calcul, et bien en dessous de l’erreur à détecter.
 Trop large, elle cacherait une vraie erreur ; trop serrée, elle ferait échouer un modèle juste.</p>
 <table class="docutils align-default" id="id2">
-<caption><span class="caption-number">Tableau 15 </span><span class="caption-text">Tolérances utilisées et justification</span><a class="headerlink" href="#id2" title="Lien vers ce tableau"></a></caption>
+<caption><span class="caption-number">Tableau 16 </span><span class="caption-text">Tolérances utilisées et justification</span><a class="headerlink" href="#id2" title="Lien vers ce tableau"></a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 17.0%" />
@@ -351,7 +352,7 @@ Les <strong>12 points de la zone de dessin</strong> combinent x = 2, 4, 6, 8 cm 
 <h3>Simulation (5 tests)<a class="headerlink" href="#simulation-5-tests" title="Lien vers cette rubrique"></a></h3>
 <p>Fichier : <code class="docutils literal notranslate"><span class="pre">src/five_bars_mujoco/test/test_sim.py</span></code></p>
 <table class="docutils align-default" id="id4">
-<caption><span class="caption-number">Tableau 16 </span><span class="caption-text">Tests de la classe <code class="docutils literal notranslate"><span class="pre">TestFiveBarsSim</span></code></span><a class="headerlink" href="#id4" title="Lien vers ce tableau"></a></caption>
+<caption><span class="caption-number">Tableau 17 </span><span class="caption-text">Tests de la classe <code class="docutils literal notranslate"><span class="pre">TestFiveBarsSim</span></code></span><a class="headerlink" href="#id4" title="Lien vers ce tableau"></a></caption>
 <colgroup>
 <col style="width: 48.0%" />
 <col style="width: 52.0%" />
@@ -392,7 +393,7 @@ signalés comme impossibles.</p></td>
 <h3>Modèles géométriques en C++ (11 tests)<a class="headerlink" href="#modeles-geometriques-en-c-11-tests" title="Lien vers cette rubrique"></a></h3>
 <p>Fichier : <code class="docutils literal notranslate"><span class="pre">src/five_bars_kinematics/test/test_kinematics.cpp</span></code></p>
 <table class="docutils align-default" id="id5">
-<caption><span class="caption-number">Tableau 17 </span><span class="caption-text">Tests C++</span><a class="headerlink" href="#id5" title="Lien vers ce tableau"></a></caption>
+<caption><span class="caption-number">Tableau 18 </span><span class="caption-text">Tests C++</span><a class="headerlink" href="#id5" title="Lien vers ce tableau"></a></caption>
 <colgroup>
 <col style="width: 17.0%" />
 <col style="width: 37.0%" />
@@ -480,7 +481,7 @@ des moteurs.</p></td>
 <p>Fichier : <code class="docutils literal notranslate"><span class="pre">src/five_bars_kinematics/test/test_kinematics.py</span></code></p>
 <p>Ces tests font les mêmes vérifications que les 10 premiers tests C++, dans le même ordre, sur la version Python des modèles.</p>
 <table class="docutils align-default" id="id6">
-<caption><span class="caption-number">Tableau 18 </span><span class="caption-text">Tests Python</span><a class="headerlink" href="#id6" title="Lien vers ce tableau"></a></caption>
+<caption><span class="caption-number">Tableau 19 </span><span class="caption-text">Tests Python</span><a class="headerlink" href="#id6" title="Lien vers ce tableau"></a></caption>
 <colgroup>
 <col style="width: 34.0%" />
 <col style="width: 66.0%" />
@@ -532,7 +533,7 @@ des moteurs.</p></td>
 <h3>Cohérence entre C++ et Python (2 tests)<a class="headerlink" href="#coherence-entre-c-et-python-2-tests" title="Lien vers cette rubrique"></a></h3>
 <p>Fichier : <code class="docutils literal notranslate"><span class="pre">src/five_bars_kinematics/test/test_cpp_python_consistency.py</span></code></p>
 <table class="docutils align-default" id="id7">
-<caption><span class="caption-number">Tableau 19 </span><span class="caption-text">Tests de la classe <code class="docutils literal notranslate"><span class="pre">TestCppPythonConsistency</span></code></span><a class="headerlink" href="#id7" title="Lien vers ce tableau"></a></caption>
+<caption><span class="caption-number">Tableau 20 </span><span class="caption-text">Tests de la classe <code class="docutils literal notranslate"><span class="pre">TestCppPythonConsistency</span></code></span><a class="headerlink" href="#id7" title="Lien vers ce tableau"></a></caption>
 <colgroup>
 <col style="width: 36.0%" />
 <col style="width: 64.0%" />
@@ -566,7 +567,7 @@ deux, pour 972 points, atteignables ou non.</p></td>
 <p>Fichier : <code class="docutils literal notranslate"><span class="pre">src/five_bars_control/test/test_control_node.py</span></code></p>
 <p>Le programme démarre le vrai nœud, lui envoie une position et lit les angles publiés.</p>
 <table class="docutils align-default" id="id8">
-<caption><span class="caption-number">Tableau 20 </span><span class="caption-text">Tests de la classe <code class="docutils literal notranslate"><span class="pre">TestControlNode</span></code></span><a class="headerlink" href="#id8" title="Lien vers ce tableau"></a></caption>
+<caption><span class="caption-number">Tableau 21 </span><span class="caption-text">Tests de la classe <code class="docutils literal notranslate"><span class="pre">TestControlNode</span></code></span><a class="headerlink" href="#id8" title="Lien vers ce tableau"></a></caption>
 <colgroup>
 <col style="width: 44.0%" />
 <col style="width: 56.0%" />
@@ -610,7 +611,7 @@ ne publie rien.</p></td>
 <p>La suite actuelle de 31 tests a été lancée sur trois états du code.
 Elle en comptait 25 au début du projet ; les tests des limites, de cohérence et du nœud ont été ajoutés ensuite.</p>
 <table class="docutils align-default" id="id9">
-<caption><span class="caption-number">Tableau 21 </span><span class="caption-text">Tests réussis selon l’avancement du code</span><a class="headerlink" href="#id9" title="Lien vers ce tableau"></a></caption>
+<caption><span class="caption-number">Tableau 22 </span><span class="caption-text">Tests réussis selon l’avancement du code</span><a class="headerlink" href="#id9" title="Lien vers ce tableau"></a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 23.0%" />
@@ -685,7 +686,7 @@ Le programme compile et la position reste plausible. Cinq tests échouent :</p>
 <p><code class="docutils literal notranslate"><span class="pre">InverseKinematics.MatchesMujocoSimulation</span></code> réussit toujours : l’erreur est donc dans le MGD, pas dans le MGI.</p>
 <p><strong>2. Erreurs dans le nœud</strong>, dans la fonction <code class="docutils literal notranslate"><span class="pre">onTarget</span></code> de <code class="docutils literal notranslate"><span class="pre">five_bars_control/src/five_bars_control_node.cpp</span></code> :</p>
 <table class="docutils align-default" id="id10">
-<caption><span class="caption-number">Tableau 22 </span><span class="caption-text">Erreurs introduites dans le nœud</span><a class="headerlink" href="#id10" title="Lien vers ce tableau"></a></caption>
+<caption><span class="caption-number">Tableau 23 </span><span class="caption-text">Erreurs introduites dans le nœud</span><a class="headerlink" href="#id10" title="Lien vers ce tableau"></a></caption>
 <colgroup>
 <col style="width: 40.0%" />
 <col style="width: 60.0%" />
@@ -788,7 +789,8 @@ Ils ont été faits avec les 10 tests C++ et les 10 tests Python présents au d�
 <h2>Tests automatiques sur GitHub<a class="headerlink" href="#tests-automatiques-sur-github" title="Lien vers cette rubrique"></a></h2>
 <section id="fonctionnement">
 <h3>Fonctionnement<a class="headerlink" href="#fonctionnement" title="Lien vers cette rubrique"></a></h3>
-<p>Le fichier <code class="docutils literal notranslate"><span class="pre">.github/workflows/ci.yml</span></code> compile le projet et lance les 31 tests à chaque envoi de code et à chaque pull request.</p>
+<p>Les tests sont automatisés sur le dépôt de l’organisation, <code class="docutils literal notranslate"><span class="pre">SiPaPf/info_indus_tutorial_avec_ROS2</span></code>.
+Le fichier <code class="docutils literal notranslate"><span class="pre">.github/workflows/ci.yml</span></code> compile le projet et lance tous les tests à chaque envoi de code et à chaque pull request.</p>
 <ul class="simple">
 <li><p>La ligne <code class="docutils literal notranslate"><span class="pre">build-and-test</span></code> de la pull request est verte si tout réussit, rouge sinon.</p></li>
 <li><p>Le détail se lit dans l’onglet <em>Actions</em> du dépôt.</p></li>
@@ -851,7 +853,7 @@ Elle est placée sur les deux étapes qui suivent les tests : la publication du 
 <p>Dans les deux cas, un commentaire de <code class="docutils literal notranslate"><span class="pre">kinematics.cpp</span></code> a ensuite été modifié, puis l’image reconstruite.</p>
 <p><strong>Observation.</strong> Sur GitHub, la première construction, sans cache, dure 134 s. Après la modification du commentaire :</p>
 <table class="docutils align-default" id="id11">
-<caption><span class="caption-number">Tableau 23 </span><span class="caption-text">Étapes refaites après une modification du code</span><a class="headerlink" href="#id11" title="Lien vers ce tableau"></a></caption>
+<caption><span class="caption-number">Tableau 24 </span><span class="caption-text">Étapes refaites après une modification du code</span><a class="headerlink" href="#id11" title="Lien vers ce tableau"></a></caption>
 <colgroup>
 <col style="width: 44.0%" />
 <col style="width: 28.0%" />

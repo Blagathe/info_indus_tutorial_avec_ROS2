@@ -54,6 +54,7 @@
               <p class="caption" role="heading"><span class="caption-text">Projet : système 5 barres</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="p50s00_index.html">Système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="p50s00_project_setup.html">Démarrage du projet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p50s01_material_description.html">Description du matériel de la plateforme système 5 barres</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p50s03_urdf.html">Génération de la description URDF du système 5 barres</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p50s04_modelling.html">Modélisation et équations de pilotage</a></li>
@@ -151,7 +152,7 @@ Pour tracer par exemple une ligne, il faut donc envoyer une suite de positions p
 <section id="vocabulaire">
 <h3>Vocabulaire<a class="headerlink" href="#vocabulaire" title="Lien vers cette rubrique"></a></h3>
 <table class="docutils align-default" id="id1">
-<caption><span class="caption-number">Tableau 3 </span><span class="caption-text">Notions ROS2 utilisées dans cette page</span><a class="headerlink" href="#id1" title="Lien vers ce tableau"></a></caption>
+<caption><span class="caption-number">Tableau 4 </span><span class="caption-text">Notions ROS2 utilisées dans cette page</span><a class="headerlink" href="#id1" title="Lien vers ce tableau"></a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -197,7 +198,7 @@ ceux des autres packages, et leurs réglages.</p></td>
 <p>Tous les packages ROS2 du robot sont dans le dossier <code class="docutils literal notranslate"><span class="pre">mujoco/five_bars_ws/src</span></code> du dépôt.
 Celui-ci est dans <code class="docutils literal notranslate"><span class="pre">mujoco/five_bars_ws/src/five_bars_control</span></code> :</p>
 <table class="docutils align-default" id="id2">
-<caption><span class="caption-number">Tableau 4 </span><span class="caption-text">Fichiers du package <code class="docutils literal notranslate"><span class="pre">five_bars_control</span></code></span><a class="headerlink" href="#id2" title="Lien vers ce tableau"></a></caption>
+<caption><span class="caption-number">Tableau 5 </span><span class="caption-text">Fichiers du package <code class="docutils literal notranslate"><span class="pre">five_bars_control</span></code></span><a class="headerlink" href="#id2" title="Lien vers ce tableau"></a></caption>
 <colgroup>
 <col style="width: 48.0%" />
 <col style="width: 52.0%" />
@@ -248,7 +249,7 @@ Il démarre la simulation et le nœud de contrôle ensemble.</p>
 <h3>Ce qui existait déjà<a class="headerlink" href="#ce-qui-existait-deja" title="Lien vers cette rubrique"></a></h3>
 <p>Avant ce package, le dossier <code class="docutils literal notranslate"><span class="pre">mujoco/five_bars_ws/src</span></code> contenait déjà de quoi simuler le robot :</p>
 <table class="docutils align-default" id="id3">
-<caption><span class="caption-number">Tableau 5 </span><span class="caption-text">Packages existants</span><a class="headerlink" href="#id3" title="Lien vers ce tableau"></a></caption>
+<caption><span class="caption-number">Tableau 6 </span><span class="caption-text">Packages existants</span><a class="headerlink" href="#id3" title="Lien vers ce tableau"></a></caption>
 <colgroup>
 <col style="width: 32.0%" />
 <col style="width: 68.0%" />
@@ -324,7 +325,7 @@ Une fois le robot immobile :</p>
 <p><code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">echo</span></code> affiche les messages reçus sur un topic.
 Celui-ci est publié par la simulation, en mètres.</p>
 <table class="docutils align-default" id="id4">
-<caption><span class="caption-number">Tableau 6 </span><span class="caption-text">Résultat pour les angles [1,8 ; 0,8]</span><a class="headerlink" href="#id4" title="Lien vers ce tableau"></a></caption>
+<caption><span class="caption-number">Tableau 7 </span><span class="caption-text">Résultat pour les angles [1,8 ; 0,8]</span><a class="headerlink" href="#id4" title="Lien vers ce tableau"></a></caption>
 <colgroup>
 <col style="width: 50.0%" />
 <col style="width: 25.0%" />
@@ -356,7 +357,7 @@ Pour arrêter la simulation, appuyer sur <code class="docutils literal notransla
 <p>Le package créé contient un seul nœud, nommé <code class="docutils literal notranslate"><span class="pre">five_bars_control</span></code>.
 Le tableau suit une demande, de la position voulue jusqu’au mouvement du robot.</p>
 <table class="docutils align-default" id="id5">
-<caption><span class="caption-number">Tableau 7 </span><span class="caption-text">Trajet d’une demande de position</span><a class="headerlink" href="#id5" title="Lien vers ce tableau"></a></caption>
+<caption><span class="caption-number">Tableau 8 </span><span class="caption-text">Trajet d’une demande de position</span><a class="headerlink" href="#id5" title="Lien vers ce tableau"></a></caption>
 <colgroup>
 <col style="width: 6.0%" />
 <col style="width: 27.0%" />
@@ -414,7 +415,7 @@ Le robot garde alors sa dernière consigne.</p>
 <section id="les-topics-utilises">
 <h3>Les topics utilisés<a class="headerlink" href="#les-topics-utilises" title="Lien vers cette rubrique"></a></h3>
 <table class="docutils align-default" id="id6">
-<caption><span class="caption-number">Tableau 8 </span><span class="caption-text">Topics du nœud</span><a class="headerlink" href="#id6" title="Lien vers ce tableau"></a></caption>
+<caption><span class="caption-number">Tableau 9 </span><span class="caption-text">Topics du nœud</span><a class="headerlink" href="#id6" title="Lien vers ce tableau"></a></caption>
 <colgroup>
 <col style="width: 40.0%" />
 <col style="width: 14.0%" />
@@ -492,7 +493,7 @@ Cette vérification ne dépend que des dimensions du robot : longueurs des barre
 Un point peut être trop loin, même bras tendus, ou trop près, même bras repliés.
 Le calcul compare donc deux distances à un minimum et à un maximum :</p>
 <table class="docutils align-default" id="id8">
-<caption><span class="caption-number">Tableau 9 </span><span class="caption-text">Distances acceptées avec les dimensions actuelles</span><a class="headerlink" href="#id8" title="Lien vers ce tableau"></a></caption>
+<caption><span class="caption-number">Tableau 10 </span><span class="caption-text">Distances acceptées avec les dimensions actuelles</span><a class="headerlink" href="#id8" title="Lien vers ce tableau"></a></caption>
 <colgroup>
 <col style="width: 60.0%" />
 <col style="width: 20.0%" />
@@ -530,7 +531,7 @@ Les angles calculés sont donc comparés aux limites :</p>
 <p>Si un angle dépasse, le point est <strong>hors limites</strong>.
 Par exemple, (0,14 ; 0,15) est accessible aux barres, mais demande <span class="math notranslate nohighlight">\(q_4\)</span> = -0,002 rad.</p>
 <table class="docutils align-default" id="id9">
-<caption><span class="caption-number">Tableau 10 </span><span class="caption-text">Où sont écrites ces vérifications ?</span><a class="headerlink" href="#id9" title="Lien vers ce tableau"></a></caption>
+<caption><span class="caption-number">Tableau 11 </span><span class="caption-text">Où sont écrites ces vérifications ?</span><a class="headerlink" href="#id9" title="Lien vers ce tableau"></a></caption>
 <colgroup>
 <col style="width: 24.0%" />
 <col style="width: 76.0%" />
@@ -566,7 +567,7 @@ Il ne vérifie pas non plus le trajet entre deux positions : seule la position d
 <p>Le nœud a besoin des dimensions du robot et des limites des moteurs.
 Le fichier <code class="docutils literal notranslate"><span class="pre">control.launch.py</span></code> les lit dans <code class="docutils literal notranslate"><span class="pre">five_bars_description/config/geometry.yaml</span></code> et les transmet au nœud à son démarrage.</p>
 <table class="docutils align-default" id="id10">
-<caption><span class="caption-number">Tableau 11 </span><span class="caption-text">Paramètres du nœud</span><a class="headerlink" href="#id10" title="Lien vers ce tableau"></a></caption>
+<caption><span class="caption-number">Tableau 12 </span><span class="caption-text">Paramètres du nœud</span><a class="headerlink" href="#id10" title="Lien vers ce tableau"></a></caption>
 <colgroup>
 <col style="width: 42.0%" />
 <col style="width: 58.0%" />
@@ -639,7 +640,7 @@ S’il est absent, attendre quelques secondes et recommencer : ROS2 met un peu d
 <h3>Comprendre la réponse<a class="headerlink" href="#comprendre-la-reponse" title="Lien vers cette rubrique"></a></h3>
 <p>La réponse du nœud s’affiche dans le <strong>premier</strong> terminal :</p>
 <table class="docutils align-default" id="id11">
-<caption><span class="caption-number">Tableau 12 </span><span class="caption-text">Messages du nœud</span><a class="headerlink" href="#id11" title="Lien vers ce tableau"></a></caption>
+<caption><span class="caption-number">Tableau 13 </span><span class="caption-text">Messages du nœud</span><a class="headerlink" href="#id11" title="Lien vers ce tableau"></a></caption>
 <colgroup>
 <col style="width: 40.0%" />
 <col style="width: 60.0%" />
@@ -668,7 +669,7 @@ mais un moteur devrait dépasser ses limites</p></td>
 <h3>Tests réalisés<a class="headerlink" href="#tests-realises" title="Lien vers cette rubrique"></a></h3>
 <p>Ces positions ont été envoyées au nœud en simulation :</p>
 <table class="docutils align-default" id="id12">
-<caption><span class="caption-number">Tableau 13 </span><span class="caption-text">Réponses obtenues</span><a class="headerlink" href="#id12" title="Lien vers ce tableau"></a></caption>
+<caption><span class="caption-number">Tableau 14 </span><span class="caption-text">Réponses obtenues</span><a class="headerlink" href="#id12" title="Lien vers ce tableau"></a></caption>
 <colgroup>
 <col style="width: 24.0%" />
 <col style="width: 16.0%" />

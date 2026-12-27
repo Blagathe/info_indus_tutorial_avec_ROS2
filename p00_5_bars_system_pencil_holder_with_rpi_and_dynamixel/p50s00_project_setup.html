@@ -1,0 +1,597 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Démarrage du projet &mdash; Documentation Système 5 barres avec ROS2 1.0.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2f145f6b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=05dadb3a"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=30646c52"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="Description du matériel de la plateforme système 5 barres" href="p50s01_material_description.html" />
+    <link rel="prev" title="Système 5 barres de dessin robotisé avec Raspberry Pi et ROS2" href="p50s00_index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Système 5 barres avec ROS2
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Projet : système 5 barres</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="p50s00_index.html">Système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Démarrage du projet</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#vue-d-ensemble">Vue d’ensemble</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#noms-a-remplacer">Noms à remplacer</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#installation-de-l-equipe">Installation de l’équipe</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#etape-1-creer-l-organisation-github">Étape 1 : créer l’organisation GitHub</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#etape-2-copier-le-depot-du-cours">Étape 2 : copier le dépôt du cours</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#etape-3-regler-le-depot-principal">Étape 3 : régler le dépôt principal</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#etape-4-publier-la-documentation">Étape 4 : publier la documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#installation-individuelle-du-poste-de-travail">Installation individuelle du poste de travail</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#etape-1-installer-les-outils">Étape 1 : installer les outils</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#etape-2-relier-le-poste-a-github">Étape 2 : relier le poste à GitHub</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#etape-3-recuperer-le-projet">Étape 3 : récupérer le projet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#etape-4-generer-la-documentation">Étape 4 : générer la documentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#etape-5-installer-docker">Étape 5 : installer Docker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#etape-6-lancer-la-simulation-du-5-barres">Étape 6 : lancer la simulation du 5 barres</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#verification-finale">Vérification finale</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#erreurs-frequentes">Erreurs fréquentes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#methode-de-travail-pour-la-suite">Méthode de travail pour la suite</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="p50s01_material_description.html">Description du matériel de la plateforme système 5 barres</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s03_urdf.html">Génération de la description URDF du système 5 barres</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s04_modelling.html">Modélisation et équations de pilotage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s05_ros2_package.html">Package ROS2 de contrôle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s06_tests.html">Tests existants et validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s06_collision_test.html">Nouveau test : détection de collision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s07_drawing.html">Dessiner avec le système 5 barres</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s08_simulation.html">Simulation du système 5 barres</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s09_real_tests.html">Essais sur le système réel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s00_index.html#description-du-projet">Description du projet</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html">Ubuntu &amp; RPi &amp; ROS2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Cours : informatique industrielle &amp; ROS2</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../c00_introduction/p00s00_index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c01_create_and_publish_doc/p01s00_index.html">Premier projet &amp; doc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c02_first_ros2_project_pimped/p02s00_index.html">Tutoriel ROS2 épicé</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c03_test_your_code/p03s00_index.html">Tester le code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c04_collaborate_with_coders/p04s00_index.html">Les outils nécessaires pour collaborer entre codeurs</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Système 5 barres avec ROS2</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="p50s00_index.html">Système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
+      <li class="breadcrumb-item active">Démarrage du projet</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_project_setup.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="demarrage-du-projet">
+<span id="five-bars-setup"></span><h1>Démarrage du projet<a class="headerlink" href="#demarrage-du-projet" title="Lien vers cette rubrique"></a></h1>
+<p>Cette page récapitule la mise en place du projet, pour pouvoir la refaire facilement et sans rien oublier.
+Elle résume les chapitres du cours et y renvoie pour les explications détaillées et les captures d’écran.</p>
+<p>Toutes les commandes sont données pour <strong>Ubuntu</strong>, seul système utilisé dans cette page.</p>
+<section id="vue-d-ensemble">
+<h2>Vue d’ensemble<a class="headerlink" href="#vue-d-ensemble" title="Lien vers cette rubrique"></a></h2>
+<p>Le démarrage comporte deux parties :</p>
+<ul class="simple">
+<li><p><strong>l’installation de l’équipe</strong>, faite une seule fois, par une seule personne ;</p></li>
+<li><p><strong>l’installation individuelle</strong>, refaite par chaque membre sur son poste de travail.</p></li>
+</ul>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-number">Tableau 1 </span><span class="caption-text">Étapes de démarrage</span><a class="headerlink" href="#id1" title="Lien vers ce tableau"></a></caption>
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 38.0%" />
+<col style="width: 38.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Partie</p></th>
+<th class="head"><p>Étape</p></th>
+<th class="head"><p>Résultat attendu</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Équipe</p></td>
+<td><p><a class="reference internal" href="#setup-team-org"><span class="std std-ref">1. Créer l’organisation GitHub</span></a></p></td>
+<td><p>Un compte commun au groupe</p></td>
+</tr>
+<tr class="row-odd"><td><p>Équipe</p></td>
+<td><p><a class="reference internal" href="#setup-team-copy"><span class="std std-ref">2. Copier le dépôt du cours</span></a></p></td>
+<td><p>Dépôt principal de l’équipe</p></td>
+</tr>
+<tr class="row-even"><td><p>Équipe</p></td>
+<td><p><a class="reference internal" href="#setup-team-settings"><span class="std std-ref">3. Régler le dépôt principal</span></a></p></td>
+<td><p>Pull requests et publication autorisées</p></td>
+</tr>
+<tr class="row-odd"><td><p>Équipe</p></td>
+<td><p><a class="reference internal" href="#setup-team-publish"><span class="std std-ref">4. Publier la documentation</span></a></p></td>
+<td><p>Site de l’équipe en ligne</p></td>
+</tr>
+<tr class="row-even"><td><p>Poste de travail</p></td>
+<td><p><a class="reference internal" href="#setup-computer"><span class="std std-ref">1. Installer les outils</span></a></p></td>
+<td><p>Git et VS Code prêts</p></td>
+</tr>
+<tr class="row-odd"><td><p>Poste de travail</p></td>
+<td><p><a class="reference internal" href="#setup-ssh"><span class="std std-ref">2. Relier le poste à GitHub</span></a></p></td>
+<td><p>Clé SSH reconnue</p></td>
+</tr>
+<tr class="row-even"><td><p>Poste de travail</p></td>
+<td><p><a class="reference internal" href="#setup-fork"><span class="std std-ref">3. Récupérer le projet</span></a></p></td>
+<td><p>Fork personnel cloné</p></td>
+</tr>
+<tr class="row-odd"><td><p>Poste de travail</p></td>
+<td><p><a class="reference internal" href="#setup-doc"><span class="std std-ref">4. Générer la documentation</span></a></p></td>
+<td><p>Site visible en local</p></td>
+</tr>
+<tr class="row-even"><td><p>Poste de travail</p></td>
+<td><p><a class="reference internal" href="#setup-docker"><span class="std std-ref">5. Installer Docker</span></a></p></td>
+<td><p>Docker utilisable sans <code class="docutils literal notranslate"><span class="pre">sudo</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Poste de travail</p></td>
+<td><p><a class="reference internal" href="#setup-sim"><span class="std std-ref">6. Lancer la simulation du 5 barres</span></a></p></td>
+<td><p>Robot visible et tests lancés</p></td>
+</tr>
+</tbody>
+</table>
+<section id="noms-a-remplacer">
+<h3>Noms à remplacer<a class="headerlink" href="#noms-a-remplacer" title="Lien vers cette rubrique"></a></h3>
+<p>Les commandes contiennent des noms à adapter :</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 38.0%" />
+<col style="width: 38.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Dans les commandes</p></th>
+<th class="head"><p>Signification</p></th>
+<th class="head"><p>Dans notre projet</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mon_login</span></code></p></td>
+<td><p>compte GitHub personnel</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Blagathe</span></code>, <code class="docutils literal notranslate"><span class="pre">Schindelux</span></code> ou <code class="docutils literal notranslate"><span class="pre">Feliplem</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mon_groupe</span></code></p></td>
+<td><p>organisation GitHub de l’équipe</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SiPaPf</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mon_depot</span></code></p></td>
+<td><p>nom du dépôt sur GitHub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">info_indus_tutorial_avec_ROS2</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Sur l’ordinateur, le projet est toujours dans <code class="docutils literal notranslate"><span class="pre">~/info_indus/info_indus_tutorial</span></code>.</p>
+</section>
+</section>
+<section id="installation-de-l-equipe">
+<h2>Installation de l’équipe<a class="headerlink" href="#installation-de-l-equipe" title="Lien vers cette rubrique"></a></h2>
+<p><strong>Une seule personne</strong> copie le dépôt git du cours : tout le projet se base sur cette copie.
+Elle contient les pages de documentation à compléter, les modèles 3D du robot et l’espace de travail ROS2 de la simulation.</p>
+<p>Cette partie se fait entièrement sur le site de GitHub, avec un compte personnel.</p>
+<section id="etape-1-creer-l-organisation-github">
+<span id="setup-team-org"></span><h3>Étape 1 : créer l’organisation GitHub<a class="headerlink" href="#etape-1-creer-l-organisation-github" title="Lien vers cette rubrique"></a></h3>
+<p><strong>Cours :</strong> <a class="reference internal" href="../c01_create_and_publish_doc/p01s06_cooperate_by_pull_request.html"><span class="doc">Coopérer grâce aux pull requests</span></a></p>
+<p>Le dépôt principal appartient à une <strong>organisation</strong>, et non à l’un des membres.</p>
+<ol class="arabic simple">
+<li><p>Cliquer sur sa photo de profil → <code class="docutils literal notranslate"><span class="pre">Your</span> <span class="pre">organizations</span></code> → <code class="docutils literal notranslate"><span class="pre">New</span> <span class="pre">organization</span></code>, puis choisir <code class="docutils literal notranslate"><span class="pre">Free</span></code>.</p></li>
+<li><p>Donner le nom du groupe, sans espace ni accent.</p></li>
+<li><p>Inviter les autres membres avec leur login GitHub.</p></li>
+</ol>
+</section>
+<section id="etape-2-copier-le-depot-du-cours">
+<span id="setup-team-copy"></span><h3>Étape 2 : copier le dépôt du cours<a class="headerlink" href="#etape-2-copier-le-depot-du-cours" title="Lien vers cette rubrique"></a></h3>
+<ol class="arabic simple">
+<li><p>Ouvrir le <a class="reference external" href="https://github.com/yguel/informatique_industrielle_avec_ROS2">dépôt du cours</a> et cliquer sur <code class="docutils literal notranslate"><span class="pre">Fork</span></code>.</p></li>
+<li><p>Choisir l’organisation comme <code class="docutils literal notranslate"><span class="pre">Owner</span></code> et saisir le nom du dépôt.</p></li>
+<li><p><strong>Décocher</strong> <code class="docutils literal notranslate"><span class="pre">Copy</span> <span class="pre">the</span> <span class="pre">rolling</span> <span class="pre">branch</span> <span class="pre">only</span></code>, pour copier aussi la branche <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code>, qui contient le site.</p></li>
+<li><p>Cliquer sur <code class="docutils literal notranslate"><span class="pre">Create</span> <span class="pre">fork</span></code>.</p></li>
+</ol>
+<p>La copie obtenue est le <strong>dépôt principal</strong> de l’équipe. Sa branche de référence est <code class="docutils literal notranslate"><span class="pre">rolling</span></code>.</p>
+</section>
+<section id="etape-3-regler-le-depot-principal">
+<span id="setup-team-settings"></span><h3>Étape 3 : régler le dépôt principal<a class="headerlink" href="#etape-3-regler-le-depot-principal" title="Lien vers cette rubrique"></a></h3>
+<p><strong>Cours :</strong> <a class="reference internal" href="../c01_create_and_publish_doc/p01s06_cooperate_by_pull_request.html"><span class="doc">Coopérer grâce aux pull requests</span></a>, <a class="reference internal" href="../c01_create_and_publish_doc/p01s05_www_doc.html#setup-git-actions"><span class="std std-ref">réglages des actions</span></a></p>
+<p>Un fork ne reprend pas les réglages du dépôt d’origine. Dans l’onglet <code class="docutils literal notranslate"><span class="pre">Settings</span></code> du dépôt principal :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">General</span></code> : cocher <code class="docutils literal notranslate"><span class="pre">Issues</span></code>, <code class="docutils literal notranslate"><span class="pre">Allow</span> <span class="pre">merge</span> <span class="pre">commits</span></code>, <code class="docutils literal notranslate"><span class="pre">Allow</span> <span class="pre">squash</span> <span class="pre">merging</span></code> et <code class="docutils literal notranslate"><span class="pre">Automatically</span> <span class="pre">delete</span> <span class="pre">head</span> <span class="pre">branches</span></code> ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Actions</span></code> → <code class="docutils literal notranslate"><span class="pre">General</span></code> : cocher <code class="docutils literal notranslate"><span class="pre">Allow</span> <span class="pre">all</span> <span class="pre">actions</span> <span class="pre">and</span> <span class="pre">reusable</span> <span class="pre">workflows</span></code>, <code class="docutils literal notranslate"><span class="pre">Read</span> <span class="pre">and</span> <span class="pre">write</span> <span class="pre">permissions</span></code> et <code class="docutils literal notranslate"><span class="pre">Allow</span> <span class="pre">GitHub</span> <span class="pre">Actions</span> <span class="pre">to</span> <span class="pre">create</span> <span class="pre">and</span> <span class="pre">approve</span> <span class="pre">pull</span> <span class="pre">requests</span></code> ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Pages</span></code> : publier depuis la branche <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code>.</p></li>
+</ul>
+<p>Ouvrir ensuite l’onglet <code class="docutils literal notranslate"><span class="pre">Actions</span></code> et activer les workflows si GitHub le demande.</p>
+</section>
+<section id="etape-4-publier-la-documentation">
+<span id="setup-team-publish"></span><h3>Étape 4 : publier la documentation<a class="headerlink" href="#etape-4-publier-la-documentation" title="Lien vers cette rubrique"></a></h3>
+<p><strong>Cours :</strong> <a class="reference internal" href="../c01_create_and_publish_doc/p01s05_www_doc.html"><span class="doc">Publier la documentation</span></a></p>
+<p>À chaque changement de <code class="docutils literal notranslate"><span class="pre">rolling</span></code>, GitHub génère le site et le range dans la branche <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code>.
+Le fichier qui commande cette publication désigne encore le dépôt du cours. Il faut le corriger :</p>
+<ol class="arabic">
+<li><p>Sur la page du dépôt principal, ouvrir <code class="docutils literal notranslate"><span class="pre">.github/workflows/documentation.yml</span></code> et cliquer sur le crayon.</p></li>
+<li><p>Remplacer l’adresse de la ligne <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span></code> par celle du dépôt principal :</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>git clone https://github.com/mon_groupe/mon_depot.git --branch gh-pages --single-branch gh-pages
+</pre></div>
+</div>
+</li>
+<li><p>Cliquer sur <code class="docutils literal notranslate"><span class="pre">Commit</span> <span class="pre">changes</span></code>, choisir <code class="docutils literal notranslate"><span class="pre">Create</span> <span class="pre">a</span> <span class="pre">new</span> <span class="pre">branch</span></code> et ouvrir la pull request. Vérifier qu’elle va vers <code class="docutils literal notranslate"><span class="pre">mon_groupe</span></code> / <code class="docutils literal notranslate"><span class="pre">rolling</span></code>, et non vers le dépôt du cours.</p></li>
+<li><p>Fusionner la pull request.</p></li>
+<li><p>Dans l’onglet <code class="docutils literal notranslate"><span class="pre">Actions</span></code>, vérifier que la publication réussit.</p></li>
+</ol>
+<p>Le site est ensuite visible à l’adresse <code class="docutils literal notranslate"><span class="pre">https://mon_groupe.github.io/mon_depot/</span></code>.
+Il reste à envoyer l’adresse du dépôt principal aux autres membres.</p>
+</section>
+</section>
+<section id="installation-individuelle-du-poste-de-travail">
+<h2>Installation individuelle du poste de travail<a class="headerlink" href="#installation-individuelle-du-poste-de-travail" title="Lien vers cette rubrique"></a></h2>
+<p><strong>Chaque membre</strong> suit cette partie sur son propre ordinateur, y compris la personne qui a préparé le dépôt principal.</p>
+<section id="etape-1-installer-les-outils">
+<span id="setup-computer"></span><h3>Étape 1 : installer les outils<a class="headerlink" href="#etape-1-installer-les-outils" title="Lien vers cette rubrique"></a></h3>
+<p><strong>Cours :</strong> <a class="reference internal" href="../c01_create_and_publish_doc/p01s02_create_and_publish_doc.html"><span class="doc">Création du projet</span></a>, <a class="reference internal" href="../c01_create_and_publish_doc/p01s04_create_doc.html"><span class="doc">Première documentation Sphinx</span></a></p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Utiliser <strong>Ubuntu 22.04 ou 24.04</strong>. Pour une nouvelle installation, choisir la 24.04, version utilisée par le cours.
+ROS2 n’est pas à installer sur le poste : il est fourni par Docker (étape 5).</p>
+</div>
+<p><strong>1. Installer les outils</strong> de git et de la documentation :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>git<span class="w"> </span>make<span class="w"> </span>python3-venv
+</pre></div>
+</div>
+<p><strong>2. Installer VS Code</strong>, s’il est absent :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>snap<span class="w"> </span>install<span class="w"> </span>--classic<span class="w"> </span>code
+</pre></div>
+</div>
+<p><strong>3. Installer les extensions</strong> conseillées par le cours :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span>extension<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>nhoizey.gremlins<span class="w"> </span>mhutchie.git-graph<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ms-python.python<span class="w"> </span>ms-python.debugpy<span class="w"> </span>swyddfa.esbonio<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ms-vscode.cpptools<span class="w"> </span>ms-vscode.cmake-tools<span class="w"> </span>coolchyni.beyond-debug<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>krosf.vscode-valgrind<span class="w"> </span>hediet.debug-visualizer<span class="w"> </span>AloyseTech.hex-array-formatter<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>zachflower.uncrustify<span class="w"> </span>nonanonno.vscode-ros2<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>jaehyunshim.vscode-ros2<span class="w"> </span>althack.ament-task-provider
+<span class="k">do</span>
+<span class="w">  </span>code<span class="w"> </span>--install-extension<span class="w"> </span><span class="s2">"</span><span class="nv">$extension</span><span class="s2">"</span>
+<span class="k">done</span>
+</pre></div>
+</div>
+<p><strong>4. Régler les raccourcis clavier.</strong>
+Ouvrir <code class="docutils literal notranslate"><span class="pre">~/.config/Code/User/keybindings.json</span></code> et y copier le contenu suivant.
+Il empêche notamment <code class="docutils literal notranslate"><span class="pre">Ctrl+Q</span></code> de fermer VS Code par erreur.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ctrl+q"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-workbench.action.quit"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"enter"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-restructuredtext.editor.listEditing"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<p>Ce fichier est propre à chaque ordinateur. Les autres réglages de VS Code sont déjà dans le dépôt, dans <code class="docutils literal notranslate"><span class="pre">.vscode/settings.json</span></code>.</p>
+</section>
+<section id="etape-2-relier-le-poste-a-github">
+<span id="setup-ssh"></span><h3>Étape 2 : relier le poste à GitHub<a class="headerlink" href="#etape-2-relier-le-poste-a-github" title="Lien vers cette rubrique"></a></h3>
+<p><strong>Cours :</strong> <a class="reference internal" href="../c01_create_and_publish_doc/p01s05_www_doc.html"><span class="doc">Publier la documentation</span></a></p>
+<p>La clé SSH permet d’envoyer son travail sur GitHub sans mot de passe.</p>
+<p><strong>1. Créer un compte</strong> sur <a class="reference external" href="https://github.com/signup">github.com</a>, si besoin.</p>
+<p><strong>2. Créer la clé</strong>, avec sa propre adresse e-mail :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519<span class="w"> </span>-C<span class="w"> </span><span class="s2">"mon.email@exemple.fr"</span><span class="w"> </span>-f<span class="w"> </span>~/.ssh/id_ed25519_info_indus_tutorial
+</pre></div>
+</div>
+<p><strong>3. Afficher la partie publique</strong> et la copier :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>~/.ssh/id_ed25519_info_indus_tutorial.pub
+</pre></div>
+</div>
+<p><strong>4. L’ajouter à GitHub :</strong> photo de profil → <code class="docutils literal notranslate"><span class="pre">Settings</span></code> → <code class="docutils literal notranslate"><span class="pre">SSH</span> <span class="pre">and</span> <span class="pre">GPG</span> <span class="pre">keys</span></code> → <code class="docutils literal notranslate"><span class="pre">New</span> <span class="pre">SSH</span> <span class="pre">key</span></code>.</p>
+<p><strong>5. Charger la clé</strong>, puis vérifier la connexion :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh-agent<span class="w"> </span>/bin/bash
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh-add<span class="w"> </span>~/.ssh/id_ed25519_info_indus_tutorial
+ssh<span class="w"> </span>-T<span class="w"> </span>git@github.com
+</pre></div>
+</div>
+<p>GitHub doit répondre par un message contenant le login.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">ssh-agent</span> <span class="pre">/bin/bash</span></code> ne vaut que pour le terminal où il est lancé.
+Si un <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span></code> est refusé avec <code class="docutils literal notranslate"><span class="pre">Permission</span> <span class="pre">denied</span> <span class="pre">(publickey)</span></code> dans un nouveau terminal, relancer les commandes <code class="docutils literal notranslate"><span class="pre">ssh-agent</span></code> et <code class="docutils literal notranslate"><span class="pre">ssh-add</span></code>.</p>
+</div>
+</section>
+<section id="etape-3-recuperer-le-projet">
+<span id="setup-fork"></span><h3>Étape 3 : récupérer le projet<a class="headerlink" href="#etape-3-recuperer-le-projet" title="Lien vers cette rubrique"></a></h3>
+<p><strong>Cours :</strong> <a class="reference internal" href="../c01_create_and_publish_doc/p01s06_cooperate_by_pull_request.html"><span class="doc">Coopérer grâce aux pull requests</span></a></p>
+<p>Chacun travaille dans son <strong>fork</strong>, sa copie personnelle du dépôt principal.</p>
+<p><strong>1. Créer son fork.</strong>
+Sur la page du dépôt principal, cliquer sur <code class="docutils literal notranslate"><span class="pre">Fork</span></code>, garder son compte personnel comme <code class="docutils literal notranslate"><span class="pre">Owner</span></code> et <strong>décocher</strong> <code class="docutils literal notranslate"><span class="pre">Copy</span> <span class="pre">the</span> <span class="pre">rolling</span> <span class="pre">branch</span> <span class="pre">only</span></code>.</p>
+<p><strong>2. Cloner son fork</strong> et ajouter l’adresse du dépôt principal :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/info_indus
+<span class="nb">cd</span><span class="w"> </span>~/info_indus
+git<span class="w"> </span>clone<span class="w"> </span>git@github.com:mon_login/mon_depot.git<span class="w"> </span>info_indus_tutorial
+<span class="nb">cd</span><span class="w"> </span>info_indus_tutorial
+git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>upstream<span class="w"> </span>https://github.com/mon_groupe/mon_depot.git
+</pre></div>
+</div>
+<p><strong>3. Indiquer son identité</strong>, qui apparaîtra dans les commits :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>user.email<span class="w"> </span><span class="s2">"mon.email@exemple.fr"</span>
+git<span class="w"> </span>config<span class="w"> </span>user.name<span class="w"> </span><span class="s2">"Prénom NOM"</span>
+</pre></div>
+</div>
+<p><strong>4. Vérifier les adresses :</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>remote<span class="w"> </span>-v
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">origin</span></code> doit désigner son propre fork, où l’on envoie son travail ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">upstream</span></code> doit désigner le dépôt principal, d’où l’on récupère le travail des autres.</p></li>
+</ul>
+</section>
+<section id="etape-4-generer-la-documentation">
+<span id="setup-doc"></span><h3>Étape 4 : générer la documentation<a class="headerlink" href="#etape-4-generer-la-documentation" title="Lien vers cette rubrique"></a></h3>
+<p><strong>Cours :</strong> <a class="reference internal" href="../c01_create_and_publish_doc/p01s04_create_doc.html"><span class="doc">Première documentation Sphinx</span></a></p>
+<p>Cette étape permet de voir le site sur son ordinateur avant d’envoyer une modification.</p>
+<p><strong>1. Installer Sphinx</strong>, une seule fois, dans un environnement Python propre au projet :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/info_indus/info_indus_tutorial/doc/sphinx
+python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</pre></div>
+</div>
+<p><strong>2. Générer et ouvrir le site</strong>, après chaque modification :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/info_indus/info_indus_tutorial/doc/sphinx
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+make<span class="w"> </span>html
+firefox<span class="w"> </span>build/html/index.html
+</pre></div>
+</div>
+</section>
+<section id="etape-5-installer-docker">
+<span id="setup-docker"></span><h3>Étape 5 : installer Docker<a class="headerlink" href="#etape-5-installer-docker" title="Lien vers cette rubrique"></a></h3>
+<p><strong>Cours :</strong> <a class="reference internal" href="../c03_test_your_code/p03s02_write_tests_with_gtest.html#five-bars-installation"><span class="std std-ref">Installer l’environnement</span></a></p>
+<p>Docker exécute la simulation dans un <strong>conteneur</strong>, un environnement isolé où ROS2 Jazzy et MuJoCo sont déjà installés.
+Tous les postes utilisent ainsi les mêmes versions, sous Ubuntu 22.04 comme sous Ubuntu 24.04.</p>
+<p><strong>1. Ajouter le dépôt de paquets de Docker :</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ca-certificates<span class="w"> </span>curl
+sudo<span class="w"> </span>install<span class="w"> </span>-m<span class="w"> </span><span class="m">0755</span><span class="w"> </span>-d<span class="w"> </span>/etc/apt/keyrings
+sudo<span class="w"> </span>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://download.docker.com/linux/ubuntu/gpg<span class="w"> </span>-o<span class="w"> </span>/etc/apt/keyrings/docker.asc
+sudo<span class="w"> </span>chmod<span class="w"> </span>a+r<span class="w"> </span>/etc/apt/keyrings/docker.asc
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"deb [arch=</span><span class="k">$(</span>dpkg<span class="w"> </span>--print-architecture<span class="k">)</span><span class="s2"> signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu </span><span class="k">$(</span>.<span class="w"> </span>/etc/os-release<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$VERSION_CODENAME</span><span class="k">)</span><span class="s2"> stable"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/apt/sources.list.d/docker.list
+sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+</pre></div>
+</div>
+<p><strong>2. Installer Docker :</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>docker-ce<span class="w"> </span>docker-ce-cli<span class="w"> </span>containerd.io<span class="w"> </span>docker-buildx-plugin<span class="w"> </span>docker-compose-plugin
+</pre></div>
+</div>
+<p><strong>3. Autoriser son compte à utiliser Docker</strong> sans <code class="docutils literal notranslate"><span class="pre">sudo</span></code> :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>docker<span class="w"> </span><span class="nv">$USER</span>
+</pre></div>
+</div>
+<p>Fermer puis rouvrir la session Ubuntu pour que ce changement soit pris en compte.</p>
+<p><strong>4. Vérifier l’installation :</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>hello-world
+</pre></div>
+</div>
+<p>Le message <code class="docutils literal notranslate"><span class="pre">Hello</span> <span class="pre">from</span> <span class="pre">Docker!</span></code> doit s’afficher.</p>
+</section>
+<section id="etape-6-lancer-la-simulation-du-5-barres">
+<span id="setup-sim"></span><h3>Étape 6 : lancer la simulation du 5 barres<a class="headerlink" href="#etape-6-lancer-la-simulation-du-5-barres" title="Lien vers cette rubrique"></a></h3>
+<p><strong>Cours :</strong> <a class="reference internal" href="../c03_test_your_code/p03s06_cheatsheet_five_bars.html#cheatsheet-five-bars"><span class="std std-ref">Aide-mémoire du 5 barres</span></a></p>
+<p><strong>1. Lancer la simulation :</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/info_indus/info_indus_tutorial/mujoco/five_bars_ws
+docker/start.sh<span class="w"> </span>ros2<span class="w"> </span>run<span class="w"> </span>five_bars_mujoco<span class="w"> </span>direct_gui
+</pre></div>
+</div>
+<p>Au premier lancement, le script construit l’image Docker du projet, ce qui prend une dizaine de minutes.
+Les lancements suivants sont rapides.
+Le robot doit s’afficher et suivre les deux curseurs <code class="docutils literal notranslate"><span class="pre">q1</span></code> et <code class="docutils literal notranslate"><span class="pre">q4</span></code>.</p>
+<p><strong>2. Fermer la simulation, puis lancer les tests :</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker/start.sh<span class="w"> </span><span class="nb">test</span>
+</pre></div>
+</div>
+<p>Avec la version actuelle du projet, tous les tests doivent réussir (voir <a class="reference internal" href="p50s06_tests.html#five-bars-tests"><span class="std std-ref">Tests existants et validation</span></a>).
+Avec une nouvelle copie du cours, ceux des modèles géométriques échouent : c’est normal, leur code reste à écrire.</p>
+<p><strong>3. Ouvrir un terminal dans le conteneur</strong>, pour utiliser les commandes ROS2 :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker/start.sh
+</pre></div>
+</div>
+<p>Taper <code class="docutils literal notranslate"><span class="pre">exit</span></code> pour en sortir. Le code est modifié sur l’ordinateur, dans <code class="docutils literal notranslate"><span class="pre">mujoco/five_bars_ws/src</span></code>, et compilé dans le conteneur.</p>
+</section>
+</section>
+<section id="verification-finale">
+<h2>Vérification finale<a class="headerlink" href="#verification-finale" title="Lien vers cette rubrique"></a></h2>
+<p>Le démarrage est terminé quand chaque ligne est vraie.</p>
+<p><strong>Pour l’équipe</strong></p>
+<ul class="simple">
+<li><p>Le dépôt principal contient les branches <code class="docutils literal notranslate"><span class="pre">rolling</span></code> et <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code>.</p></li>
+<li><p>Dans <code class="docutils literal notranslate"><span class="pre">documentation.yml</span></code>, la ligne <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span></code> désigne le dépôt principal.</p></li>
+<li><p>L’onglet <code class="docutils literal notranslate"><span class="pre">Actions</span></code> affiche une publication réussie, et le site est en ligne.</p></li>
+</ul>
+<p><strong>Sur chaque poste</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">remote</span> <span class="pre">-v</span></code> affiche son fork pour <code class="docutils literal notranslate"><span class="pre">origin</span></code> et le dépôt principal pour <code class="docutils literal notranslate"><span class="pre">upstream</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span> <span class="pre">user.name</span></code> et <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span> <span class="pre">user.email</span></code> affichent sa propre identité.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">html</span></code> génère la documentation sans erreur.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">run</span> <span class="pre">--rm</span> <span class="pre">hello-world</span></code> fonctionne sans <code class="docutils literal notranslate"><span class="pre">sudo</span></code>.</p></li>
+<li><p>La simulation du 5 barres s’ouvre et les tests se lancent.</p></li>
+</ul>
+<section id="erreurs-frequentes">
+<h3>Erreurs fréquentes<a class="headerlink" href="#erreurs-frequentes" title="Lien vers cette rubrique"></a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Constat</p></th>
+<th class="head"><p>Solution</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">upstream</span></code> contient encore <code class="docutils literal notranslate"><span class="pre">mon_groupe</span></code>, le nom d’exemple du cours</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">remote</span> <span class="pre">set-url</span> <span class="pre">upstream</span></code> suivi de la vraie adresse du dépôt principal</p></td>
+</tr>
+<tr class="row-odd"><td><p>Le site en ligne ne change pas</p></td>
+<td><p>vérifier les réglages <code class="docutils literal notranslate"><span class="pre">Pages</span></code> et <code class="docutils literal notranslate"><span class="pre">Actions</span></code>, puis la ligne <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span></code> de <code class="docutils literal notranslate"><span class="pre">documentation.yml</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Un nouveau fichier de <code class="docutils literal notranslate"><span class="pre">.github/</span></code> n’apparaît pas dans <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code></p></td>
+<td><p>le <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> du projet exclut ce dossier : l’ajouter avec <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">-f</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">html</span></code> ne trouve pas une extension</p></td>
+<td><p>activer l’environnement avec <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">.venv/bin/activate</span></code>, dans <code class="docutils literal notranslate"><span class="pre">doc/sphinx</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">docker</span></code> affiche <code class="docutils literal notranslate"><span class="pre">permission</span> <span class="pre">denied</span></code></p></td>
+<td><p>fermer et rouvrir la session après la commande <code class="docutils literal notranslate"><span class="pre">usermod</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="methode-de-travail-pour-la-suite">
+<h2>Méthode de travail pour la suite<a class="headerlink" href="#methode-de-travail-pour-la-suite" title="Lien vers cette rubrique"></a></h2>
+<p>Chaque nouvelle modification suit le même cycle, toujours à partir de <code class="docutils literal notranslate"><span class="pre">rolling</span></code> à jour :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Aller dans le dossier du projet</span>
+<span class="nb">cd</span><span class="w"> </span>~/info_indus/info_indus_tutorial
+
+<span class="c1"># Se placer sur la branche principale, rolling</span>
+git<span class="w"> </span>switch<span class="w"> </span>rolling
+
+<span class="c1"># Récupérer les nouveautés de la branche rolling du dépôt principal (upstream)</span>
+<span class="c1"># --ff-only : avancer seulement si rolling n'a pas de commit local en plus ;</span>
+<span class="c1">#             sinon, git s'arrête sans rien modifier</span>
+git<span class="w"> </span>pull<span class="w"> </span>--ff-only<span class="w"> </span>upstream<span class="w"> </span>rolling
+
+<span class="c1"># Créer une nouvelle branche à partir de rolling et s'y placer</span>
+<span class="c1"># -c (create) : créer la branche ; sans -c, git va sur une branche existante</span>
+git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>docs/ma-modification
+
+<span class="c1"># Modifier les fichiers, puis choisir ceux à mettre dans le commit</span>
+git<span class="w"> </span>add<span class="w"> </span>chemin/du/fichier
+
+<span class="c1"># Enregistrer les changements dans l'historique local</span>
+<span class="c1"># -m (message) : donner le message du commit dans la commande</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"docs(page): décrire la modification"</span>
+
+<span class="c1"># Envoyer la branche sur son fork (origin)</span>
+<span class="c1"># -u (set-upstream) : relier la branche locale à celle du fork ;</span>
+<span class="c1">#                     ensuite, « git push » suffit pour cette branche</span>
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>docs/ma-modification
+</pre></div>
+</div>
+<p>Ouvrir ensuite une pull request avec le bouton <code class="docutils literal notranslate"><span class="pre">Compare</span> <span class="pre">&amp;</span> <span class="pre">pull</span> <span class="pre">request</span></code> de son fork.
+Vérifier qu’elle va bien vers <code class="docutils literal notranslate"><span class="pre">mon_groupe</span></code> / <code class="docutils literal notranslate"><span class="pre">rolling</span></code>, et non vers le dépôt du cours.</p>
+<p>Une fois la pull request fusionnée, mettre à jour son ordinateur et son fork :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>switch<span class="w"> </span>rolling
+git<span class="w"> </span>pull<span class="w"> </span>--ff-only<span class="w"> </span>upstream<span class="w"> </span>rolling
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>rolling
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Ne jamais</strong> faire de commit directement sur <code class="docutils literal notranslate"><span class="pre">rolling</span></code>.</p></li>
+<li><p><strong>Éviter</strong> <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">.</span></code> : ajouter les fichiers un par un.</p></li>
+<li><p><strong>Un commit</strong> correspond à un seul changement, avec un type au début du message : <code class="docutils literal notranslate"><span class="pre">feat</span></code>, <code class="docutils literal notranslate"><span class="pre">fix</span></code>, <code class="docutils literal notranslate"><span class="pre">docs</span></code>, <code class="docutils literal notranslate"><span class="pre">test</span></code>, <code class="docutils literal notranslate"><span class="pre">ci</span></code>, etc.</p></li>
+</ul>
+<p>Ces règles sont détaillées dans les chapitres <a class="reference internal" href="../c01_create_and_publish_doc/p01s03_git.html"><span class="doc">Versionning avec git</span></a> et <a class="reference internal" href="../c01_create_and_publish_doc/p01s06_cooperate_by_pull_request.html"><span class="doc">Coopérer grâce aux pull requests</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="p50s00_index.html" class="btn btn-neutral float-left" title="Système 5 barres de dessin robotisé avec Raspberry Pi et ROS2" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="p50s01_material_description.html" class="btn btn-neutral float-right" title="Description du matériel de la plateforme système 5 barres" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Manuel YGUEL (cours) - 2026, Ilian, Agathe et Félicien (projet).</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
