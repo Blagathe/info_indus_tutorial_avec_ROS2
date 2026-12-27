@@ -7,6 +7,7 @@ Système 5 barres de dessin robotisé avec Raspberry Pi et ROS2
 .. toctree::
    :maxdepth: 2
 
+   p50s00_project_setup
    p50s01_material_description
    p50s03_urdf
    p50s04_modelling
