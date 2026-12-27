@@ -1,11 +1,13 @@
 .. _five_bars_tests:
 
-#####################
-Tests et validation
-#####################
+###############################
+Tests existants et validation
+###############################
 
 Le projet contient **31 tests automatiques, tous réussis** le 26 décembre 2026.
 La version testée est le commit ``4a951ee`` (identifiant donné par ``git log`` ou par la page *Commits* de GitHub).
+Deux tests de détection de collision ont été ajoutés ensuite : ils sont présentés dans la page :ref:`five_bars_collision_test`.
+
 Les outils sont présentés dans le chapitre :doc:`Tester le code </c03_test_your_code/p03s00_index>`.
 
 ***********
@@ -131,6 +133,7 @@ Les débattements des moteurs sont écrits en radians dans ``five_bars_descripti
 .. literalinclude:: ../../../../mujoco/five_bars_ws/src/five_bars_description/config/geometry.yaml
    :language: yaml
    :start-at: limits:
+   :end-before: min_a2_a4
 
 Au démarrage, le nœud reçoit ces valeurs comme paramètres : ``limits.q1`` et ``limits.q4``, chacun sous la forme ``[minimum, maximum]``.
 Pour chaque position demandée, il compare ensuite les angles calculés par le MGI à ces bornes :
@@ -138,7 +141,7 @@ Pour chaque position demandée, il compare ensuite les angles calculés par le M
 .. literalinclude:: ../../../../mujoco/five_bars_ws/src/five_bars_control/src/five_bars_control_node.cpp
    :language: cpp
    :start-at: const auto & lim
-   :end-before: Float64MultiArray command;
+   :end-before: // Distance entre les axes A2 et A4
    :dedent: 4
    :caption: Contrôle des limites dans la fonction ``onTarget`` du nœud
 

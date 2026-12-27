@@ -279,12 +279,32 @@ Le traitement d'une position
 
 La fonction ``onTarget`` est appelée à chaque position reçue. Elle réalise les étapes 2 à 4 du tableau :
 
-.. literalinclude:: ../../../../mujoco/five_bars_ws/src/five_bars_control/src/five_bars_control_node.cpp
-   :language: cpp
-   :start-at: void onTarget
-   :end-before: std::shared_ptr<five_bars_control::ParamListener> param_listener_;
-   :dedent: 2
+.. code-block:: cpp
    :caption: Fonction ``onTarget`` du nœud
+
+   void onTarget(const PointStamped & msg)
+   {
+     const auto q = five_bars_kinematics::inverseKinematics(
+       {msg.point.x, msg.point.y}, geometry_);
+     if (!q) {
+       RCLCPP_WARN(get_logger(), "Cible refusée : point inatteignable");
+       return;
+     }
+
+     const auto & lim = params_.limits;
+     const bool q1_ok = q->q1 >= lim.q1[0] && q->q1 <= lim.q1[1];
+     const bool q4_ok = q->q4 >= lim.q4[0] && q->q4 <= lim.q4[1];
+     if (!q1_ok || !q4_ok) {
+       RCLCPP_WARN(
+         get_logger(), "Cible refusée : hors limites (q1=%.3f, q4=%.3f)", q->q1, q->q4);
+       return;
+     }
+
+     Float64MultiArray command;
+     command.data = {q->q1, q->q4};
+     publisher_->publish(command);
+     RCLCPP_INFO(get_logger(), "Commande : q1=%.3f, q4=%.3f", q->q1, q->q4);
+   }
 
 * ``inverseKinematics`` calcule les angles. Si aucun ne convient, ``q`` est vide et la position est refusée.
 * ``q1_ok`` et ``q4_ok`` indiquent si chaque angle est entre ses limites. Si l'un des deux est faux, la position est refusée.
@@ -495,3 +515,14 @@ Autres situations
      ros2 launch five_bars_control control.launch.py
 
 * **Robot réel** : le package n'a été testé qu'en simulation. La liaison entre ``ros2_control`` et les vrais moteurs reste à réaliser (voir :ref:`five_bars_real_tests`).
+
+***********************************
+Évolution : contrôle des collisions
+***********************************
+
+Cette page a été rédigée **avant** la création du test de détection de collision.
+
+Désormais, le nœud vérifie aussi que les deux bras ne se touchent pas.
+Il refuse toute position pour laquelle les axes :math:`A_2` et :math:`A_4` seraient à moins de 35 mm l'un de l'autre, affiche ``Cible refusée : collision entre les bras`` et n'envoie rien aux moteurs.
+
+Ce contrôle et son test sont présentés dans la page :ref:`five_bars_collision_test`.
