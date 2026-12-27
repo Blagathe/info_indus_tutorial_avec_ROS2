@@ -37,3 +37,4 @@ reference_configuration:
 limits:
   q1: [0.5236, 2.9671]  # [30°, 170°]
   q4: [0.1745, 2.6180]  # [10°, 150°]
+  min_a2_a4: 0.035      # distance minimale A2A4 (m) : contact à 30 mm (CAO) + 5 mm de marge

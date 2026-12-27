@@ -12,6 +12,7 @@ Système 5 barres de dessin robotisé avec Raspberry Pi et ROS2
    p50s04_modelling
    p50s05_ros2_package
    p50s06_tests
+   p50s06_collision_test
    p50s07_drawing
    p50s08_simulation
    p50s09_real_tests

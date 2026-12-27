@@ -3,6 +3,7 @@
 Chaque test publie une cible, attend la réponse du nœud dans /rosout, puis regarde
 les commandes publiées. Une cible refusée ne doit produire aucune commande.
 """
+import math
 import os
 import subprocess
 import tempfile
@@ -14,6 +15,7 @@ import rclpy
 import yaml
 from ament_index_python.packages import get_package_share_directory
 from five_bars_kinematics import Geometry, inverse_kinematics
+from five_bars_mujoco.sim import FiveBarsSim
 from geometry_msgs.msg import PointStamped
 from rcl_interfaces.msg import Log
 from rclpy.qos import DurabilityPolicy, QoSProfile
@@ -32,6 +34,19 @@ OUT_OF_LIMITS = {
     "q4 trop petit": (0.142, 0.162),
     "q4 trop grand": (0.198, 0.004),
 }
+# Les pièces montées en A2 et A4 se touchent à 30 mm (rayon de 15 mm, CAO) ; marge de 5 mm.
+MIN_A2_A4 = 0.035  # m
+# Angles dans les limites des moteurs, mais A2 et A4 trop proches.
+COLLISION_TARGETS = [(0.11, -0.080), (0.13, -0.065), (0.12, -0.065)]
+NEAR_COLLISION_TARGET = (0.12, -0.060)  # A2A4 = 42 mm : proche, mais sans collision
+
+
+def distance_a2_a4(q1, q4):
+    """Distance entre les axes A2 et A4 (m), lue dans la simulation MuJoCo."""
+    sim = FiveBarsSim()
+    assert sim.solve_closure(q1, q4), "la simulation ne peut pas prendre cette position"
+    a2, a4 = sim.data.site("A2").xpos, sim.data.site("A4").xpos
+    return math.dist(a2, a4)
 
 
 class TestControlNode(unittest.TestCase):
@@ -134,6 +149,28 @@ class TestControlNode(unittest.TestCase):
 
     def test_unreachable_target_is_refused(self):
         self.assert_refused(0.5, 0.5, "inatteignable")
+
+    def angles_within_limits(self, x, y):
+        """Renvoie les angles de la cible, après avoir vérifié qu'ils respectent les limites."""
+        q = inverse_kinematics(x, y, self.geometry)
+        self.assertIsNotNone(q, "le point doit rester atteignable par les bras")
+        for name, value in zip(("q1", "q4"), q):
+            low, high = self.config["limits"][name]
+            self.assertTrue(low <= value <= high, f"{name} doit rester dans ses limites")
+        return q
+
+    def test_target_causing_arm_collision_is_refused(self):
+        for x, y in COLLISION_TARGETS:
+            with self.subTest(x=x, y=y):
+                q = self.angles_within_limits(x, y)
+                self.assertLess(distance_a2_a4(*q), MIN_A2_A4,
+                                "la cible ne provoque pas de collision")
+                self.assert_refused(x, y, "collision")
+
+    def test_target_near_collision_is_accepted(self):
+        q = self.angles_within_limits(*NEAR_COLLISION_TARGET)
+        self.assertGreater(distance_a2_a4(*q), MIN_A2_A4)
+        self.assert_accepted(*NEAR_COLLISION_TARGET)
 
 
 if __name__ == "__main__":
