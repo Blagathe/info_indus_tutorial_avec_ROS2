@@ -1,3 +1,4 @@
+#include <cmath>
 #include <memory>
 
 #include "five_bars_control/five_bars_control_parameters.hpp"
@@ -47,6 +48,17 @@ private:
     if (!q1_ok || !q4_ok) {
       RCLCPP_WARN(
         get_logger(), "Cible refusée : hors limites (q1=%.3f, q4=%.3f)", q->q1, q->q4);
+      return;
+    }
+
+    // Distance entre les axes A2 et A4 : trop courte, les deux bras se touchent
+    const auto & g = geometry_;
+    const double dx = g.l0 + g.l4 * std::cos(q->q4) - g.l1 * std::cos(q->q1);
+    const double dy = g.l4 * std::sin(q->q4) - g.l1 * std::sin(q->q1);
+    const double a2_a4 = std::hypot(dx, dy);
+    if (a2_a4 < lim.min_a2_a4) {
+      RCLCPP_WARN(
+        get_logger(), "Cible refusée : collision entre les bras (A2A4=%.1f mm)", 1000 * a2_a4);
       return;
     }
 
